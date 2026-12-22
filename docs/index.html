@@ -79,9 +79,9 @@ footer a{text-decoration:underline;text-underline-offset:3px}
     <p class="sub" data-t="sub">Marvel, footballers, castles, dinosaurs: rank anything as a cinematic film. The agent skill, the method, the engine and the finished film. <b>Free.</b></p>
     <form class="gate" id="gate" novalidate>
       <div class="steps"><span data-t="step">Back in your X feed, on the post:</span><i><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/></svg><span data-t="share">Share</span></i><span>→</span><i><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg><span data-t="clink">Copy link</span></i></div>
-      <div class="paste" id="box"><input id="link" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://x.com/…/status/…" aria-label="X post link"><button class="btn pri" id="go" type="button" data-t="paste">Paste</button></div>
+      <div class="paste" id="box"><input id="link" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://x.com/KeWai386772/status/…" aria-label="X post link"><button class="btn pri" id="go" type="button" data-t="paste">Paste</button></div>
       <div class="msg" id="msg" role="status"></div>
-      <p class="open" data-t="open">Not on X? Everything is also <a href="https://github.com/flowith-ai/rank-anything">open on GitHub</a>.</p>
+      <p class="open" data-t="open">Only this post's link opens the kit. <a href="https://x.com/KeWai386772/status/2135324302824387039" target="_blank" rel="noopener">Open the post on X</a></p>
     </form>
   </section>
 
@@ -92,7 +92,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 
   <footer data-t="foot">
     Free. Code under MIT. The Marvel film is an unofficial commentary, not affiliated with Marvel. No email, no signup.<br>
-    <a href="https://github.com/flowith-ai/rank-anything">github.com/flowith-ai/rank-anything</a> · made with <a href="https://flowith.io/?utm_source=github&utm_medium=pages&utm_campaign=rank-anything">Flowith</a>
+    Made with <a href="https://flowith.io/?utm_source=github&utm_medium=pages&utm_campaign=rank-anything">Flowith</a>
   </footer>
 </div>
 <div class="toast" id="toast" data-t="toast">Copied</div>
@@ -115,14 +115,14 @@ const ZH = {
   h1: '复制帖子链接，<br><span>拿走整套做法。</span>',
   sub: '漫威、球星、名关、恐龙，什么都能排成一条燃片。Agent skill、完整方法、引擎和成片，<b>全部免费</b>。',
   step: '回到 X 信息流，在这条帖子上点', share: '分享', clink: '复制链接', paste: '粘贴', snd: '打开声音',
-  open: '没在用 X？文件在 <a href="https://github.com/flowith-ai/rank-anything">GitHub 上也全部公开</a>。', toast: '已复制',
-  foot: '免费。代码用 MIT。漫威片是非官方评论作品，与漫威无关。不用邮箱，不用注册。<br><a href="https://github.com/flowith-ai/rank-anything">github.com/flowith-ai/rank-anything</a> · 用 <a href="https://flowith.io/?utm_source=github&utm_medium=pages&utm_campaign=rank-anything">Flowith</a> 制作',
-  make: '在 Flowith 排你自己的', skill: '拿 skill（GitHub）', locked: '贴上帖子链接就能打开', bad: '这不是帖子链接。在帖子上点分享，再点复制链接。', ok: '已打开，往下看。', cp: '复制', title: '万物排行 · Flowith 免费放送',
+  open: '只认这条帖子的链接。<a href="https://x.com/KeWai386772/status/2135324302824387039" target="_blank" rel="noopener">在 X 上打开这条帖子</a>', toast: '已复制',
+  foot: '免费。代码用 MIT。漫威片是非官方评论作品，与漫威无关。不用邮箱，不用注册。<br>用 <a href="https://flowith.io/?utm_source=github&utm_medium=pages&utm_campaign=rank-anything">Flowith</a> 制作',
+  make: '在 Flowith 排你自己的', skill: '拿 skill（GitHub）', locked: '贴上帖子链接就能打开', bad: '这不是帖子链接。在帖子上点分享，再点复制链接。', other: '这是别的帖子。打开下面这条，复制它的链接。', ok: '已打开，往下看。', cp: '复制', title: '万物排行 · Flowith 免费放送',
 };
-const EN = { make: 'Rank your own on Flowith', skill: 'Get the skill (GitHub)', locked: 'Opens with the post link', bad: 'That is not a post link. On the post, tap Share, then Copy link.', ok: 'Opened. Scroll down.', cp: 'Copy', title: document.title };
+const EN = { make: 'Rank your own on Flowith', skill: 'Get the skill (GitHub)', locked: 'Opens with the post link', bad: 'That is not a post link. On the post, tap Share, then Copy link.', other: 'That is a different post. Open the one below and copy its link.', ok: 'Opened. Scroll down.', cp: 'Copy', title: document.title };
 document.querySelectorAll('[data-t]').forEach((e) => { EN[e.dataset.t] = e.innerHTML; });
 const $ = (id) => document.getElementById(id);
-let opened = false; try { opened = localStorage.getItem('ra-open') === '1'; } catch (e) {}
+let opened = false; try { opened = localStorage.getItem('ra-open-post') === '1'; } catch (e) {}
 const from = new URLSearchParams(location.search).get('utm_source');
 const tagged = (href) => { const u = new URL(href); if (from) { u.searchParams.set('utm_source', from); u.searchParams.set('utm_medium', 'social'); } u.searchParams.set('utm_term', 'post-link'); return u.toString(); };
 let lang = new URLSearchParams(location.search).get('lang') || ((navigator.language || '').startsWith('zh') ? 'zh' : 'en');
@@ -143,11 +143,13 @@ show();
 $('lang').onclick = () => { lang = lang === 'zh' ? 'en' : 'zh'; const q = new URLSearchParams(location.search); q.set('lang', lang); history.replaceState(null, '', '?' + q + location.hash); show(); };
 $('snd').onclick = () => { const v = $('vid'); v.muted = !v.muted; if (!v.muted) { v.currentTime = 0; v.play().catch(() => {}); } $('snd').textContent = v.muted ? (lang === 'zh' ? ZH.snd : EN.snd) : (lang === 'zh' ? '静音' : 'Mute'); };
 const say = (text, cls) => { $('msg').textContent = text; $('msg').className = 'msg ' + (cls || ''); $('box').className = 'paste ' + (cls || ''); };
+const POSTS = ['2135324302824387039']; // links of these posts open the kit
 const postId = (v) => (v.trim().match(/^(?:https?:\/\/)?(?:www\.|mobile\.|m\.)?(?:x|twitter)\.com\/(?:i\/(?:web\/)?|[A-Za-z0-9_]{1,15}\/)status\/(\d{5,25})(?:[/?#]|$)/i) || [])[1];
 function check(loud) {
   const v = $('link').value, id = postId(v), t = lang === 'zh' ? ZH : EN;
   if (!id) { if (loud && v.trim()) say(t.bad, 'bad'); else say(''); return; }
-  opened = true; try { localStorage.setItem('ra-open', '1'); } catch (e) {}
+  if (!POSTS.includes(id)) { if (loud || id.length > 17) say(t.other, 'bad'); else say(''); return; } // stay quiet while somebody is still typing
+  opened = true; try { localStorage.setItem('ra-open-post', '1'); } catch (e) {}
   show(); say(t.ok, 'ok'); $('kit').classList.add('hit'); $('kit').scrollIntoView({ block: 'center', behavior: 'smooth' });
 }
 $('link').addEventListener('input', () => check(false)); $('link').addEventListener('change', () => check(true));
