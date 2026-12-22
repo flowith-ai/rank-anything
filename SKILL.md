@@ -17,7 +17,7 @@ node rank.mjs check episodes/worlds
 node rank.mjs render episodes/worlds --draft --from 14 --to 20
 ```
 
-Needs Node 20.11+, FFmpeg on the path (or `FFMPEG=/path/to/ffmpeg`) and Chrome or Chromium (or `CHROME_PATH`). No browser? `npx playwright-core install --with-deps chromium`. The first line of a render names the graphics card. If it says *no graphics card*, the film still renders, only slower: see step 7.
+Needs Node 20.11+, FFmpeg on the path (or `FFMPEG=/path/to/ffmpeg`) and Chrome or Chromium (or `CHROME_PATH`). No browser? `npx playwright-core install --with-deps chromium`. The first line of a render names the graphics card. If it says *no graphics card*, read step 7 before you plan the render.
 
 ## 1 · Agree on the fight
 
@@ -80,7 +80,7 @@ Fix: text leaving its box, faces cut off or covered by the dial, two pictures th
 node rank.mjs render my-ranking              # 1080p60 + .srt in out/
 ```
 
-With a graphics card this runs faster than real time or close to it. Without one, render `--fps 30 --scale 0.6667` (720p) with `--jobs` set to half the processor cores, or move the last render to a machine with a card. The picture is the same either way: a frame depends only on its time.
+**Use a machine with a graphics card for stills and renders.** With one, a five-minute film takes minutes. Without one it falls back to the processor at about one frame a second at 540p: fine for a few stills, hopeless for a whole film. If your runner can open a GPU machine, get everything ready first, open it for the render, close it right after. The picture is the same either way: a frame depends only on its time.
 
 ## 8 · Hand over
 
