@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rank Anything · free drop by Flowith</title>
+<meta name="description" content="Rank anything as a cinematic power-ranking film. The agent skill, the method and the whole engine, open source. No email, no signup.">
+<meta property="og:title" content="Rank Anything · free drop by Flowith">
+<meta property="og:description" content="Rank anything as a cinematic power-ranking film. Skill + method + engine, free.">
+<meta property="og:image" content="https://flowith-ai.github.io/rank-anything/media/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Inter;src:url(fonts/Inter[opsz,wght].ttf);font-weight:100 900;font-display:swap}
+@font-face{font-family:GM;src:url(fonts/GeistMono[wght].ttf);font-weight:100 900;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0B0A09;--fg:#FFF8EE;--mute:rgba(255,248,238,.58);--line:rgba(255,248,238,.09);--card:rgba(255,248,238,.04);--warm:#FFC46B}
+html{background:var(--bg);color:var(--fg);font-family:Inter,"PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;background:radial-gradient(900px 640px at 78% -12%,rgba(255,176,80,.20),transparent 62%),radial-gradient(760px 560px at -12% 34%,rgba(120,150,255,.10),transparent 60%)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 24px 80px}
+.bar{display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:650;font-size:17px}
+.pill{background:none;cursor:pointer;font-family:GM;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:8px 14px;border:1px solid var(--line);border-radius:999px;color:var(--mute)}
+.hero{text-align:center;padding:80px 0 36px}
+h1{font-size:clamp(32px,9vw,92px);line-height:.98;letter-spacing:-.045em;font-weight:800}
+h1 span{color:var(--mute)}
+:lang(zh-CN) h1{letter-spacing:-.02em;line-height:1.12;font-size:clamp(30px,8vw,80px)}
+.sub{max-width:640px;margin:26px auto 0;font-size:19px;line-height:1.5;color:var(--mute)}
+.sub b{color:var(--fg);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 22px;border-radius:14px;font-weight:600;font-size:16px;border:1px solid var(--line);background:var(--card);cursor:pointer;color:var(--fg);white-space:nowrap}
+.btn.pri{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.gate{max-width:620px;margin:38px auto 0;text-align:left}
+.steps{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:15px;color:var(--mute);margin-bottom:14px}
+.steps i{display:inline-flex;align-items:center;gap:7px;font-style:normal;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;color:var(--fg);font-weight:600;font-size:14px}
+.steps svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.paste{display:flex;gap:8px;padding:7px;border:1px solid rgba(255,248,238,.18);border-radius:20px;background:rgba(255,248,238,.06);transition:border-color .2s,box-shadow .2s}
+.paste:focus-within{border-color:var(--fg);box-shadow:0 0 0 4px rgba(255,248,238,.10)}
+.paste input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--fg);font:500 16px Inter,"PingFang SC",sans-serif;padding:0 14px;height:52px}
+.paste input::placeholder{color:rgba(255,248,238,.32)}
+.paste.ok{border-color:#B6FF3B}.paste.bad{border-color:#FF5C7A}
+.msg{min-height:22px;margin-top:12px;text-align:center;font-size:14px;color:var(--mute)}.msg.bad{color:#FF8FA3}.msg.ok{color:#B6FF3B}
+.open{text-align:center;font-size:13px;color:rgba(255,248,238,.4);margin-top:6px}.open a{text-decoration:underline;text-underline-offset:3px}
+.kit{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;max-width:920px;margin-left:auto;margin-right:auto;margin-top:52px;border:1px solid var(--line);background:var(--card);border-radius:30px;padding:18px;scroll-margin:24px}
+.kit.hit{outline:2px solid #B6FF3B;outline-offset:4px}
+.v{position:relative;aspect-ratio:16/9;background:#111;border-radius:20px;overflow:hidden}
+.v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.snd{position:absolute;right:12px;bottom:12px;height:38px;padding:0 14px;border-radius:999px;border:0;background:rgba(0,0,0,.55);color:#fff;font:600 13px Inter,sans-serif;cursor:pointer;backdrop-filter:blur(6px)}
+.b{display:flex;flex-direction:column;gap:18px;padding:14px 10px 10px}
+.tag{font-family:GM;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.q{font-size:clamp(24px,3.2vw,36px);line-height:1.18;letter-spacing:-.02em;font-weight:750}
+.q small{display:block;font-size:15px;font-weight:500;color:var(--mute);letter-spacing:0;margin-bottom:10px}
+.how{font-size:15px;color:var(--mute);line-height:1.55}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;border-top:1px solid var(--line);padding-top:16px}
+.nums div{display:flex;flex-direction:column;gap:4px}
+.nums b{font-size:30px;font-weight:800;letter-spacing:-.04em;color:var(--warm)}
+.nums span{font-size:13px;color:var(--mute);line-height:1.35}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+.acts .btn{flex:1;min-width:180px}
+.lock{width:100%;height:52px;color:var(--mute)}
+.cmd{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;padding:0 14px;height:46px;color:var(--fg);font:12.5px GM,monospace;cursor:pointer}.cmd span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cmd em{font:600 12px Inter,sans-serif;color:var(--mute);white-space:nowrap}
+.films{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute)}.films a{text-decoration:underline;text-underline-offset:3px}
+footer{margin-top:64px;text-align:center;color:rgba(255,248,238,.42);font-size:13px;line-height:1.7}
+footer a{text-decoration:underline;text-underline-offset:3px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);opacity:0;transition:.25s;background:var(--fg);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;font-size:14px}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media(max-width:800px){.kit{grid-template-columns:1fr;padding:12px}.nums b{font-size:24px}}
+@media(max-width:480px){.hero{padding-top:52px}.gate{margin-top:30px}.steps{gap:6px;font-size:14px}.steps>span:first-child{flex-basis:100%;text-align:center}.msg{font-size:13px}.acts .btn{min-width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <a class="brand" href="https://flowith.io/?utm_source=github&utm_medium=pages&utm_campaign=rank-anything">Flowith</a>
+    <button class="pill" id="lang">中文</button>
+  </div>
+
+  <section class="hero">
+    <h1 data-t="h1">Copy the post link.<br><span>Get the film kit.</span></h1>
+    <p class="sub" data-t="sub">Marvel, footballers, castles, dinosaurs: rank anything as a cinematic film. The agent skill, the method, the engine and the finished film. <b>Free.</b></p>
+    <form class="gate" id="gate" novalidate>
+      <div class="steps"><span data-t="step">Back in your X feed, on the post:</span><i><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/></svg><span data-t="share">Share</span></i><span>→</span><i><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg><span data-t="clink">Copy link</span></i></div>
+      <div class="paste" id="box"><input id="link" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://x.com/…/status/…" aria-label="X post link"><button class="btn pri" id="go" type="button" data-t="paste">Paste</button></div>
+      <div class="msg" id="msg" role="status"></div>
+      <p class="open" data-t="open">Not on X? Everything is also <a href="https://github.com/flowith-ai/rank-anything">open on GitHub</a>.</p>
+    </form>
+  </section>
+
+  <article class="kit" id="kit">
+    <div class="v"><video id="vid" muted loop playsinline autoplay preload="metadata"></video><button class="snd" id="snd" type="button" data-t="snd">Sound on</button></div>
+    <div class="b" id="body"></div>
+  </article>
+
+  <footer data-t="foot">
+    Free. Code under MIT. The Marvel film is an unofficial commentary, not affiliated with Marvel. No email, no signup.<br>
+    <a href="https://github.com/flowith-ai/rank-anything">github.com/flowith-ai/rank-anything</a> · made with <a href="https://flowith.io/?utm_source=github&utm_medium=pages&utm_campaign=rank-anything">Flowith</a>
+  </footer>
+</div>
+<div class="toast" id="toast" data-t="toast">Copied</div>
+<script>
+const REPO = 'https://github.com/flowith-ai/rank-anything';
+const REL = REPO + '/releases/latest/download/';
+const MAKE = 'https://flowith.io/community/rank-anything-marvel-power-ranking-film?utm_source=github&utm_medium=pages&utm_campaign=rank-anything';
+const CMD = 'npx skills add flowith-ai/rank-anything';
+const KIT = {
+  en: { tag: 'Free drop · code video', ask: 'The first one:', q: 'Marvel Power Ranking, top 30',
+    how: 'One data file holds every fact, score and quote. The engine turns it into the film: six-axis scores, grades that climb from B to EX+, portraits that change on the way, a short film for each of the last three, music that grows with the numbers and a source list. All of it is code.',
+    nums: [['30', 'cards, every quote with its issue number'], ['11 min', '1080p, 60 fps'], ['1', 'JSON file in, one film out']],
+    films: [['Watch the full film', REL + 'marvel-power-ranking-en.mp4'], ['Solar System Danger Ranking', REL + 'solar-system-danger-ranking.mp4']] },
+  zh: { tag: '免费放送 · 代码视频', ask: '第一条：', q: '漫威战力排行 TOP 30',
+    how: '事实、分数、金句全写在一个数据文件里，引擎把它变成片子：六维打分，评级从 B 涨到 EX+，头像跟着换，前三名每人一段短片，配乐随分数加层，片尾列出处。全部是代码。',
+    nums: [['30', '张卡，每句金句都标了出自哪一期'], ['11 分钟', '1080p，60 帧'], ['1', '个 JSON 进，一条片子出']],
+    films: [['看英文正片', REL + 'marvel-power-ranking-en.mp4'], ['太阳系危险排行', REL + 'solar-system-danger-ranking.mp4']] },
+};
+const ZH = {
+  h1: '复制帖子链接，<br><span>拿走整套做法。</span>',
+  sub: '漫威、球星、名关、恐龙，什么都能排成一条燃片。Agent skill、完整方法、引擎和成片，<b>全部免费</b>。',
+  step: '回到 X 信息流，在这条帖子上点', share: '分享', clink: '复制链接', paste: '粘贴', snd: '打开声音',
+  open: '没在用 X？文件在 <a href="https://github.com/flowith-ai/rank-anything">GitHub 上也全部公开</a>。', toast: '已复制',
+  foot: '免费。代码用 MIT。漫威片是非官方评论作品，与漫威无关。不用邮箱，不用注册。<br><a href="https://github.com/flowith-ai/rank-anything">github.com/flowith-ai/rank-anything</a> · 用 <a href="https://flowith.io/?utm_source=github&utm_medium=pages&utm_campaign=rank-anything">Flowith</a> 制作',
+  make: '在 Flowith 排你自己的', skill: '拿 skill（GitHub）', locked: '贴上帖子链接就能打开', bad: '这不是帖子链接。在帖子上点分享，再点复制链接。', ok: '已打开，往下看。', cp: '复制', title: '万物排行 · Flowith 免费放送',
+};
+const EN = { make: 'Rank your own on Flowith', skill: 'Get the skill (GitHub)', locked: 'Opens with the post link', bad: 'That is not a post link. On the post, tap Share, then Copy link.', ok: 'Opened. Scroll down.', cp: 'Copy', title: document.title };
+document.querySelectorAll('[data-t]').forEach((e) => { EN[e.dataset.t] = e.innerHTML; });
+const $ = (id) => document.getElementById(id);
+let opened = false; try { opened = localStorage.getItem('ra-open') === '1'; } catch (e) {}
+const from = new URLSearchParams(location.search).get('utm_source');
+const tagged = (href) => { const u = new URL(href); if (from) { u.searchParams.set('utm_source', from); u.searchParams.set('utm_medium', 'social'); } u.searchParams.set('utm_term', 'post-link'); return u.toString(); };
+let lang = new URLSearchParams(location.search).get('lang') || ((navigator.language || '').startsWith('zh') ? 'zh' : 'en');
+function show() {
+  const zh = lang === 'zh', t = zh ? ZH : EN, k = KIT[lang] || KIT.en;
+  document.documentElement.lang = zh ? 'zh-CN' : 'en'; document.title = t.title;
+  document.querySelectorAll('[data-t]').forEach((e) => { e.innerHTML = t[e.dataset.t]; });
+  $('lang').textContent = zh ? 'English' : '中文';
+  const v = $('vid'); if (!v.src) { v.src = REL + 'marvel-highlights.mp4'; v.poster = REL + 'marvel-cover.jpg'; v.muted = true; v.play().catch(() => {}); }
+  $('body').innerHTML = `<div class="tag">${k.tag}</div><div class="q"><small>${k.ask}</small>${k.q}</div><div class="how">${k.how}</div>
+    <div class="nums">${k.nums.map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('')}</div>
+    ${opened ? `<div class="acts"><a class="btn pri" href="${tagged(MAKE)}">${t.make}</a><a class="btn" href="${REPO}">${t.skill}</a></div>
+      <button class="cmd" data-copy="${CMD}"><span>${CMD}</span><em>${t.cp}</em></button>
+      <div class="films">${k.films.map(([n, h]) => `<a href="${h}">${n}</a>`).join('')}</div>`
+    : `<button class="btn lock" type="button" data-lock="1">${t.locked}</button>`}`;
+}
+show();
+$('lang').onclick = () => { lang = lang === 'zh' ? 'en' : 'zh'; const q = new URLSearchParams(location.search); q.set('lang', lang); history.replaceState(null, '', '?' + q + location.hash); show(); };
+$('snd').onclick = () => { const v = $('vid'); v.muted = !v.muted; if (!v.muted) { v.currentTime = 0; v.play().catch(() => {}); } $('snd').textContent = v.muted ? (lang === 'zh' ? ZH.snd : EN.snd) : (lang === 'zh' ? '静音' : 'Mute'); };
+const say = (text, cls) => { $('msg').textContent = text; $('msg').className = 'msg ' + (cls || ''); $('box').className = 'paste ' + (cls || ''); };
+const postId = (v) => (v.trim().match(/^(?:https?:\/\/)?(?:www\.|mobile\.|m\.)?(?:x|twitter)\.com\/(?:i\/(?:web\/)?|[A-Za-z0-9_]{1,15}\/)status\/(\d{5,25})(?:[/?#]|$)/i) || [])[1];
+function check(loud) {
+  const v = $('link').value, id = postId(v), t = lang === 'zh' ? ZH : EN;
+  if (!id) { if (loud && v.trim()) say(t.bad, 'bad'); else say(''); return; }
+  opened = true; try { localStorage.setItem('ra-open', '1'); } catch (e) {}
+  show(); say(t.ok, 'ok'); $('kit').classList.add('hit'); $('kit').scrollIntoView({ block: 'center', behavior: 'smooth' });
+}
+$('link').addEventListener('input', () => check(false)); $('link').addEventListener('change', () => check(true));
+$('gate').addEventListener('submit', (e) => { e.preventDefault(); check(true); });
+$('go').onclick = async () => { try { $('link').value = await navigator.clipboard.readText(); } catch (e) { $('link').focus(); } check(true); };
+document.addEventListener('click', async (e) => {
+  const c = e.target.closest('[data-copy]'), l = e.target.closest('[data-lock]');
+  if (l) { $('gate').scrollIntoView({ block: 'center', behavior: 'smooth' }); $('link').focus({ preventScroll: true }); }
+  if (c) { try { await navigator.clipboard.writeText(c.dataset.copy); } catch (x) {} $('toast').classList.add('on'); setTimeout(() => $('toast').classList.remove('on'), 1600); }
+});
+</script>
+</body>
+</html>

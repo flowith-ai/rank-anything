@@ -1,0 +1,21 @@
+{
+  "name": "rank-anything",
+  "version": "1.0.0",
+  "description": "Turn any topic into a power-ranking film. One data file in, a 1080p60 film out. Every frame and every sound is drawn by code.",
+  "type": "module",
+  "license": "MIT",
+  "repository": "github:flowith-ai/rank-anything",
+  "bin": {
+    "rank": "./rank.mjs"
+  },
+  "scripts": {
+    "demo": "node rank.mjs render episodes/worlds",
+    "check": "node rank.mjs check episodes/worlds"
+  },
+  "engines": {
+    "node": ">=20.11"
+  },
+  "dependencies": {
+    "playwright-core": "^1.49.0"
+  }
+}

@@ -1,0 +1,1846 @@
+{
+ "id": "worlds",
+ "lang": "en",
+ "title": [
+  "SOLAR SYSTEM",
+  "DANGER RANKING"
+ ],
+ "badge": "TOP 12",
+ "rules": [
+  "NO SUIT. NO SHIP. HOW FAST DOES IT KILL YOU?",
+  "Earth is not on the list. Everywhere else is trying."
+ ],
+ "axes": [
+  {
+   "name": "TEMPERATURE",
+   "rule": "How far from anything you could survive"
+  },
+  {
+   "name": "PRESSURE",
+   "rule": "Far too much of it, or none at all"
+  },
+  {
+   "name": "RADIATION",
+   "rule": "What gets through your skin"
+  },
+  {
+   "name": "GRAVITY",
+   "rule": "What it does to your bones"
+  },
+  {
+   "name": "AIR",
+   "rule": "Can you breathe it, or does it attack you"
+  },
+  {
+   "name": "NO WAY OUT",
+   "rule": "How hard it is to leave again"
+  }
+ ],
+ "beats": {
+  "card": 16,
+  "top10": 20,
+  "top5": 24,
+  "top3": 28,
+  "first": 36
+ },
+ "open": {
+  "lines": [
+   {
+    "at": 0.25,
+    "text": "Mars"
+   },
+   {
+    "at": 1.2,
+    "text": "does not make the top ten."
+   }
+  ]
+ },
+ "text": {
+  "ten": "THE KILLERS",
+  "five": "FINAL FIVE",
+  "three": "THE LAST THREE",
+  "ring": "SOLAR SYSTEM",
+  "end": "WHERE WOULD YOU LAST LONGEST?",
+  "next": "Tell us in the comments.",
+  "legal": "Every picture and every sound in this film is made by code. Facts: see the sources.",
+  "sourcesNote": "Every number was checked on these pages."
+ },
+ "entries": [
+  {
+   "rank": 12,
+   "name": "Titan",
+   "alias": "The Golden Haze Moon",
+   "side": "Moon of Saturn",
+   "trait": "Saturn's largest moon",
+   "cover": 0,
+   "scores": [
+    92,
+    50,
+    42,
+    47,
+    88,
+    77
+   ],
+   "why": [
+    "−179 °C at the surface",
+    "1.467 bar at the surface",
+    "Negligible at the surface",
+    "0.138 g, below our Moon",
+    "95% nitrogen, 5% methane",
+    "Cassini took 6.7 years"
+   ],
+   "why_src": [
+    "https://science.nasa.gov/saturn/moons/titan/facts/",
+    "https://en.wikipedia.org/wiki/Titan_(moon)",
+    "https://ar5iv.labs.arxiv.org/html/2101.00530",
+    "https://en.wikipedia.org/wiki/Titan_(moon)",
+    "https://science.nasa.gov/saturn/moons/titan/facts/",
+    "https://science.nasa.gov/mission/cassini/quick-facts/"
+   ],
+   "tags": [
+    "Methane rain",
+    "Thick air",
+    "Deep cold"
+   ],
+   "quote": {
+    "text": "…water ice plays the role of rock",
+    "src": "NASA, Titan: Facts",
+    "url": "https://science.nasa.gov/saturn/moons/titan/facts/"
+   },
+   "verdict": {
+    "text": "Titan is unlike any other place in the solar system, and Dragonfly is like no other mission",
+    "by": "Thomas Zurbuchen, NASA",
+    "src": "NASA, Dragonfly selection, 2019",
+    "url": "https://www.nasa.gov/news-release/nasas-dragonfly-will-fly-around-titan-looking-for-origins-signs-of-life/"
+   },
+   "fact": "It is a moon, yet it is bigger than the planet Mercury.",
+   "images": [
+    {
+     "paint": "titan-orbit",
+     "label": "FROM ORBIT",
+     "face": [
+      0.5,
+      0.4,
+      0.25
+     ]
+    },
+    {
+     "paint": "titan-ground",
+     "label": "ON THE GROUND",
+     "face": [
+      0.5,
+      0.42,
+      0.3
+     ]
+    }
+   ]
+  },
+  {
+   "rank": 11,
+   "name": "Mars",
+   "alias": "The Red Planet",
+   "side": "Rocky planet",
+   "trait": "Fourth planet from the Sun",
+   "cover": 0,
+   "scores": [
+    69,
+    94,
+    64,
+    50,
+    87,
+    56
+   ],
+   "why": [
+    "−153 °C to 20 °C",
+    "0.00636 bar, near vacuum",
+    "0.67 mSv a day",
+    "0.38 g, about a third",
+    "95.1% carbon dioxide",
+    "203 days for Perseverance"
+   ],
+   "why_src": [
+    "https://science.nasa.gov/mars/facts/",
+    "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
+    "https://www.swri.org/newsroom/press-releases/swri-scientists-publish-first-radiation-measurements-the-surface-of-mars",
+    "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
+    "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
+    "https://www.nasa.gov/news-release/touchdown-nasas-mars-perseverance-rover-safely-lands-on-red-planet/"
+   ],
+   "tags": [
+    "Dust storms",
+    "Thin air",
+    "Robots only"
+   ],
+   "quote": {
+    "text": "Mars is the only planet we know of inhabited entirely by robots.",
+    "src": "NASA, Mars: Facts",
+    "url": "https://science.nasa.gov/mars/facts/"
+   },
+   "verdict": {
+    "text": "Landing on Mars is always an incredibly difficult task",
+    "by": "Michael Watkins, JPL Director",
+    "src": "NASA, Perseverance landing, 2021",
+    "url": "https://www.nasa.gov/news-release/touchdown-nasas-mars-perseverance-rover-safely-lands-on-red-planet/"
+   },
+   "fact": "At noon your feet feel 24 °C while your head feels 0 °C.",
+   "images": [
+    {
+     "paint": "mars-orbit",
+     "label": "FROM ORBIT",
+     "face": [
+      0.5,
+      0.4,
+      0.25
+     ]
+    },
+    {
+     "paint": "mars-ground",
+     "label": "ON THE GROUND",
+     "face": [
+      0.5,
+      0.42,
+      0.3
+     ]
+    }
+   ]
+  },
+  {
+   "rank": 10,
+   "name": "The Moon",
+   "alias": "Earth's Only Satellite",
+   "side": "Moon of Earth",
+   "trait": "384,400 km from home",
+   "cover": 0,
+   "scores": [
+    84,
+    98,
+    78,
+    48,
+    86,
+    50
+   ],
+   "why": [
+    "−173 °C to 127 °C",
+    "3 quadrillionths of a bar",
+    "1.369 mSv a day",
+    "0.17 g, one-sixth of Earth",
+    "Exosphere, not breathable",
+    "3 days out for Apollo 11"
+   ],
+   "why_src": [
+    "https://science.nasa.gov/moon/facts/",
+    "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+    "https://www.sci.news/space/radiation-dose-rates-lunar-surface-08893.html",
+    "https://science.nasa.gov/moon/facts/",
+    "https://science.nasa.gov/moon/facts/",
+    "https://www.nasa.gov/history/july-20-1969-one-giant-leap-for-mankind/"
+   ],
+   "tags": [
+    "No air",
+    "No weather",
+    "Humans landed"
+   ],
+   "quote": {
+    "text": "On the Moon, snow does not fall. Thunder never rolls.",
+    "src": "NASA, Weather on the Moon",
+    "url": "https://science.nasa.gov/moon/weather-on-the-moon/"
+   },
+   "verdict": {
+    "text": "…magnificent desolation",
+    "by": "Buzz Aldrin, Apollo 11",
+    "src": "NASA, July 20, 1969",
+    "url": "https://www.nasa.gov/history/july-20-1969-one-giant-leap-for-mankind/"
+   },
+   "fact": "30 Earths would fit in the gap between us and the Moon.",
+   "images": [
+    {
+     "paint": "moon-orbit",
+     "label": "FROM ORBIT",
+     "face": [
+      0.5,
+      0.4,
+      0.25
+     ]
+    },
+    {
+     "paint": "moon-ground",
+     "label": "ON THE GROUND",
+     "face": [
+      0.5,
+      0.42,
+      0.3
+     ]
+    }
+   ]
+  },
+  {
+   "rank": 9,
+   "name": "Pluto",
+   "alias": "The Frozen Dwarf",
+   "side": "Dwarf planet",
+   "trait": "In the distant Kuiper Belt",
+   "cover": 0,
+   "scores": [
+    94,
+    95,
+    67,
+    42,
+    86,
+    84
+   ],
+   "why": [
+    "−226 °C to −240 °C",
+    "About 0.000013 bar",
+    "No known magnetic shield",
+    "0.06 g, about 6% of Earth",
+    "99% nitrogen, barely there",
+    "New Horizons took 9.5 years"
+   ],
+   "why_src": [
+    "https://science.nasa.gov/dwarf-planets/pluto/facts/",
+    "https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html",
+    "https://science.nasa.gov/dwarf-planets/pluto/facts/",
+    "https://science.nasa.gov/dwarf-planets/pluto/facts/",
+    "https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html",
+    "https://science.nasa.gov/mission/new-horizons/"
+   ],
+   "tags": [
+    "Nitrogen ice",
+    "Faint Sun",
+    "One visit ever"
+   ],
+   "quote": {
+    "text": "…the bulk of the planet’s atmosphere may freeze and fall as snow to the surface",
+    "src": "NASA, Pluto: Facts",
+    "url": "https://science.nasa.gov/dwarf-planets/pluto/facts/"
+   },
+   "verdict": {
+    "text": "The data look absolutely gorgeous, and Pluto and Charon are just mind blowing.",
+    "by": "Alan Stern, New Horizons",
+    "src": "NASA, New Horizons release, 2015",
+    "url": "https://www.nasa.gov/news-release/from-mountains-to-moons-multiple-discoveries-from-nasas-new-horizons-pluto-mission/"
+   },
+   "fact": "Noon on Pluto is as dim as a moment near sunset on Earth.",
+   "images": [
+    {
+     "paint": "pluto-orbit",
+     "label": "FROM ORBIT",
+     "face": [
+      0.5,
+      0.4,
+      0.25
+     ]
+    },
+    {
+     "paint": "pluto-ground",
+     "label": "ON THE GROUND",
+     "face": [
+      0.5,
+      0.42,
+      0.3
+     ]
+    }
+   ]
+  },
+  {
+   "rank": 8,
+   "name": "Mercury",
+   "alias": "The Swiftest Planet",
+   "side": "Rocky planet",
+   "trait": "Closest planet to the Sun",
+   "cover": 0,
+   "scores": [
+    97,
+    98,
+    91,
+    50,
+    87,
+    72
+   ],
+   "why": [
+    "−180 °C to 430 °C",
+    "Almost a perfect vacuum",
+    "Sunlight up to 7x brighter",
+    "0.38 g, close to Mars",
+    "Stray atoms, no real air",
+    "MESSENGER took 6.6 years"
+   ],
+   "why_src": [
+    "https://science.nasa.gov/mercury/facts/",
+    "https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html",
+    "https://science.nasa.gov/mercury/facts/",
+    "https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html",
+    "https://science.nasa.gov/mercury/facts/",
+    "https://www.jhuapl.edu/news/news-releases/150416-nasa-celebrates-messenger-mission-prior-surface-impact-mercury"
+   ],
+   "tags": [
+    "No air",
+    "Burn or freeze",
+    "Solar wind"
+   ],
+   "quote": {
+    "text": "Temperatures on Mercury are extreme.",
+    "src": "NASA, Mercury: Facts",
+    "url": "https://science.nasa.gov/mercury/facts/"
+   },
+   "verdict": {
+    "text": "…the spacecraft’s longevity in one of the toughest neighborhoods in our Solar System",
+    "by": "Sean Solomon, MESSENGER",
+    "src": "Johns Hopkins APL, April 2015",
+    "url": "https://www.jhuapl.edu/news/news-releases/150416-nasa-celebrates-messenger-mission-prior-surface-impact-mercury"
+   },
+   "fact": "One day-night cycle there outlasts two of its years.",
+   "images": [
+    {
+     "paint": "mercury-orbit",
+     "label": "FROM ORBIT",
+     "face": [
+      0.5,
+      0.4,
+      0.25
+     ]
+    },
+    {
+     "paint": "mercury-ground",
+     "label": "ON THE GROUND",
+     "face": [
+      0.5,
+      0.42,
+      0.3
+     ]
+    }
+   ]
+  },
+  {
+   "rank": 7,
+   "name": "Europa",
+   "alias": "The Hidden Ocean Moon",
+   "side": "Moon of Jupiter",
+   "trait": "Ice shell over a salty ocean",
+   "cover": 0,
+   "scores": [
+    93,
+    98,
+    97,
+    47,
+    88,
+    90
+   ],
+   "why": [
+    "−133 °C to −223 °C",
+    "A trillionth of a bar",
+    "Lethal dose within hours",
+    "0.134 g, below our Moon",
+    "Only a trace of oxygen",
+    "671,000 km from Jupiter"
+   ],
+   "why_src": [
+    "https://www.jpl.nasa.gov/press-kits/europa-clipper/quick-facts/",
+    "https://en.wikipedia.org/wiki/Europa_(moon)",
+    "https://www.esa.int/articles/jupiter-s-radiation-belts-and-how-to-survive-them",
+    "https://en.wikipedia.org/wiki/Europa_(moon)",
+    "https://en.wikipedia.org/wiki/Europa_(moon)",
+    "https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts/"
+   ],
+   "tags": [
+    "Ice crust",
+    "Hidden ocean",
+    "Belt radiation"
+   ],
+   "quote": {
+    "text": "Europa’s surface is blasted by radiation from Jupiter.",
+    "src": "NASA, Europa: Facts",
+    "url": "https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts/"
+   },
+   "verdict": {
+    "text": "But because it’s bombarded by the radiation from Jupiter, it glows in the dark.",
+    "by": "Murthy Gudipati, JPL",
+    "src": "NASA JPL, Europa Glows, 2020",
+    "url": "https://www.jpl.nasa.gov/news/europa-glows-radiation-does-a-bright-number-on-jupiters-moon/"
+   },
+   "fact": "Its ocean may hold twice as much water as Earth’s.",
+   "images": [
+    {
+     "paint": "europa-orbit",
+     "label": "FROM ORBIT",
+     "face": [
+      0.5,
+      0.4,
+      0.25
+     ]
+    },
+    {
+     "paint": "europa-ground",
+     "label": "ON THE GROUND",
+     "face": [
+      0.5,
+      0.42,
+      0.3
+     ]
+    }
+   ]
+  },
+  {
+   "rank": 6,
+   "name": "Saturn",
+   "alias": "The Ringed Giant",
+   "side": "Gas giant",
+   "trait": "Sixth planet from the Sun",
+   "cover": 0,
+   "scores": [
+    86,
+    100,
+    79,
+    82,
+    94,
+    96
+   ],
+   "why": [
+    "−139 °C at the 1 bar level",
+    "Over 1,000 bar deep down",
+    "1/1,000 of Jupiter's belts",
+    "1.14 g at the 1 bar level",
+    "96.3% hydrogen to breathe",
+    "Escape speed 35.5 km/s"
+   ],
+   "why_src": [
+    "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
+    "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
+    "https://science.nasa.gov/mission/europa-clipper/spacecraft-instruments-radiation-monitoring-study/",
+    "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
+    "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
+    "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html"
+   ],
+   "tags": [
+    "No ground",
+    "Crushing gas",
+    "Huge storms"
+   ],
+   "quote": {
+    "text": "…a spacecraft would have nowhere to land on Saturn",
+    "src": "NASA, Saturn: Facts",
+    "url": "https://science.nasa.gov/saturn/facts/"
+   },
+   "verdict": {
+    "text": "What a way to go. Truly a blaze of glory.",
+    "by": "Earl Maize, Cassini manager",
+    "src": "NASA, end of Cassini, 2017",
+    "url": "https://www.nasa.gov/news-release/nasas-cassini-spacecraft-ends-its-historic-exploration-of-saturn/"
+   },
+   "fact": "It is less dense than water, so it would float in a bath.",
+   "images": [
+    {
+     "paint": "saturn-orbit",
+     "label": "FROM ORBIT",
+     "face": [
+      0.5,
+      0.4,
+      0.25
+     ]
+    },
+    {
+     "paint": "saturn-ground",
+     "label": "IN THE CLOUDS",
+     "face": [
+      0.5,
+      0.42,
+      0.3
+     ]
+    }
+   ]
+  },
+  {
+   "rank": 5,
+   "name": "Neptune",
+   "alias": "The Windiest World",
+   "side": "Ice giant",
+   "trait": "Farthest planet from the Sun",
+   "cover": 0,
+   "scores": [
+    95,
+    100,
+    76,
+    83,
+    99,
+    99
+   ],
+   "why": [
+    "−201 °C at the 1 bar level",
+    "Over 1,000 bar deep down",
+    "Magnetic field 27x Earth's",
+    "1.15 g at the 1 bar level",
+    "Winds above 2,000 km/h",
+    "Voyager 2 took 12 years"
+   ],
+   "why_src": [
+    "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html",
+    "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html",
+    "https://science.nasa.gov/neptune/neptune-facts/",
+    "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html",
+    "https://science.nasa.gov/neptune/neptune-facts/",
+    "https://science.nasa.gov/mission/voyager/voyager-2/"
+   ],
+   "tags": [
+    "Fastest winds",
+    "No ground",
+    "One flyby"
+   ],
+   "quote": {
+    "text": "Dark, cold, and whipped by supersonic winds",
+    "src": "NASA, Neptune: Facts",
+    "url": "https://science.nasa.gov/neptune/neptune-facts/"
+   },
+   "verdict": {
+    "text": "Neptune is so far from the Sun that high noon on the big blue planet would seem like dim twilight to us.",
+    "by": "NASA Science",
+    "src": "NASA, Neptune: Facts",
+    "url": "https://science.nasa.gov/neptune/neptune-facts/"
+   },
+   "fact": "It has finished only one orbit since we found it in 1846.",
+   "images": [
+    {
+     "paint": "neptune-orbit",
+     "label": "FROM ORBIT",
+     "face": [
+      0.5,
+      0.4,
+      0.25
+     ]
+    },
+    {
+     "paint": "neptune-ground",
+     "label": "IN THE CLOUDS",
+     "face": [
+      0.5,
+      0.42,
+      0.3
+     ]
+    }
+   ]
+  },
+  {
+   "rank": 4,
+   "name": "Io",
+   "alias": "The Volcano Moon",
+   "side": "Moon of Jupiter",
+   "trait": "Most volcanic world known",
+   "cover": 0,
+   "scores": [
+    94,
+    97,
+    100,
+    86,
+    96,
+    95
+   ],
+   "why": [
+    "Below −145 °C, beside lava",
+    "Billionths of a bar",
+    "36 Sv a day, 5x lethal",
+    "0.18 g, ground tides 100 m",
+    "Thin sulfur dioxide gas",
+    "422,000 km from Jupiter"
+   ],
+   "why_src": [
+    "https://photojournal.jpl.nasa.gov/catalog/PIA02524",
+    "https://en.wikipedia.org/wiki/Io_(moon)",
+    "https://www.astronomy.com/science/weird-object-jupiters-moon-io/",
+    "https://science.nasa.gov/jupiter/jupiter-moons/io/facts/",
+    "https://science.nasa.gov/jupiter/jupiter-moons/io/facts/",
+    "https://science.nasa.gov/jupiter/jupiter-moons/io/facts/"
+   ],
+   "tags": [
+    "Lava lakes",
+    "Sulfur air",
+    "Belt radiation"
+   ],
+   "quote": {
+    "text": "Constant volcanism and intense radiation make life as we know it unlikely on Io.",
+    "src": "NASA, Io: Facts",
+    "url": "https://science.nasa.gov/jupiter/jupiter-moons/io/facts/"
+   },
+   "verdict": {
+    "text": "Io is simply littered with volcanoes, and we caught a few of them in action",
+    "by": "Scott Bolton, Juno",
+    "src": "NASA, Juno at Io, 2024",
+    "url": "https://www.nasa.gov/missions/juno/nasas-juno-gives-aerial-views-of-mountain-lava-lake-on-io/"
+   },
+   "fact": "Jupiter strips about 1 ton of Io into space every second.",
+   "images": [
+    {
+     "paint": "io-orbit",
+     "label": "FROM ORBIT",
+     "face": [
+      0.5,
+      0.4,
+      0.25
+     ]
+    },
+    {
+     "paint": "io-ground",
+     "label": "ON THE GROUND",
+     "face": [
+      0.5,
+      0.42,
+      0.3
+     ]
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "name": "Venus",
+   "alias": "Earth's Evil Twin",
+   "side": "Rocky planet",
+   "trait": "Second planet from the Sun",
+   "cover": 0,
+   "scores": [
+    118,
+    116,
+    44,
+    81,
+    120,
+    107
+   ],
+   "why": [
+    "467 °C, melts lead",
+    "92 bar at the surface",
+    "Like under 400 m of rock",
+    "0.9 g, almost like home",
+    "CO2 and sulfuric acid cloud",
+    "Best lander: 127 minutes"
+   ],
+   "why_src": [
+    "https://science.nasa.gov/venus/venus-facts/",
+    "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+    "https://ar5iv.labs.arxiv.org/html/2101.00530",
+    "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+    "https://science.nasa.gov/venus/venus-facts/",
+    "https://www.guinnessworldrecords.com/world-records/78367-longest-time-survived-on-venus-by-a-spacecraft"
+   ],
+   "tags": [
+    "Acid clouds",
+    "Hottest planet",
+    "Crushing air"
+   ],
+   "quote": {
+    "text": "…a world of intense heat, crushing atmospheric pressure and clouds of corrosive acid",
+    "src": "NASA, Venus: Facts",
+    "url": "https://science.nasa.gov/venus/venus-facts/"
+   },
+   "verdict": {
+    "text": "It’s going to encounter enormous temperatures hot enough to melt lead and crushing depths.",
+    "by": "Jim Green, NASA",
+    "src": "NASA Gravity Assist podcast",
+    "url": "https://www.nasa.gov/podcasts/gravity-assist/gravity-assist-onward-to-venus-with-lori-glaze/"
+   },
+   "fact": "Its day (243 Earth days) is longer than its year (225).",
+   "images": [
+    {
+     "paint": "venus-orbit",
+     "label": "FROM ORBIT",
+     "face": [
+      0.5,
+      0.4,
+      0.25
+     ]
+    },
+    {
+     "paint": "venus-ground",
+     "label": "ON THE GROUND",
+     "face": [
+      0.5,
+      0.42,
+      0.3
+     ]
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "name": "Jupiter",
+   "alias": "The King of Planets",
+   "side": "Gas giant",
+   "trait": "Largest planet we have",
+   "cover": 0,
+   "scores": [
+    97,
+    104,
+    104,
+    96,
+    92,
+    105
+   ],
+   "why": [
+    "16,000 °C on probe entry",
+    "Probe went silent at 23 bar",
+    "20,000x Earth's belts",
+    "2.64 g at the 1 bar level",
+    "89.8% hydrogen, 10.2% He",
+    "Escape speed 59.5 km/s"
+   ],
+   "why_src": [
+    "https://science.nasa.gov/mission/galileo-jupiter-atmospheric-probe",
+    "https://ntrs.nasa.gov/citations/20210004966",
+    "https://science.nasa.gov/mission/europa-clipper/spacecraft-instruments-radiation-monitoring-study/",
+    "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
+    "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
+    "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html"
+   ],
+   "tags": [
+    "No ground",
+    "Killer belts",
+    "Giant storms"
+   ],
+   "quote": {
+    "text": "…crush, melt, and vaporize spacecraft trying to fly into the planet",
+    "src": "NASA, Jupiter: Facts",
+    "url": "https://science.nasa.gov/jupiter/jupiter-facts/"
+   },
+   "verdict": {
+    "text": "Without its protective shield, or radiation vault, Juno’s brain would get fried on the very first pass near Jupiter.",
+    "by": "Scott Bolton, Juno",
+    "src": "NASA JPL, Juno Armored Up, 2010",
+    "url": "https://www.jpl.nasa.gov/news/juno-armored-up-to-go-to-jupiter/"
+   },
+   "fact": "If it were a hollow shell, 1,000 Earths would fit inside.",
+   "images": [
+    {
+     "paint": "jupiter-orbit",
+     "label": "FROM ORBIT",
+     "face": [
+      0.5,
+      0.4,
+      0.25
+     ]
+    },
+    {
+     "paint": "jupiter-ground",
+     "label": "IN THE CLOUDS",
+     "face": [
+      0.5,
+      0.42,
+      0.3
+     ]
+    }
+   ]
+  },
+  {
+   "rank": 1,
+   "name": "The Sun",
+   "alias": "Our Only Star",
+   "side": "Star",
+   "trait": "Yellow dwarf, 4.5 billion yrs",
+   "cover": 0,
+   "scores": [
+    120,
+    96,
+    120,
+    106,
+    98,
+    108
+   ],
+   "why": [
+    "5,500 °C at the surface",
+    "0.000868 bar at surface",
+    "Flares: billions of H-bombs",
+    "28 g at the surface",
+    "Hydrogen and helium plasma",
+    "Escape speed 617.6 km/s"
+   ],
+   "why_src": [
+    "https://science.nasa.gov/sun/facts/",
+    "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html",
+    "https://science.nasa.gov/sun/facts/",
+    "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html",
+    "https://science.nasa.gov/sun/facts/",
+    "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html"
+   ],
+   "tags": [
+    "Plasma",
+    "Solar flares",
+    "No ground"
+   ],
+   "quote": {
+    "text": "Nothing could live on the Sun, but its energy is vital for most life on Earth.",
+    "src": "NASA, Sun: Facts",
+    "url": "https://science.nasa.gov/sun/facts/"
+   },
+   "verdict": {
+    "text": "Parker Solar Probe is braving one of the most extreme environments in space and exceeding all expectations",
+    "by": "Nour Rawafi, Parker Solar Probe",
+    "src": "NASA, closest pass to Sun, 2024",
+    "url": "https://science.nasa.gov/science-research/heliophysics/nasas-parker-solar-probe-makes-history-with-closest-pass-to-sun/"
+   },
+   "fact": "It would take 1.3 million Earths to fill it.",
+   "images": [
+    {
+     "paint": "sun-orbit",
+     "label": "FROM ORBIT",
+     "face": [
+      0.5,
+      0.4,
+      0.25
+     ]
+    },
+    {
+     "paint": "sun-ground",
+     "label": "SKIMMING IT",
+     "face": [
+      0.5,
+      0.42,
+      0.3
+     ]
+    }
+   ]
+  }
+ ],
+ "shorts": {
+  "3": {
+   "beats": 32,
+   "dust": 160,
+   "score": {
+    "chords": [
+     "Dm",
+     "Dm",
+     "Bb",
+     "A",
+     "Dm",
+     "Dm",
+     "Gm",
+     "Dm"
+    ],
+    "level": [
+     0.6,
+     1.05
+    ],
+    "pulse": true
+   },
+   "shots": [
+    {
+     "scene": "approach",
+     "world": "venus",
+     "at": 0,
+     "for": 3.4,
+     "from": 0.22,
+     "to": 1.25
+    },
+    {
+     "scene": "descent",
+     "world": "venus",
+     "at": 3.4,
+     "for": 6.6,
+     "land": 4.6,
+     "dark": 0.45,
+     "a": "#c8822c",
+     "b": "#ffdc90",
+     "d": "#5a2408",
+     "gauges": [
+      {
+       "label": "TEMPERATURE",
+       "from": 20,
+       "to": 457,
+       "unit": " °C",
+       "end": 4.6,
+       "curve": 1.6
+      },
+      {
+       "label": "PRESSURE",
+       "from": 1,
+       "to": 89,
+       "unit": " atm",
+       "end": 4.6,
+       "curve": 2.2
+      }
+     ]
+    },
+    {
+     "scene": "lander",
+     "world": "venus",
+     "at": 10,
+     "for": 6.8,
+     "dies": 6.3,
+     "gauges": [
+      {
+       "label": "MINUTES ALIVE",
+       "from": 0,
+       "to": 127,
+       "start": 0.4,
+       "end": 6.2,
+       "color": "#8fd8ff"
+      }
+     ]
+    },
+    {
+     "scene": "descent",
+     "world": "venus",
+     "at": 16.8,
+     "for": 3.2,
+     "land": 0
+    }
+   ],
+   "lines": [
+    {
+     "at": 0.5,
+     "text": "1 March 1982. Venera 13 drops into Venus."
+    },
+    {
+     "at": 3.8,
+     "text": "It was built to last 32 minutes."
+    },
+    {
+     "at": 8.2,
+     "text": "457 °C. 89 times our air pressure.",
+     "for": 1.6
+    },
+    {
+     "at": 10.5,
+     "text": "It filmed a panorama. It drilled the rock."
+    },
+    {
+     "at": 13.1,
+     "text": "It held on for 127 minutes.",
+     "for": 2.6
+    }
+   ],
+   "credits": [
+    {
+     "at": 10.4,
+     "for": 5.6,
+     "text": "Venera 13, NASA Space Science Data archive"
+    }
+   ],
+   "title": {
+    "at": 17.1,
+    "text": "VENUS",
+    "sub": "VENERA 13, 1982",
+    "color": "#ffb24a"
+   },
+   "cues": [
+    [
+     0,
+     "boomlow",
+     0.8
+    ],
+    [
+     3.4,
+     "wind",
+     1
+    ],
+    [
+     4.6,
+     "thunder",
+     0.5,
+     2
+    ],
+    [
+     6.2,
+     "crush",
+     0.5
+    ],
+    [
+     8,
+     "slam1",
+     1
+    ],
+    [
+     8,
+     "boomlow",
+     0.8
+    ],
+    [
+     10.4,
+     "beep",
+     0.6,
+     0
+    ],
+    [
+     11.02,
+     "beep",
+     0.6,
+     1
+    ],
+    [
+     11.64,
+     "beep",
+     0.6,
+     0
+    ],
+    [
+     12.26,
+     "beep",
+     0.6,
+     1
+    ],
+    [
+     12.88,
+     "beep",
+     0.6,
+     0
+    ],
+    [
+     13.5,
+     "beep",
+     0.6,
+     1
+    ],
+    [
+     14.120000000000001,
+     "beep",
+     0.6,
+     0
+    ],
+    [
+     14.74,
+     "beep",
+     0.6,
+     1
+    ],
+    [
+     15.36,
+     "beep",
+     0.6,
+     0
+    ],
+    [
+     15.98,
+     "beep",
+     0.6,
+     1
+    ],
+    [
+     13.5,
+     "heart",
+     0.6
+    ],
+    [
+     14.9,
+     "heart",
+     0.8
+    ],
+    [
+     16.3,
+     "subdrop",
+     1
+    ],
+    [
+     16.3,
+     "glass",
+     0.8
+    ]
+   ]
+  },
+  "2": {
+   "beats": 32,
+   "dust": 160,
+   "score": {
+    "chords": [
+     "Dm",
+     "Bb",
+     "Gm",
+     "A",
+     "Dm",
+     "Bb",
+     "Gm",
+     "Dm"
+    ],
+    "level": [
+     0.6,
+     1.1
+    ],
+    "pulse": true
+   },
+   "shots": [
+    {
+     "scene": "approach",
+     "world": "jupiter",
+     "at": 0,
+     "for": 3.2,
+     "from": 0.25,
+     "to": 1.1
+    },
+    {
+     "scene": "entry",
+     "world": "jupiter",
+     "at": 3.2,
+     "for": 4.4,
+     "gauges": [
+      {
+       "label": "BRAKING",
+       "from": 0,
+       "to": 228,
+       "unit": " g",
+       "end": 3.6,
+       "curve": 2
+      },
+      {
+       "label": "HEAT AROUND IT",
+       "from": 0,
+       "to": 16000,
+       "unit": " °C",
+       "end": 3.6,
+       "curve": 1.4
+      }
+     ]
+    },
+    {
+     "scene": "descent",
+     "world": "jupiter",
+     "at": 7.6,
+     "for": 6.4,
+     "dark": 0.85,
+     "bolts": true,
+     "a": "#a85a30",
+     "b": "#ffd8a8",
+     "d": "#2c140c",
+     "gauges": [
+      {
+       "label": "DEPTH",
+       "from": 0,
+       "to": 180,
+       "unit": " km",
+       "end": 6
+      },
+      {
+       "label": "PRESSURE",
+       "from": 0,
+       "to": 23,
+       "unit": " bar",
+       "end": 6,
+       "curve": 1.8
+      }
+     ]
+    },
+    {
+     "scene": "signal",
+     "world": "jupiter",
+     "at": 14,
+     "for": 2.8,
+     "dies": 0.9,
+     "color": "#ffb070"
+    },
+    {
+     "scene": "approach",
+     "world": "jupiter",
+     "at": 16.8,
+     "for": 3.2,
+     "from": 0.95,
+     "to": 1.0
+    }
+   ],
+   "lines": [
+    {
+     "at": 0.4,
+     "text": "7 December 1995. We drop a probe into Jupiter."
+    },
+    {
+     "at": 3.5,
+     "text": "It hits the air at 170,590 km/h."
+    },
+    {
+     "at": 7.9,
+     "text": "It lives. It sends data for 58 minutes."
+    },
+    {
+     "at": 11.3,
+     "text": "180 km down, the radio dies."
+    },
+    {
+     "at": 14.2,
+     "text": "Hours later, by estimate, it was vapor."
+    }
+   ],
+   "credits": [
+    {
+     "at": 3.6,
+     "for": 9,
+     "text": "Galileo probe, NASA"
+    }
+   ],
+   "title": {
+    "at": 17.1,
+    "text": "JUPITER",
+    "sub": "GALILEO PROBE, 1995",
+    "color": "#ffd0a0"
+   },
+   "cues": [
+    [
+     0,
+     "boomlow",
+     0.8
+    ],
+    [
+     1.2,
+     "riser",
+     0.8
+    ],
+    [
+     3.3,
+     "exboom",
+     0.8
+    ],
+    [
+     3.4,
+     "thunder",
+     0.6,
+     1
+    ],
+    [
+     5.4,
+     "riser",
+     0.7
+    ],
+    [
+     7.6,
+     "subdrop",
+     0.8
+    ],
+    [
+     7.8,
+     "wind",
+     1
+    ],
+    [
+     9.1,
+     "thunder",
+     0.6,
+     3
+    ],
+    [
+     11.3,
+     "thunder",
+     0.6,
+     4
+    ],
+    [
+     12.6,
+     "crush",
+     0.9
+    ],
+    [
+     14,
+     "beep",
+     0.8,
+     2
+    ],
+    [
+     14.45,
+     "beep",
+     0.8,
+     2
+    ],
+    [
+     14.9,
+     "suck",
+     0.4
+    ],
+    [
+     14.9,
+     "subdrop",
+     0.8
+    ]
+   ]
+  },
+  "1": {
+   "beats": 36,
+   "dust": 260,
+   "score": {
+    "chords": [
+     "Dm",
+     "F",
+     "Bb",
+     "C",
+     "Dm",
+     "Gm",
+     "A",
+     "D",
+     "D"
+    ],
+    "level": [
+     0.6,
+     1.2
+    ],
+    "pulse": true
+   },
+   "shots": [
+    {
+     "scene": "approach",
+     "world": "sun",
+     "at": 0,
+     "for": 3.6,
+     "from": 0.1,
+     "to": 0.62
+    },
+    {
+     "scene": "dive",
+     "at": 3.6,
+     "for": 6.8,
+     "from": 0.05,
+     "to": 0.6,
+     "gauges": [
+      {
+       "label": "SPEED",
+       "from": 500000,
+       "to": 692000,
+       "unit": " km/h",
+       "end": 6
+      },
+      {
+       "label": "TO THE SURFACE",
+       "from": 20,
+       "to": 6.1,
+       "digits": 1,
+       "unit": " million km",
+       "end": 6
+      }
+     ]
+    },
+    {
+     "scene": "dive",
+     "at": 10.4,
+     "for": 3.6,
+     "from": 0.62,
+     "to": 1.0
+    },
+    {
+     "scene": "signal",
+     "world": "sun",
+     "at": 14,
+     "for": 4.6,
+     "back": 3.2,
+     "color": "#ffe08a"
+    },
+    {
+     "scene": "dive",
+     "at": 18.6,
+     "for": 3.9,
+     "from": 0.3,
+     "to": 0.2,
+     "probe": false
+    }
+   ],
+   "lines": [
+    {
+     "at": 0.4,
+     "text": "24 December 2024. A probe dives past the Sun."
+    },
+    {
+     "at": 4.0,
+     "text": "6.1 million km from the surface. A record."
+    },
+    {
+     "at": 7.2,
+     "text": "Nothing we have built has ever gone faster."
+    },
+    {
+     "at": 10.7,
+     "text": "Its shield is made for over 1,400 °C."
+    },
+    {
+     "at": 14.2,
+     "text": "During the pass, Earth hears nothing."
+    },
+    {
+     "at": 17.1,
+     "text": "26 December. One tone arrives.",
+     "for": 1.4
+    }
+   ],
+   "credits": [
+    {
+     "at": 4,
+     "for": 9,
+     "text": "Parker Solar Probe, NASA"
+    }
+   ],
+   "title": {
+    "at": 19.1,
+    "text": "THE SUN",
+    "sub": "PARKER SOLAR PROBE, 2024. IT MADE IT.",
+    "color": "#fff0b8"
+   },
+   "cues": [
+    [
+     0,
+     "boomlow",
+     0.8
+    ],
+    [
+     1.5,
+     "riser",
+     0.7
+    ],
+    [
+     3.6,
+     "exboom",
+     0.7
+    ],
+    [
+     3.8,
+     "wind",
+     0.8
+    ],
+    [
+     8.3,
+     "riser",
+     0.9
+    ],
+    [
+     10.4,
+     "thunder",
+     0.7,
+     1
+    ],
+    [
+     10.4,
+     "exboom",
+     0.6
+    ],
+    [
+     13.6,
+     "suck",
+     0.5
+    ],
+    [
+     14,
+     "subdrop",
+     0.7
+    ],
+    [
+     15.4,
+     "heart",
+     0.7
+    ],
+    [
+     16.4,
+     "heart",
+     0.7
+    ],
+    [
+     17.2,
+     "beep",
+     1,
+     5
+    ],
+    [
+     17.2,
+     "choirhit",
+     0.7
+    ],
+    [
+     17.75,
+     "beep",
+     0.8,
+     5
+    ]
+   ]
+  }
+ },
+ "sources": [
+  {
+   "title": "Titan: Facts",
+   "who": "NASA",
+   "where": "science.nasa.gov"
+  },
+  {
+   "title": "Mars: Facts",
+   "who": "NASA",
+   "where": "science.nasa.gov"
+  },
+  {
+   "title": "Moon: Facts",
+   "who": "NASA",
+   "where": "science.nasa.gov"
+  },
+  {
+   "title": "Weather on the Moon",
+   "who": "NASA",
+   "where": "science.nasa.gov"
+  },
+  {
+   "title": "Pluto: Facts",
+   "who": "NASA",
+   "where": "science.nasa.gov"
+  },
+  {
+   "title": "Mercury: Facts",
+   "who": "NASA",
+   "where": "science.nasa.gov"
+  },
+  {
+   "title": "Europa: Facts",
+   "who": "NASA",
+   "where": "science.nasa.gov"
+  },
+  {
+   "title": "Saturn: Facts",
+   "who": "NASA",
+   "where": "science.nasa.gov"
+  },
+  {
+   "title": "Neptune: Facts",
+   "who": "NASA",
+   "where": "science.nasa.gov"
+  },
+  {
+   "title": "Io: Facts",
+   "who": "NASA",
+   "where": "science.nasa.gov"
+  },
+  {
+   "title": "Venus: Facts",
+   "who": "NASA",
+   "where": "science.nasa.gov"
+  },
+  {
+   "title": "Jupiter: Facts",
+   "who": "NASA",
+   "where": "science.nasa.gov"
+  },
+  {
+   "title": "Sun: Facts",
+   "who": "NASA",
+   "where": "science.nasa.gov"
+  },
+  {
+   "title": "Mars Fact Sheet",
+   "who": "NASA NSSDCA",
+   "where": "nssdc.gsfc.nasa.gov"
+  },
+  {
+   "title": "Moon Fact Sheet",
+   "who": "NASA NSSDCA",
+   "where": "nssdc.gsfc.nasa.gov"
+  },
+  {
+   "title": "Pluto Fact Sheet",
+   "who": "NASA NSSDCA",
+   "where": "nssdc.gsfc.nasa.gov"
+  },
+  {
+   "title": "Mercury Fact Sheet",
+   "who": "NASA NSSDCA",
+   "where": "nssdc.gsfc.nasa.gov"
+  },
+  {
+   "title": "Saturn Fact Sheet",
+   "who": "NASA NSSDCA",
+   "where": "nssdc.gsfc.nasa.gov"
+  },
+  {
+   "title": "Neptune Fact Sheet",
+   "who": "NASA NSSDCA",
+   "where": "nssdc.gsfc.nasa.gov"
+  },
+  {
+   "title": "Venus Fact Sheet",
+   "who": "NASA NSSDCA",
+   "where": "nssdc.gsfc.nasa.gov"
+  },
+  {
+   "title": "Jupiter Fact Sheet",
+   "who": "NASA NSSDCA",
+   "where": "nssdc.gsfc.nasa.gov"
+  },
+  {
+   "title": "Sun Fact Sheet",
+   "who": "NASA NSSDCA",
+   "where": "nssdc.gsfc.nasa.gov"
+  },
+  {
+   "title": "Titan (moon)",
+   "who": "Wikipedia",
+   "where": "en.wikipedia.org"
+  },
+  {
+   "title": "Europa (moon)",
+   "who": "Wikipedia",
+   "where": "en.wikipedia.org"
+  },
+  {
+   "title": "Io (moon)",
+   "who": "Wikipedia",
+   "where": "en.wikipedia.org"
+  },
+  {
+   "title": "Polarized cosmic radiation doses",
+   "who": "arXiv 2101.00530",
+   "where": "ar5iv.labs.arxiv.org"
+  },
+  {
+   "title": "Cassini: Quick Facts",
+   "who": "NASA",
+   "where": "science.nasa.gov"
+  },
+  {
+   "title": "Dragonfly Will Fly Around Titan",
+   "who": "NASA",
+   "where": "nasa.gov"
+  },
+  {
+   "title": "First Radiation Measurements on Mars",
+   "who": "Southwest Research Institute",
+   "where": "swri.org"
+  },
+  {
+   "title": "Perseverance Rover Safely Lands",
+   "who": "NASA",
+   "where": "nasa.gov"
+  },
+  {
+   "title": "Radiation Dose Rates on Lunar Surface",
+   "who": "Sci.News",
+   "where": "sci.news"
+  },
+  {
+   "title": "Cosmic radiation on the Moon",
+   "who": "DLR",
+   "where": "dlr.de"
+  },
+  {
+   "title": "July 20, 1969: One Giant Leap",
+   "who": "NASA",
+   "where": "nasa.gov"
+  },
+  {
+   "title": "New Horizons",
+   "who": "NASA",
+   "where": "science.nasa.gov"
+  },
+  {
+   "title": "From Mountains to Moons",
+   "who": "NASA",
+   "where": "nasa.gov"
+  },
+  {
+   "title": "NASA Celebrates MESSENGER Mission",
+   "who": "Johns Hopkins APL",
+   "where": "jhuapl.edu"
+  },
+  {
+   "title": "Europa Clipper: Quick Facts",
+   "who": "NASA JPL",
+   "where": "jpl.nasa.gov"
+  },
+  {
+   "title": "Jupiter's radiation belts",
+   "who": "ESA",
+   "where": "esa.int"
+  },
+  {
+   "title": "Europa Glows",
+   "who": "NASA JPL",
+   "where": "jpl.nasa.gov"
+  },
+  {
+   "title": "Europa Clipper Radiation Monitoring",
+   "who": "NASA",
+   "where": "science.nasa.gov"
+  },
+  {
+   "title": "Cassini Ends Its Historic Exploration",
+   "who": "NASA",
+   "where": "nasa.gov"
+  },
+  {
+   "title": "Voyager 2",
+   "who": "NASA",
+   "where": "science.nasa.gov"
+  },
+  {
+   "title": "Temperature Maps of Loki, PIA02524",
+   "who": "NASA Photojournal",
+   "where": "photojournal.jpl.nasa.gov"
+  },
+  {
+   "title": "Volcanic Fireworks on Io",
+   "who": "NASA JPL",
+   "where": "jpl.nasa.gov"
+  },
+  {
+   "title": "Weird Object: Jupiter's Moon Io",
+   "who": "Astronomy magazine",
+   "where": "astronomy.com"
+  },
+  {
+   "title": "Mountain and Lava Lake on Io",
+   "who": "NASA",
+   "where": "nasa.gov"
+  },
+  {
+   "title": "Venera 13 Descent Craft (archived)",
+   "who": "NASA NSSDCA",
+   "where": "web.archive.org"
+  },
+  {
+   "title": "Beyond Earth (Siddiqi, 2018)",
+   "who": "NASA History",
+   "where": "nasa.gov"
+  },
+  {
+   "title": "Longest time survived on Venus",
+   "who": "Guinness World Records",
+   "where": "guinnessworldrecords.com"
+  },
+  {
+   "title": "Onward to Venus, with Lori Glaze",
+   "who": "NASA Gravity Assist",
+   "where": "nasa.gov"
+  },
+  {
+   "title": "Galileo Jupiter Atmospheric Probe",
+   "who": "NASA",
+   "where": "science.nasa.gov"
+  },
+  {
+   "title": "Galileo Probe Entry Timeline",
+   "who": "NASA NSSDCA",
+   "where": "nssdc.gsfc.nasa.gov"
+  },
+  {
+   "title": "Galileo Probe Suggests Reappraisal",
+   "who": "NASA JPL",
+   "where": "jpl.nasa.gov"
+  },
+  {
+   "title": "Project Galileo at Jupiter",
+   "who": "NASA NTRS",
+   "where": "ntrs.nasa.gov"
+  },
+  {
+   "title": "Juno Armored Up to Go to Jupiter",
+   "who": "NASA JPL",
+   "where": "jpl.nasa.gov"
+  },
+  {
+   "title": "Closest Pass to Sun",
+   "who": "NASA",
+   "where": "science.nasa.gov"
+  },
+  {
+   "title": "Reports Successful Closest Approach",
+   "who": "NASA",
+   "where": "science.nasa.gov"
+  },
+  {
+   "title": "Parker Solar Probe blog",
+   "who": "NASA",
+   "where": "science.nasa.gov"
+  },
+  {
+   "title": "Parker Solar Probe",
+   "who": "NASA",
+   "where": "science.nasa.gov"
+  },
+  {
+   "title": "Why Won't Parker Solar Probe Melt?",
+   "who": "NASA",
+   "where": "nasa.gov"
+  },
+  {
+   "title": "Photo Gallery: Venus",
+   "who": "NASA NSSDCA",
+   "where": "nssdc.gsfc.nasa.gov"
+  }
+ ]
+}
