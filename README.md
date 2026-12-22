@@ -8,7 +8,7 @@ Six-axis scores that climb from B to EX+, portraits that change with the grade, 
 
 [![Watch: Marvel top 30](https://github.com/flowith-ai/rank-anything/releases/latest/download/marvel-cover.jpg)](https://github.com/flowith-ai/rank-anything/releases/latest/download/marvel-power-ranking-en.mp4)
 
-[**Marvel Power Ranking, top 30** · 11:25](https://github.com/flowith-ai/rank-anything/releases/latest/download/marvel-power-ranking-en.mp4) · [The 90-second cut](https://github.com/flowith-ai/rank-anything/releases/latest/download/marvel-highlights.mp4) · [Solar System Danger Ranking, top 12 · 5:17](https://github.com/flowith-ai/rank-anything/releases/latest/download/solar-system-danger-ranking.mp4)
+[**Marvel Power Ranking, top 30** · 11:27](https://github.com/flowith-ai/rank-anything/releases/latest/download/marvel-power-ranking-en.mp4) · [The 90-second cut](https://github.com/flowith-ai/rank-anything/releases/latest/download/marvel-highlights.mp4) · [Solar System Danger Ranking, top 12 · 5:17](https://github.com/flowith-ai/rank-anything/releases/latest/download/solar-system-danger-ranking.mp4)
 
 | ![A card on its way up](docs/media/card.jpg) | ![The last grade](docs/media/explus.jpg) |
 |:--:|:--:|

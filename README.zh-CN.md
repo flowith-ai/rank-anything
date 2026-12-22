@@ -4,7 +4,7 @@
 
 六个维度打分，评级从 B 一路涨到 EX+；头像跟着评级换；前 20、前 10、前 5、前三各有一段转场；最后三名每人一段小短片；配乐随分数加层；片尾列出处。每一帧都是代码画的，1080p、60 帧。
 
-[**漫威战力排行 TOP 30** · 11:25](https://github.com/flowith-ai/rank-anything/releases/latest/download/marvel-power-ranking-en.mp4) · [90 秒精华](https://github.com/flowith-ai/rank-anything/releases/latest/download/marvel-highlights.mp4) · [太阳系危险排行 TOP 12 · 5:17](https://github.com/flowith-ai/rank-anything/releases/latest/download/solar-system-danger-ranking.mp4)
+[**漫威战力排行 TOP 30** · 11:27](https://github.com/flowith-ai/rank-anything/releases/latest/download/marvel-power-ranking-en.mp4) · [90 秒精华](https://github.com/flowith-ai/rank-anything/releases/latest/download/marvel-highlights.mp4) · [太阳系危险排行 TOP 12 · 5:17](https://github.com/flowith-ai/rank-anything/releases/latest/download/solar-system-danger-ranking.mp4)
 
 | ![评级往上爬](docs/media/card.jpg) | ![最后一级](docs/media/explus.jpg) |
 |:--:|:--:|
