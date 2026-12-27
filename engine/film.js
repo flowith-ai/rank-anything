@@ -1,6 +1,6 @@
 // A small shot language for the top-three shorts, the opening and the big transitions.
 // A shot shows a clip (your footage), an image, or a scene drawn by code. Text and light go on top.
-import { W, H, TEXT, cl, lerp, ss, out, rnd, al, GOLD, RED } from './util.js';
+import { W, H, V, TEXT, cl, lerp, ss, out, rnd, al, GOLD, RED } from './util.js';
 
 // Colour grades. Pick one per shot with `grade`, adjust single values with `look`.
 export const GRADES = {
@@ -54,7 +54,7 @@ export class Film {
       let tex, cr;
       if (s.image) {
         tex = gpu.image(s.image);
-        const ar = tex.w / tex.h / (16 / 9);
+        const ar = tex.w / tex.h / (W / H);
         cr = ar > 1 ? [1 / ar / z, 1 / z] : [1 / z, ar / z];
       } else {
         if (!s.bmp) return;
@@ -78,10 +78,11 @@ export function subtitle(X, t, lines) {
     if (!s.text || t < s.at - 0.1 || t > s.at + s.for + 0.35) continue;
     c.save();
     c.globalAlpha = ss((t - s.at + 0.1) / 0.22) * (1 - ss((t - s.at - s.for) / 0.35));
-    T.font(TEXT.cjk ? 43 : 50, 'Strong');
+    if (V) T.fit(s.text, TEXT.cjk ? 60 : 56, 'Strong', 980 - (TEXT.cjk ? 3 : 1.5) * [...s.text].length);
+    else T.font(TEXT.cjk ? 43 : 50, 'Strong');
     c.shadowColor = '#000';
     c.shadowBlur = 14;
-    T.sp(s.text, W / 2, 1028, s.color || '#f4ecdc', TEXT.cjk ? 3 : 1.5, 'center');
+    T.sp(s.text, W / 2, V ? 1488 : 1028, s.color || '#f4ecdc', TEXT.cjk ? 3 : 1.5, 'center');
     c.restore();
   }
 }
@@ -94,8 +95,8 @@ export function credit(X, t, list) {
     c.save();
     c.globalAlpha = 0.92 * ss((t - s.at) / 0.5) * (1 - ss((t - (s.at + s.for - 0.5)) / 0.5));
     T.font(TEXT.cjk ? 27 : 32, 'Body');
-    T.txt(s.text, 92, 88, '#d9c9a4');
-    T.rect(72, 64, 3, 27, RED);
+    T.txt(s.text, V ? 80 : 92, V ? 174 : 88, '#d9c9a4');
+    T.rect(V ? 60 : 72, V ? 150 : 64, 3, 27, RED);
     c.restore();
   }
 }
@@ -114,7 +115,7 @@ export function slam(X, t, w) {
     c.translate(w.x ?? W / 2, w.y ?? H / 2);
     c.scale(k, k);
     if (shadow) { c.shadowColor = shadow; c.shadowBlur = 34; }
-    P.fit(w.text, px, f, 1640); // a long line shrinks to fit the frame
+    P.fit(w.text, px, f, W * 0.9 - px * 0.02 * [...w.text].length); // a long line shrinks to fit the frame
     P.sp(w.text, 0, px * 0.34, col, px * 0.02, 'center');
     c.restore();
   };
@@ -134,7 +135,7 @@ export function title(X, t, o) {
   c.globalAlpha = a;
   c.translate(W / 2, H / 2 - 20);
   c.scale(s, s);
-  T.fit(o.text, px, 'Brush', 1560);
+  T.fit(o.text, px, 'Brush', W * 0.85 - px * 0.05 * [...o.text].length);
   c.shadowColor = '#000';
   c.shadowBlur = 50;
   T.sp(o.text, 0, px * 0.34, '#fff6e2', px * 0.05, 'center');
@@ -143,13 +144,13 @@ export function title(X, t, o) {
   g.globalAlpha = (0.25 + 0.75 * Math.exp(-d * 1.6)) * a;
   g.translate(W / 2, H / 2 - 20);
   g.scale(s, s);
-  G.fit(o.text, px, 'Brush', 1560);
+  G.fit(o.text, px, 'Brush', W * 0.85 - px * 0.05 * [...o.text].length);
   G.sp(o.text, 0, px * 0.34, o.color || GOLD, px * 0.05, 'center');
   g.restore();
   if (!o.sub) return;
   c.save();
   c.globalAlpha = ss((d - 0.7) / 0.6);
-  T.font(34, 'Strong');
+  T.fit(o.sub, 34, 'Strong', W * 0.86 - 12 * [...o.sub].length);
   T.sp(o.sub, W / 2, H / 2 + 190, '#e9d7ae', 12, 'center');
   const wl = 260 * out((d - 0.6) / 1.2);
   T.rect(W / 2 - wl, H / 2 + 128, wl * 2, 1.5, '#e9d7ae90');

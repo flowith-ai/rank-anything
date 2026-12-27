@@ -1,10 +1,12 @@
 // One card: rank slam -> portrait -> the dial fills grade by grade -> reasons, quote, verdict.
-import { TEXT, wrapW, W, H, BT, cl, lerp, ss, out, inn, rnd, pulse, TIER, CAP, C1, C2, tierOf, mixHex, al, PAPER, DIM, GOLD, RED } from './util.js';
+import { TEXT, wrapW, wrapC, W, H, V, BT, cl, lerp, ss, out, inn, rnd, pulse, TIER, CAP, C1, C2, tierOf, mixHex, al, PAPER, DIM, GOLD, RED } from './util.js';
 
-export const CX = 950, CY = 456, R = 240; // the dial
+export let CX = 950, CY = 456, R = 240, Z = 1; // the dial: centre, radius, and its size against the wide layout
+/** Tall films: picture on top, dial in the middle, ladder along the bottom. */
+export const layout = () => { CX = 540; CY = 1112; R = 185; Z = R / 240; };
 const HX = (i) => [Math.sin((i * Math.PI) / 3), -Math.cos((i * Math.PI) / 3)];
 // 60 sits a third of the way out, 100 on the frame, anything above breaks through it
-const radius = (v) => R * (v <= 60 ? 0.14 + (0.22 * v) / 60 : v <= 100 ? 0.36 + (0.64 * (v - 60)) / 40 : 1 + (v - 100) * 0.125);
+const radius = (v) => R * (v <= 60 ? 0.14 + (0.22 * v) / 60 : v <= 100 ? 0.36 + (0.64 * (v - 60)) / 40 : 1 + (v - 100) * (V ? 0.068 : 0.125));
 
 /** Beats on which the card reaches each of its grades. Short cards squeeze the ladder, never the order. */
 export function ladder(p) {
@@ -162,8 +164,15 @@ export function drawCard(X, p, t, style, ringWord) {
     const s = (m.fh * m.h) / (m.want ?? (m.line ? 165 : 285)), z = s / (1 + 0.05 * ss(t / D) + 0.02 * k);
     return [z / m.w, z / m.h, m.fx - ((m.tx ?? 352) * z) / m.w, m.fy - ((m.ty ?? 395) * z) / m.h];
   };
+  // tall: the picture fills the top of the frame and the face stays left of the quote
+  const cropTall = (m, k) => {
+    const want = Math.min(500, Math.max(290, (1090 * m.fh * m.h) / m.w, (m.fh * 800) / (m.fy + 0.55))), s = (m.fh * m.h) / want, z = s / (1 + 0.05 * ss(t / D) + 0.02 * k), wd = m.w / s, hd = m.h / s;
+    const x = wd < 1085 ? 540 + (m.fx - 0.5) * wd : Math.min(m.fx * wd - 4, Math.max(1084 - (1 - m.fx) * wd, 430)), y = Math.min(m.fy * hd - 4, 350);
+    return [z / m.w, z / m.h, m.fx - (x * z) / m.w, m.fy - (y * z) / m.h];
+  };
+  const cropped = V ? cropTall : crop;
   gpu.pass('port', gpu.scene, {
-    A: gpu.image(A.url), B: gpu.image(B.url), ra: crop(A, ia), rb: crop(B, ib), p: pp, mode, t, inn: cl((t - 0.28) / 0.75),
+    A: gpu.image(A.url), B: gpu.image(B.url), ra: cropped(A, ia), rb: cropped(B, ib), p: pp, mode, t, inn: cl((t - 0.28) / 0.75),
     line0: A.line ? 1 : 0, line1: B.line ? 1 : 0, key0: A.key ? 1 : 0, key1: B.key ? 1 : 0,
     flash: 0.9 * pulse(lt, 0.16) * (pp > 0 ? 1 : 0) + 0.6 * pulse(t - 0.3, 0.12) * (t > 0.3 ? 1 : 0),
     dim: 1, col: hex(c1), sway: [Math.sin(t * 0.55 + p.rank), Math.cos(t * 0.43) * 0.6], seed: p.rank * 0.13 + ia,
@@ -173,7 +182,7 @@ export function drawCard(X, p, t, style, ringWord) {
   const jit = ten * 7;
   const P = st.vals.map((v, i) => {
     const h = HX(i), bump = 1 + 0.05 * pulse(st.since, 0.25) * (st.k >= 0 ? 1 : 0);
-    const r = Math.min(radius(v) * bump, i === 3 ? 376 : 1e9) + (rnd(i + Math.floor(t * 40)) - 0.5) * jit;
+    const r = Math.min(radius(v) * bump, i === 3 ? 376 * Z : 1e9) + (rnd(i + Math.floor(t * 40)) - 0.5) * jit;
     return [CX + h[0] * r, CY + h[1] * r];
   });
   const polyOn = ss((t - L.starts[0]) / 0.4);
@@ -186,6 +195,7 @@ export function drawCard(X, p, t, style, ringWord) {
   g.globalCompositeOperation = 'lighter';
   const spin = t * 0.05 + p.rank, burst = st.k >= 0 ? 0.05 * pulse(st.since, 0.35) : 0, open = lerp(1.5, 1, out((t - 0.5) / 0.9));
   const ring = (img, rot, sc, a) => {
+    sc *= Z;
     X.tmp.clear();
     const q = X.tmp.c;
     q.save(); q.translate(CX, CY); q.rotate(rot); q.scale(sc, sc); q.drawImage(img, -450, -450); q.restore();
@@ -258,7 +268,7 @@ export function drawCard(X, p, t, style, ringWord) {
   const letter = (pen, glow) => {
     if (st.k < 0) return;
     const c = pen.c, d = st.since, n = [...st.tier].length;
-    const s = (st.k >= 5 ? lerp(lerp(8, st.k === 6 ? 3.1 : 2.6, out(d / 0.16)), 1, ss((d - (st.k === 6 ? 0.95 : 0.7)) / 0.35)) : lerp(3.4 + st.k * 0.35, 1, out(d / 0.24))) * (1 + 0.1 * pulse(d - 0.2, 0.3) * (d > 0.2 ? 1 : 0));
+    const s = (st.k >= 5 ? lerp(lerp(8, st.k === 6 ? 3.1 : 2.6, out(d / 0.16)), 1, ss((d - (st.k === 6 ? 0.95 : 0.7)) / 0.35)) : lerp(3.4 + st.k * 0.35, 1, out(d / 0.24))) * (1 + 0.1 * pulse(d - 0.2, 0.3) * (d > 0.2 ? 1 : 0)) * Z;
     const size = n <= 1 ? 200 : n === 2 ? 180 : n === 3 ? 150 : 440 / n;
     c.save();
     c.globalAlpha = cl(d / 0.05) * a0;
@@ -278,12 +288,24 @@ export function drawCard(X, p, t, style, ringWord) {
   letter(G, true);
 
   // the ladder on the right
-  const MX = EN ? 1562 : 1492, M0 = 846, M1 = 128, rung = (i) => lerp(M0, M1, i / 6);
+  const MX = EN ? 1562 : 1492, M0 = 846, M1 = 128, rung = (i) => lerp(M0, M1, i / 6), MY = 1712, X0 = 112, X1 = 962, step = (i) => lerp(X0, X1, i / 6);
   let lv = -1;
   for (let j = 0; j < L.n; j++) if (t >= L.starts[j]) lv = j - 1 + cl((t - L.starts[j]) / (L.hits[j] - L.starts[j]));
   const yy = lv < 0 ? lerp(M0 + 46, M0, cl(lv + 1)) : rung(lv);
+  if (V) { // along the bottom instead
+    const xx = lv < 0 ? lerp(X0 - 52, X0, cl(lv + 1)) : step(lv), q = g.createLinearGradient(X0 - 52, 0, xx, 0);
+    q.addColorStop(0, al(c1, 0.25)); q.addColorStop(1, al(c1, 1));
+    g.save();
+    g.globalAlpha = a0;
+    g.fillStyle = q;
+    g.fillRect(X0 - 52, MY - 5, xx - X0 + 52, 10);
+    G.arc(xx, MY, 12 + 4 * Math.sin(t * 12), 0, 7, '#fff6e2', 3);
+    G.line([[xx, MY - 26], [xx, MY + 26]], al('#ffffff', 0.9), 2);
+    for (let i = 0; i <= st.k; i++) { const e = 1 + pulse(t - L.hits[i], 0.4) * 2; G.poly([[0, -10], [10, 0], [0, 10], [-10, 0]].map((z) => [step(i) + z[0] * e, MY + z[1] * e]), C1[TIER[i]]); }
+    g.restore();
+  }
   g.save();
-  g.globalAlpha = a0;
+  g.globalAlpha = V ? 0 : a0;
   const gr = g.createLinearGradient(0, M0 + 46, 0, yy);
   gr.addColorStop(0, al(c1, 0.25)); gr.addColorStop(1, al(c1, 1));
   g.fillStyle = gr;
@@ -298,7 +320,7 @@ export function drawCard(X, p, t, style, ringWord) {
   // ---- particles
   const bursts = L.hits.map((h, k) => ({ x: CX, y: CY, t: h, p: [0.5, 0.65, 0.85, 1.05, 1.35, 2.1, 2.6][k], c: hex(C1[TIER[k]]), r: R * 0.6 })).filter((b) => t >= b.t && t - b.t < 2.2);
   if (t < 2) bursts.push({ x: W / 2, y: H / 2, t: 0, p: 1.1, c: hex(c1), r: 60 });
-  S.forEach((s) => { if (t >= s.t && t - s.t < 2) bursts.push({ x: 420, y: 430, t: s.t, p: 0.7, c: hex(c2), r: 120 }); });
+  S.forEach((s) => { if (t >= s.t && t - s.t < 2) bursts.push({ x: V ? 450 : 420, y: V ? 350 : 430, t: s.t, p: 0.7, c: hex(c2), r: 120 }); });
   gpu.particles(t, bursts, 380 + Math.max(0, st.k) * 160, hex(c1).map((x) => x * 0.9 + 0.06));
 
   // ---- text layer
@@ -308,6 +330,7 @@ export function drawCard(X, p, t, style, ringWord) {
   c.globalAlpha = a0;
   if (t > 0.6) {
     c.save();
+    c.translate(0, V ? 38 : 0);
     c.globalAlpha = a0 * out((t - 0.62) / 0.4);
     T.font(30, 'Display').txt('NO.', 62, 92, c1);
     T.font(132, 'Display');
@@ -317,10 +340,11 @@ export function drawCard(X, p, t, style, ringWord) {
     c.restore();
   }
   // name block
+  const NY = V ? -250 : 0;
   {
     const nb = out((t - 0.75) / 0.5), n = [...p.name].length, px = n <= 3 ? 136 : n === 4 ? 122 : 100, NM = EN ? p.name.toUpperCase() : p.name, AL = EN ? p.alias.toUpperCase() : p.alias;
     c.save();
-    c.translate(-60 * (1 - nb), 0);
+    c.translate(-60 * (1 - nb), NY);
     c.globalAlpha = a0 * nb;
     if (AL) {
       T.font(EN ? 37 : 34, 'Label');
@@ -335,8 +359,8 @@ export function drawCard(X, p, t, style, ringWord) {
     T.font(EN ? 34 : 29, 'Label');
     c.globalAlpha = a0 * out((t - 1) / 0.5);
     const cw = T.w(p.side);
-    T.txt(p.side, 60, 996, GOLD);
-    if (p.trait) T.txt('/  ' + p.trait, 60 + cw + 16, 996, DIM);
+    T.txt(p.side, 60, 996 + NY, GOLD);
+    if (p.trait) T.txt('/  ' + p.trait, 60 + cw + 16, 996 + NY, DIM);
     c.globalAlpha = a0;
   }
   // tags slam in
@@ -346,7 +370,7 @@ export function drawCard(X, p, t, style, ringWord) {
       const d = t - RD.tags - i * 0.16, px = EN ? 31 : 28;
       T.font(px, 'Label');
       const w = T.w(s) + 36;
-      if (d > 0) T.at(x + w / 2, 1036, lerp(2.1, 1, out(d / 0.2)), (1 - out(d / 0.2)) * 0.2, () => {
+      if (d > 0) T.at(x + w / 2, 1036 + NY, lerp(2.1, 1, out(d / 0.2)), (1 - out(d / 0.2)) * 0.2, () => {
         c.save(); c.transform(1, 0, -0.18, 1, 0, 0); T.rect(-w / 2, -21, w, 42, i ? '#0b1119e0' : c1);
         if (i) { c.strokeStyle = c1; c.lineWidth = 2; c.strokeRect(-w / 2, -21, w, 42); }
         c.restore();
@@ -361,9 +385,10 @@ export function drawCard(X, p, t, style, ringWord) {
     const d = S.length && lt < 9 && pp > 0.5 ? lt - 0.3 : t - 1.1;
     T.font(EN ? 28 : 25, 'Label');
     c.globalAlpha = a0 * out(d / 0.4);
-    T.rect(250, 126, T.w(label) + 34, 42, '#070b11c8');
-    T.rect(250, 126, 5, 42, c1);
-    T.txt(label, 270, 156, PAPER);
+    const ly = V ? 160 : 126;
+    T.rect(250, ly, T.w(label) + 34, 42, '#070b11c8');
+    T.rect(250, ly, 5, 42, c1);
+    T.txt(label, 270, ly + 30, PAPER);
     c.globalAlpha = a0;
   }
   // six axes: name, live grade, live score, then the reason
@@ -373,7 +398,7 @@ export function drawCard(X, p, t, style, ringWord) {
     for (let k = 0; k < L.n; k++) if (v <= CAP[k] || k === L.n - 1) { lockT = L.hits[k] + 0.12 + 0.07 * i; break; }
     const d = t - lockT, shown = Math.floor(val + 0.02);
     const tr = st.k === L.n - 1 ? tierOf(shown) : TIER[Math.min(TIER.indexOf(tierOf(v)), Math.max(0, Math.min(st.k < 0 ? 0 : st.k + (val > CAP[st.k] ? 1 : 0), 6)))];
-    const col = mixHex(C1[tr], '#ffffff', 0.12), ox = side === 0 ? x : side > 0 ? x - 46 : x + 46, oy = i === 0 ? y - 18 : i === 3 ? y : y - 26;
+    const col = mixHex(C1[tr], '#ffffff', 0.12), ox = side === 0 ? x : V ? CX + side * 200 : side > 0 ? x - 46 : x + 46, oy = V ? CY + (i === 0 ? -288 : i === 3 ? 232 : i === 1 || i === 5 ? -112 : 64) : i === 0 ? y - 18 : i === 3 ? y : y - 26;
     c.save();
     c.globalAlpha = a0 * out((t - 0.9 - i * 0.05) / 0.4);
     const why = p.why[i], wf = EN ? 28 : 25, df = EN ? 35 : 30, name = p.axes[i], vs = String(shown);
@@ -381,10 +406,10 @@ export function drawCard(X, p, t, style, ringWord) {
     T.font(42, 'Display'); const vw = T.w(vs);
     T.font(34, 'Display'); const tw = T.w(tr);
     T.font(df, 'Label');
-    const bw = Math.max(18 + T.w(name) + 18 + tw + 12 + vw + 14, ww + 30), bx = side === 0 ? ox - bw / 2 : side > 0 ? ox : ox - bw, by = oy - 22;
+    const bw = Math.min(Math.max(18 + T.w(name) + 18 + tw + 12 + vw + 14, ww + 30), V && side ? 326 : 1e9), bx = side === 0 ? ox - bw / 2 : side > 0 ? ox : ox - bw, by = oy - 22;
     T.rect(bx, by, bw, 58, '#060a10b8');
     T.rect(side < 0 ? bx + bw - 4 : bx, by, 4, 58, col);
-    T.font(df, 'Label').txt(name, bx + 18, by + 41, PAPER);
+    T.fit(name, df, 'Label', bw - 18 - 18 - tw - 12 - vw - 14); T.txt(name, bx + 18, by + 41, PAPER);
     T.font(42, 'Display').txt(vs, bx + bw - 14, by + 46, '#fffaf0', 'right');
     T.font(34, 'Display').txt(t > L.starts[0] + 0.2 ? tr : '', bx + bw - 26 - vw, by + 44, col, 'right');
     if (d > 0) {
@@ -393,7 +418,7 @@ export function drawCard(X, p, t, style, ringWord) {
       c.save();
       c.beginPath(); c.rect(bx, by + 58, bw * e, 40); c.clip();
       T.rect(bx, by + 58, bw, 38, al(mixHex(C1[tr], '#05080c', 0.72), 0.92));
-      T.font(wf, 'Body').txt(why, side < 0 ? bx + bw - 15 : side > 0 ? bx + 15 : bx + bw / 2, by + 86, PAPER, side < 0 ? 'right' : side > 0 ? 'left' : 'center');
+      T.fit(why, wf, 'Body', bw - 26); T.txt(why, side < 0 ? bx + bw - 15 : side > 0 ? bx + 15 : bx + bw / 2, by + 86, PAPER, side < 0 ? 'right' : side > 0 ? 'left' : 'center');
       c.restore();
       if (d < 0.25) { c.globalAlpha = (1 - d / 0.25) * 0.8; T.rect(bx, by, bw, 96, '#fff3dc'); }
     }
@@ -405,17 +430,20 @@ export function drawCard(X, p, t, style, ringWord) {
     c.globalAlpha = a0 * out((t - L.starts[0]) / 0.3);
     T.font(40, 'Display');
     c.lineWidth = 8; c.strokeStyle = '#070a10e0'; c.lineJoin = 'round'; c.textAlign = 'center';
-    c.strokeText(st.tot.toFixed(1), CX, CY + 128);
-    T.txt(st.tot.toFixed(1), CX, CY + 128, '#fff6e4', 'center');
+    c.strokeText(st.tot.toFixed(1), CX, CY + 128 * Z);
+    T.txt(st.tot.toFixed(1), CX, CY + 128 * Z, '#fff6e4', 'center');
     c.restore();
   }
   // ladder names; the ones still out of reach stay a question mark
-  for (let i = 0; i < 7; i++) {
+  if (V) {
+    T.rect(X0 - 52, MY - 1, X1 - X0 + 104, 2, '#ffffff30');
+    for (let i = 0; i < 7; i++) { const now = st.k === i; T.fit(TIER[i], now ? 56 : 36, 'Display', now ? 170 : 126); T.txt(i <= Math.max(st.k + 1, 3) ? TIER[i] : '?', step(i), MY + (now ? 78 : 66), st.k >= i ? mixHex(C1[TIER[i]], '#ffffff', now ? 0.25 : 0) : '#6b7b88', 'center'); }
+  } else for (let i = 0; i < 7; i++) {
     const now = st.k === i;
     T.font(now ? (EN ? 44 : 52) : EN ? 28 : 32, 'Display');
     T.txt(i <= Math.max(st.k + 1, 3) ? TIER[i] : '?', MX + (EN ? 20 : 30), rung(i) + (now ? 19 : 12), st.k >= i ? mixHex(C1[TIER[i]], '#ffffff', now ? 0.25 : 0) : '#5b6b78');
   }
-  T.rect(MX - 1, M1, 2, M0 + 46 - M1, '#ffffff30');
+  if (!V) T.rect(MX - 1, M1, 2, M0 + 46 - M1, '#ffffff30');
   if (p.quote && t > RD.quote) (EN ? quoteLatin : quoteCjk)(T, p.quote, t - RD.quote, c1, a0);
   band(T, p, t, RD, c1, a0);
   c.restore();
@@ -426,7 +454,7 @@ export function drawCard(X, p, t, style, ringWord) {
 
 // The quote writes itself down the right edge.
 function quoteLatin(T, q, d, c1, a0) {
-  const c = T.c, x1 = 1876;
+  const c = T.c, x1 = V ? 1044 : 1876;
   let px = 46, lines;
   for (; px > 26; px -= 2) { T.font(px, 'Quote'); lines = wrapW(T, q.text, 224); if (lines.length * px * 1.16 < 470 && Math.max(...lines.map((l) => T.w(l))) <= 226) break; }
   const lh = px * 1.16;
@@ -439,6 +467,7 @@ function quoteLatin(T, q, d, c1, a0) {
     if (m <= 0) return;
     T.font(px, 'Quote');
     c.save();
+    if (V) { c.shadowColor = '#000'; c.shadowBlur = 16; }
     if (m < l.length) { c.shadowColor = c1; c.shadowBlur = 16; }
     T.txt(l.slice(0, m), x1 - T.w(l), 206 + i * lh, m < l.length ? '#fff' : PAPER);
     c.restore();
@@ -454,7 +483,7 @@ function quoteLatin(T, q, d, c1, a0) {
 // Chinese and Japanese quotes are set in vertical columns.
 function quoteCjk(T, Q, d, c1, a0) {
   const c = T.c, q = [...Q.text].map((k) => ({ '“': '「', '”': '」', '‘': '『', '’': '』' })[k] || k), n = q.length;
-  const per = n > 20 ? Math.ceil(n / 3) : n > 10 ? Math.ceil(n / 2) : n, px = per > 10 ? 48 : 52, lh = px * 1.17, cw = px * 1.42, x0 = 1848, MARK = '，。；：、！？……';
+  const per = n > 20 ? Math.ceil(n / 3) : n > 10 ? Math.ceil(n / 2) : n, px = per > 10 ? 48 : 52, lh = px * 1.17, cw = px * 1.42, x0 = V ? 1026 : 1848, MARK = '，。；：、！？……';
   let col = 0, row = -1;
   const pos = q.map((k) => {
     const pn = '，。；：、！？」』》〉'.includes(k);
@@ -468,6 +497,7 @@ function quoteCjk(T, Q, d, c1, a0) {
     c.save();
     c.globalAlpha = a0 * e;
     T.font(px, 'Quote');
+    if (V) { c.shadowColor = '#000'; c.shadowBlur = 12; }
     if (e < 1) { c.shadowColor = c1; c.shadowBlur = 20; }
     if ('「」『』《》〈〉—…'.includes(k)) { c.translate(x, y - px * 0.36); c.rotate(Math.PI / 2); T.txt(k, 0, px * 0.36, PAPER, 'center'); } else T.txt(k, x, y, PAPER, 'center');
     c.restore();
@@ -477,16 +507,16 @@ function quoteCjk(T, Q, d, c1, a0) {
   c.globalAlpha = a0 * out((d - n * 0.055) / 0.5);
   const y = 140 + (Math.max(...pos.map((v) => v[1])) + 1) * lh + 50;
   T.fit(Q.src, 26, 'Body', 330);
-  T.txt(Q.src, 1860, y, GOLD, 'right');
+  T.txt(Q.src, x0 + 12, y, GOLD, 'right');
   c.globalAlpha = a0;
 }
 
 // Bottom band: a surprising fact first, the outside verdict afterwards.
 function band(T, p, t, RD, c1, a0) {
-  const c = T.c, EN = !TEXT.cjk, bx = 726, by = 948, d1 = t - RD.fact, d2 = p.verdict ? t - RD.verdict : -1, e1 = out(d1 / 0.4) * (1 - out(d2 / 0.25));
+  const c = T.c, EN = !TEXT.cjk, bx = V ? 60 : 726, by = V ? 1470 : 948, d1 = t - RD.fact, d2 = p.verdict ? t - RD.verdict : -1, e1 = out(d1 / 0.4) * (1 - out(d2 / 0.25));
   if (p.fact && e1 > 0) {
     c.globalAlpha = a0 * e1;
-    T.fit(p.fact, EN ? 42 : 33, 'Body', 1120);
+    T.fit(p.fact, EN ? 42 : V ? 39 : 33, 'Body', V ? 920 : 1120);
     const f = [...p.fact].slice(0, Math.floor(d1 / (EN ? 0.02 : 0.035))).join('');
     T.rect(bx, by + 18, 5, 58, c1);
     T.txt(f, bx + 26, by + 59, '#dfe8ee');
@@ -497,19 +527,18 @@ function band(T, p, t, RD, c1, a0) {
     c.globalAlpha = a0 * out(d2 / 0.4);
     T.rect(bx, by - 2, W - bx - 54, 2, al(c1, 0.5));
     c.save(); c.translate(bx + 28, by + 58); c.scale(k, k); T.rect(-28, -42, 56, 96, RED); T.font(120, 'Display').txt('“', 0, 72, '#fff4e2', 'center'); c.restore();
-    let px = EN ? 39 : 35, lines = [];
+    let px = EN ? (V ? 44 : 39) : V ? 42 : 35, lines = [];
     if (EN) for (; px > 26; px--) { T.font(px, 'Quote'); lines = wrapW(T, s.text, mw); if (lines.length <= 2) break; }
     else {
       T.font(px, 'Quote');
-      let cur = '';
-      for (const q of s.text) { if (T.w(cur + q) > mw && !'，。；：、！？”」'.includes(q)) { lines.push(cur); cur = ''; } cur += q; }
-      lines.push(cur);
+      lines = wrapC(T, s.text, mw);
     }
     const n = Math.floor((d2 - 0.1) / (EN ? 0.016 : 0.028));
     let used = 0;
-    lines.forEach((l, i) => { const cs = [...l], m = cl(n - used, 0, cs.length); used += cs.length; T.font(px, 'Quote').txt(cs.slice(0, m).join(''), bx + 82, by + 36 + i * 44, PAPER); });
+    lines.forEach((l, i) => { const cs = [...l], m = cl(n - used, 0, cs.length); used += cs.length; T.font(px, 'Quote').txt(cs.slice(0, m).join(''), bx + 82, by + (V ? 40 : 36) + i * (V ? 54 : 44), PAPER); });
     c.globalAlpha = a0 * out((d2 - 0.7) / 0.4);
-    T.font(EN ? 29 : 26, 'Body').txt([s.by, s.src].filter(Boolean).join(EN ? ', ' : ' '), 1864, by + (lines.length > 1 ? 122 : 88), GOLD, 'right');
+    const from = [s.by, s.src].filter(Boolean).join(EN ? ', ' : ' ');
+    T.fit(from, EN ? 29 : 26, 'Body', V ? 900 : 1100); T.txt(from, V ? W - 60 : 1864, by + (lines.length > 1 ? (V ? 146 : 122) : V ? 98 : 88) + (lines.length > 2 ? 54 : 0), GOLD, 'right');
   }
 }
 
@@ -518,7 +547,7 @@ function rankSlam(X, p, t, style, c1, c2, glow) {
   if (t > 1.05) return;
   const P = glow ? X.G : X.T, c = P.c, s = String(p.rank).padStart(2, '0'), o = ss((t - 0.62) / 0.28), a = 1 - ss((t - 0.8) / 0.2);
   if (a <= 0) return;
-  const x = lerp(W / 2, 150, o), y = lerp(H / 2, 130, o), k = lerp(1, 0.22, o);
+  const x = lerp(W / 2, 150, o), y = lerp(H / 2, V ? 168 : 130, o), k = lerp(1, 0.22, o);
   c.save();
   c.globalAlpha = a;
   if (glow) c.globalCompositeOperation = 'lighter';
@@ -542,10 +571,10 @@ function rankSlam(X, p, t, style, c1, c2, glow) {
     if (glow) for (let i = 0; i < 5; i++) P.arc(W / 2, H / 2, e * (260 + i * 140), 0, 7, al(i % 2 ? c2 : c1, (1 - e) * 0.9 + 0.05), (26 - i * 4) * (1 - e) + 1);
     num(0, 0, 1 + 0.5 * (1 - out(t / 0.2)), glow ? al(c1, 0.7) : PAPER);
   } else for (let i = 0; i < 9; i++) { // sliced
-    c.save(); c.beginPath(); c.rect(0, i * 120, W, 120); c.clip();
+    c.save(); c.beginPath(); c.rect(0, (i * H) / 9, W, H / 9 + 1); c.clip();
     num((1 - out((t - 0.02 * i) / 0.2)) * (i % 2 ? 1 : -1) * 1100, 0, 1, glow ? al(c1, 0.75) : PAPER);
     c.restore();
   }
-  if (!glow && t < 0.62) { P.font(44, 'Label'); c.globalAlpha = a * cl((t - 0.1) / 0.15); P.sp(TEXT.cjk ? p.name : p.name.toUpperCase(), W / 2, H / 2 + 400, PAPER, 14, 'center'); }
+  if (!glow && t < 0.62) { P.fit(p.name, 44, 'Label', W * 0.86 - 14 * [...p.name].length); c.globalAlpha = a * cl((t - 0.1) / 0.15); P.sp(TEXT.cjk ? p.name : p.name.toUpperCase(), W / 2, H / 2 + 400, PAPER, 14, 'center'); }
   c.restore();
 }

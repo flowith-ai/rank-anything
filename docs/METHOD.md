@@ -68,3 +68,45 @@ Two pictures that say different things beat two similar ones: old and new, far a
 - Watch a `--draft` once with sound and once on mute. It should work both ways.
 - Look at the first frame, the frame of every transition and the last frame.
 - Read the source list as if you wanted to prove the film wrong.
+
+---
+
+# The other shape: a hundred things in five minutes
+
+The power ranking earns its length with evidence. The countdown earns it with speed and one straight face. Use it when the pictures are the joke: strange, badly drawn, badly named, badly thought through.
+
+## 1 · Two readings, one straight face
+
+Pick two values that belong together and say the opposite of each other: *confidence* climbs while *resemblance* runs out; *absurdity* climbs while *excuses left* run out. Nobody has to be told what the list measures. The narrator never laughs and never says that something is funny.
+
+## 2 · Collect three times as many, cut on difference
+
+Forty pictures of the same kind of strange are one joke told forty times. Sort what you have into families (wrong material, wrong size, wrong face, wrong job) and spread the families over the list. Two neighbours never share a family. Real pictures with a maker and a date beat anything you could make up: "drawn from life" is only funny because he really wrote it.
+
+## 3 · The fast part: a name and three words
+
+About one second each. The name first, flat; then the joke, no more than five words. The picture must be readable before the joke arrives, so start close on the part that matters and pull back, or the other way round. Sort by strangeness, not by quality: the list has to feel like it is getting out of hand.
+
+## 4 · The told part: set up, silence, punch
+
+| Second | What happens |
+|---|---|
+| 0 | The number hits. The picture is there at once, close on one detail. |
+| 0.3–4 | Two or three short true sentences. The camera shows the whole. One small thing in the picture moves. |
+| then | **The music stops.** 0.1 s of nothing. The camera goes to the detail that gives it away. |
+| | The punch line, big. One small silly sound, never a big one. |
+| +0.3 s | The stamp. The music comes back on the beat. |
+
+The punch line says what the viewer has just seen, one step to the side. It never explains. If it needs a comma, it is two punch lines: cut one.
+
+## 5 · One move per picture
+
+Pick the move from the joke, not from the list of moves. Eyes that glance sideways for the owl with worries, a head that keeps nodding for the elephant nobody asked, paint that runs for the camel in the sun. A picture where everything moves is a screensaver.
+
+## 6 · Number one is the calmest
+
+The top of the list is not the loudest picture, it is the one with the least excuse. Give it the shortest punch line and the longest pause.
+
+## 7 · Say whose pictures they are
+
+Every entry carries its maker, date and licence on screen, and the film ends with the whole list. Museums with open collections (The Met, Cleveland, Chicago, Rijksmuseum, the British Library on Wikimedia Commons) are the best quarry there is. For other people's art, ask first; for somebody's trademark character, expect that commercial use needs a licence.

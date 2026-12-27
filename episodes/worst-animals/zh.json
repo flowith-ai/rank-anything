@@ -1,0 +1,518 @@
+{
+  "id": "worst-animals-zh",
+  "style": "countdown",
+  "size": "tall",
+  "lang": "zh",
+  "title": [
+    "艺术史上",
+    "最离谱的动物"
+  ],
+  "badge": "TOP 30",
+  "told": 10,
+  "gauges": [
+    {
+      "name": "自信",
+      "from": 1,
+      "to": 9999
+    },
+    {
+      "name": "相似度",
+      "from": 88,
+      "to": 0,
+      "unit": "%"
+    }
+  ],
+  "open": {
+    "show": [14, 20, 18, 16, 11, 30, 26, 13, 25, 28],
+    "lines": [
+      {
+        "text": "三十只动物，作者全都非常、非常自信。"
+      },
+      {
+        "rank": 24,
+        "text": "这是鸵鸟。",
+        "big": "这是鸵鸟"
+      },
+      {
+        "rank": 9,
+        "text": "这是猫。",
+        "big": "这是猫"
+      },
+      {
+        "rank": 25,
+        "text": "这是骆驼。",
+        "big": "这是骆驼"
+      }
+    ]
+  },
+  "gate": {
+    "text": "前十名",
+    "say": "从这里开始，没人管了。"
+  },
+  "entries": [
+    {
+      "rank": 30,
+      "name": "蟾蜍",
+      "tag": "日本，1500 年代",
+      "image": {
+        "file": "images/30.webp",
+        "cut": true,
+        "focus": [0.695, 0.189, 0.275]
+      },
+      "move": "chew",
+      "say": "蟾蜍。正在投诉。",
+      "credit": "Toad, Japan, c. 1500–1550. Cleveland Museum of Art, CC0"
+    },
+    {
+      "rank": 29,
+      "name": "豹子",
+      "tag": "德国，约 1745 年",
+      "image": {
+        "file": "images/29.webp",
+        "cut": true,
+        "focus": [0.711, 0.166, 0.225]
+      },
+      "move": "shake",
+      "say": "豹子。踢到脚趾了。",
+      "credit": "Wounded Leopard, Meissen, c. 1745. Art Institute of Chicago, CC0"
+    },
+    {
+      "rank": 28,
+      "name": "猫头鹰",
+      "tag": "中国，汉代",
+      "image": {
+        "file": "images/28.webp",
+        "cut": true,
+        "focus": [0.542, 0.128, 0.182]
+      },
+      "move": "bounce",
+      "say": "猫头鹰。不予置评。",
+      "credit": "Owl-shaped Jar, China, 206 BCE–9 CE. Cleveland Museum of Art, CC0"
+    },
+    {
+      "rank": 27,
+      "name": "大象",
+      "tag": "德国，约 1485 年",
+      "image": {
+        "file": "images/27.jpg",
+        "focus": [0.38, 0.36, 0.2]
+      },
+      "move": "wave",
+      "say": "大象。头上插了个棋子。",
+      "credit": "Martin Schongauer, An Elephant with Howdah, c. 1485. Cleveland Museum of Art, CC0"
+    },
+    {
+      "rank": 26,
+      "name": "鳄鱼",
+      "tag": "加纳",
+      "image": {
+        "file": "images/26.webp",
+        "cut": true,
+        "focus": [0.156, 0.513, 0.206]
+      },
+      "move": "swing",
+      "say": "鳄鱼。礼盒装。",
+      "credit": "Pendant: Crocodile, 1930 or earlier. Cleveland Museum of Art, CC0"
+    },
+    {
+      "rank": 25,
+      "name": "骆驼",
+      "tag": "叙利亚，5 世纪",
+      "image": {
+        "file": "images/25.jpg",
+        "focus": [0.42, 0.25, 0.25]
+      },
+      "move": "melt",
+      "say": "骆驼。在太阳底下放化了。",
+      "credit": "Mosaic Fragment with Grazing Camel, 5th century. Art Institute of Chicago, CC0"
+    },
+    {
+      "rank": 24,
+      "name": "鸵鸟",
+      "tag": "英格兰，1200 年代",
+      "image": {
+        "file": "images/24.jpg",
+        "focus": [0.72, 0.27, 0.14],
+        "camera": "out"
+      },
+      "move": "shake",
+      "say": "鸵鸟。穿了旱冰鞋。",
+      "sound": "squeak",
+      "credit": "Bestiary, 13th century. British Library, Sloane MS 278, public domain"
+    },
+    {
+      "rank": 23,
+      "name": "猴子",
+      "tag": "希腊，约前 580 年",
+      "image": {
+        "file": "images/23.webp",
+        "cut": true,
+        "focus": [0.421, 0.212, 0.233]
+      },
+      "move": "nod",
+      "say": "猴子。兼职当瓶子。",
+      "credit": "Monkey-Shaped Oil Vessel, c. 580 BCE. Cleveland Museum of Art, CC0"
+    },
+    {
+      "rank": 22,
+      "name": "大象",
+      "tag": "中国，1788 年",
+      "image": {
+        "file": "images/22.jpg",
+        "focus": [0.3, 0.36, 0.16]
+      },
+      "move": "breathe",
+      "say": "大象。画到一半没墨了。",
+      "credit": "Min Zhen, Elephant, Horse, and Hare, 1788. Cleveland Museum of Art, CC0"
+    },
+    {
+      "rank": 21,
+      "name": "两只鹭",
+      "tag": "英格兰，1230 年代",
+      "image": {
+        "file": "images/21.jpg",
+        "focus": [0.77, 0.13, 0.13]
+      },
+      "move": "nod",
+      "say": "两只鹭。一个死结。",
+      "credit": "Herons eating eels, Harley MS 4751, 1230s. British Library, CC0"
+    },
+    {
+      "rank": 20,
+      "name": "蝙蝠",
+      "tag": "秘鲁，200–850 年",
+      "image": {
+        "file": "images/20.webp",
+        "cut": true,
+        "focus": [0.495, 0.488, 0.211]
+      },
+      "move": "loom",
+      "say": "蝙蝠。听力很好，消息很坏。",
+      "credit": "Big-Eared Brown Bat Vessel, 200–850 CE. Cleveland Museum of Art, CC0"
+    },
+    {
+      "rank": 19,
+      "name": "豹",
+      "tag": "英格兰，约 1185 年",
+      "image": {
+        "file": "images/19.jpg",
+        "focus": [0.68, 0.24, 0.16]
+      },
+      "move": "nod",
+      "say": "豹。据说口气特别清新。",
+      "credit": "Workshop Bestiary, c. 1185. Morgan Library, MS M.81, public domain"
+    },
+    {
+      "rank": 18,
+      "name": "猴子",
+      "tag": "印度，约 1705 年",
+      "image": {
+        "file": "images/18.jpg",
+        "focus": [0.73, 0.58, 0.14]
+      },
+      "move": "nod",
+      "say": "猴子。借了一张人脸。",
+      "credit": "A Monumental Portrait of a Monkey, c. 1705–1710. Art Institute of Chicago, CC0"
+    },
+    {
+      "rank": 17,
+      "name": "猫",
+      "tag": "日本，1800 年代",
+      "image": {
+        "file": "images/17.webp",
+        "cut": true,
+        "focus": [0.838, 0.559, 0.343]
+      },
+      "move": "jelly",
+      "say": "猫。请勿打扰。",
+      "credit": "Sleeping Cat, early to mid-1800s. Cleveland Museum of Art, CC0"
+    },
+    {
+      "rank": 16,
+      "name": "熊",
+      "tag": "英格兰，1230 年代",
+      "image": {
+        "file": "images/16.jpg",
+        "focus": [0.15, 0.8, 0.16]
+      },
+      "move": "chew",
+      "say": "熊。把孩子舔成形。",
+      "credit": "Bear licking a cub into shape, Harley MS 4751, 1230s. British Library, CC0"
+    },
+    {
+      "rank": 15,
+      "name": "猫",
+      "tag": "西班牙或德国，1600 年代",
+      "image": {
+        "file": "images/15.webp",
+        "cut": true,
+        "focus": [0.728, 0.31, 0.235]
+      },
+      "move": "bounce",
+      "say": "猫。吞了一颗珍珠。",
+      "credit": "Baroque Pearl Mounted as a Cat, 17th century. Art Institute of Chicago, CC0"
+    },
+    {
+      "rank": 14,
+      "name": "狮子",
+      "tag": "埃及，前 664–332 年",
+      "image": {
+        "file": "images/14.webp",
+        "cut": true,
+        "focus": [0.682, 0.394, 0.382]
+      },
+      "move": "swell",
+      "say": "狮子。刚听到报价。",
+      "credit": "Lion Head, 664–332 BCE. Cleveland Museum of Art, CC0"
+    },
+    {
+      "rank": 13,
+      "name": "猫头鹰",
+      "tag": "伦敦，约 1760 年",
+      "image": {
+        "file": "images/13.webp",
+        "cut": true,
+        "focus": [0.578, 0.151, 0.167]
+      },
+      "move": "swing",
+      "say": "猫头鹰。穿着奶奶织的毛衣。",
+      "credit": "Owl, Bow Porcelain Factory, c. 1760. Art Institute of Chicago, CC0"
+    },
+    {
+      "rank": 12,
+      "name": "老虎",
+      "tag": "巴黎，1908 年",
+      "image": {
+        "file": "images/12.jpg",
+        "focus": [0.42, 0.77, 0.16]
+      },
+      "move": "heat",
+      "say": "老虎。画家这辈子没出过法国。",
+      "credit": "Henri Rousseau, Fight Between a Tiger and a Buffalo, 1908. Cleveland Museum of Art, CC0"
+    },
+    {
+      "rank": 11,
+      "name": "狮子",
+      "tag": "印度，2 世纪",
+      "image": {
+        "file": "images/11.webp",
+        "cut": true,
+        "focus": [0.7, 0.206, 0.219]
+      },
+      "move": "jelly",
+      "say": "狮子。昨天的笑话，今天才懂。",
+      "credit": "Lion, 100s–200s CE. Cleveland Museum of Art, CC0"
+    },
+    {
+      "rank": 10,
+      "name": "兔子",
+      "tag": "日本，1867 年",
+      "image": {
+        "file": "images/10.jpg",
+        "focus": [0.49, 0.24, 0.17],
+        "eyes": [
+          [0.403, 0.218, 0.03, 0.045],
+          [0.565, 0.222, 0.03, 0.045]
+        ]
+      },
+      "move": [
+        "look",
+        "breathe"
+      ],
+      "say": "日本，一八六七年。一只兔子的官方肖像。",
+      "punch": "兔子就是沙发。",
+      "stamp": "家具",
+      "sound": "honk",
+      "credit": "Yabu Chosui, Portrait of a Rabbit, 1867. Art Institute of Chicago, CC0"
+    },
+    {
+      "rank": 9,
+      "name": "猫",
+      "tag": "中国，1788 年",
+      "image": {
+        "file": "images/09.jpg",
+        "focus": [0.43, 0.555, 0.075],
+        "start": [0.81, 0.17, 0.09]
+      },
+      "move": [
+        "swell"
+      ],
+      "say": "这是一只猫，在看蝴蝶。找找它的脸。再找找。",
+      "punch": "找到了，它不太高兴。",
+      "stamp": "汤圆",
+      "sound": "slide",
+      "credit": "Min Zhen, Cat and Butterfly, 1788. Cleveland Museum of Art, CC0"
+    },
+    {
+      "rank": 8,
+      "name": "大象",
+      "tag": "英格兰，1200 年代",
+      "image": {
+        "file": "images/08.jpg",
+        "focus": [0.76, 0.56, 0.11],
+        "start": [0.4, 0.2, 0.22]
+      },
+      "move": [
+        "wave"
+      ],
+      "say": "英格兰，十三世纪。一头大象，驮着整座城堡去打仗。",
+      "punch": "没人问过大象。",
+      "stamp": "超载",
+      "sound": "trombone",
+      "credit": "Elephant with a castle, Harley MS 3244, 13th century. British Library, public domain"
+    },
+    {
+      "rank": 7,
+      "name": "一座岛",
+      "tag": "法国，1200 年代末",
+      "image": {
+        "file": "images/07.jpg",
+        "focus": [0.86, 0.765, 0.085],
+        "start": [0.55, 0.45, 0.2],
+        "eyes": [
+          [0.852, 0.762, 0.032, 0.036]
+        ]
+      },
+      "move": [
+        "breathe"
+      ],
+      "say": "水手发现一座岛。停船，生火，做午饭。",
+      "punch": "这座岛长了眼睛。",
+      "stamp": "不是岛",
+      "sound": "gulp",
+      "credit": "A Fisherman on the Back of a Whale, late 13th century. J. Paul Getty Museum, public domain"
+    },
+    {
+      "rank": 6,
+      "name": "博纳孔牛",
+      "tag": "英格兰，约 1230 年",
+      "image": {
+        "file": "images/06.jpg",
+        "focus": [0.47, 0.44, 0.13],
+        "start": [0.75, 0.33, 0.12]
+      },
+      "move": [
+        "shake"
+      ],
+      "say": "它的角往里弯，完全没用。所以它用另一头打架。",
+      "punch": "射程：三英亩。",
+      "stamp": "别追",
+      "sound": "splat",
+      "credit": "Bonnacon, medieval bestiary, c. 1230. Public domain"
+    },
+    {
+      "rank": 5,
+      "name": "猫头鹰",
+      "tag": "英格兰，1230 年代",
+      "image": {
+        "file": "images/05.jpg",
+        "focus": [0.6, 0.25, 0.12],
+        "eyes": [
+          [0.565, 0.218, 0.026, 0.024],
+          [0.642, 0.212, 0.026, 0.024]
+        ]
+      },
+      "move": [
+        "look"
+      ],
+      "say": "英格兰，一二三〇年代。这是一只猫头鹰。别的鸟在欺负它。",
+      "punch": "它还有房贷。",
+      "stamp": "看透了",
+      "sound": "trombone",
+      "credit": "Owl mobbed by smaller birds, Harley MS 4751, 1230s. British Library, CC0"
+    },
+    {
+      "rank": 4,
+      "name": "犀牛",
+      "tag": "纽伦堡，1515 年",
+      "image": {
+        "file": "images/04.jpg",
+        "focus": [0.86, 0.56, 0.15],
+        "start": [0.4, 0.45, 0.2],
+        "eyes": [
+          [0.842, 0.535, 0.022, 0.022]
+        ]
+      },
+      "move": [
+        "stare"
+      ],
+      "say": "丢勒从没见过犀牛。他手里只有一封信和一张草图。",
+      "punch": "于是他给它穿了盔甲。",
+      "stamp": "自制坦克",
+      "sound": "stamp",
+      "credit": "Albrecht Dürer, The Rhinoceros, 1515. National Gallery of Art, CC0"
+    },
+    {
+      "rank": 3,
+      "name": "老虎",
+      "tag": "朝鲜，1800 年代末",
+      "image": {
+        "file": "images/03.jpg",
+        "focus": [0.36, 0.475, 0.085],
+        "eyes": [
+          [0.312, 0.468, 0.024, 0.016],
+          [0.405, 0.455, 0.026, 0.017]
+        ]
+      },
+      "move": [
+        "dizzy"
+      ],
+      "say": "朝鲜，十九世纪。全国最让人害怕的动物。",
+      "punch": "它忘了自己进来要干嘛。",
+      "stamp": "404",
+      "sound": "boing",
+      "credit": "Tiger Family, Korea, late 1800s. Cleveland Museum of Art, CC0"
+    },
+    {
+      "rank": 2,
+      "name": "大象",
+      "tag": "京都，1790 年",
+      "image": {
+        "file": "images/02.jpg",
+        "focus": [0.5, 0.42, 0.33],
+        "start": [0.52, 0.72, 0.14],
+        "camera": "out"
+      },
+      "move": [
+        "breathe"
+      ],
+      "say": "京都，一七九〇年。这是一头大象。正面。",
+      "punch": "再给它一分钟。",
+      "stamp": "加载中",
+      "sound": "knock",
+      "credit": "Ito Jakuchu, Elephant, 1790. Tokyo Fuji Art Museum, public domain"
+    },
+    {
+      "rank": 1,
+      "name": "狮子",
+      "tag": "法国，约 1230 年",
+      "image": {
+        "file": "images/01.jpg",
+        "focus": [0.485, 0.205, 0.13],
+        "start": [0.82, 0.2, 0.1],
+        "eyes": [
+          [0.437, 0.183, 0.03, 0.02],
+          [0.545, 0.185, 0.03, 0.02]
+        ]
+      },
+      "move": [
+        "stare",
+        "nod"
+      ],
+      "say": "第一名。一头狮子，大约画于一二三〇年。画家在旁边留了一句话。",
+      "punch": "「照着真的画的。」",
+      "stamp": "你说是就是",
+      "sound": "ding",
+      "credit": "Villard de Honnecourt, Sketchbook, c. 1230. Bibliothèque nationale de France, public domain"
+    }
+  ],
+  "say": {
+    "end": "下次谁说你不会画画，就给他看这头狮子。"
+  },
+  "text": {
+    "end": "周一早上的你，是哪一只？",
+    "next": "评论区见",
+    "credits": "图片出处"
+  },
+  "voices": "voice-zh"
+}

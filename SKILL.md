@@ -1,13 +1,24 @@
 ---
 name: rank-anything
-description: Turn any topic into a cinematic power-ranking film: a researched list, six-axis scores with sources, cards whose grades climb from B to EX+, three short films for the top three, score and sound effects, rendered from one JSON file at 1080p60. Use for "rank the …", tier lists, top 10/20/30 videos of characters, places, animals, inventions, weapons, buildings or people from history.
+description: Turn any topic into a ranking film, wide or vertical, rendered from one JSON file at 1080p60 with score, sound effects and subtitles. It has two styles, a cinematic power ranking (researched six-axis scores with sources, grades climbing from B to EX+, short films for the top three) and a fast, funny countdown of up to 100 existing pictures that move, with punch lines. Use for "rank the …", tier lists, top 10/20/30/100 videos of characters, places, animals, weapons, art, memes, products or people from history.
 ---
 
 # Rank Anything
 
 You are making a ranking film people argue about. One `episode.json` holds every fact, score, word and timing; the engine draws, scores and renders it. You never write a renderer.
 
-Read [docs/METHOD.md](docs/METHOD.md) (how to pick, score and pace) and [docs/FORMAT.md](docs/FORMAT.md) (every field) before you start. `episodes/worlds` is a finished example at the bar.
+Read [docs/METHOD.md](docs/METHOD.md) (how to pick, score and pace) and [docs/FORMAT.md](docs/FORMAT.md) (every field) before you start. `episodes/worlds` and `episodes/worst-animals` are finished examples at the bar.
+
+## Which style
+
+| | `power` | `countdown` |
+|---|---|---|
+| The point | who is stronger, and why | how did this get made |
+| Entries | 5–50, best 10–30 | 5–100, best 30–100 |
+| Needs | facts, sources, quotes, two pictures each | one picture each, one joke each |
+| Length | 5–12 minutes | 2–6 minutes |
+
+`"size": "tall"` for phones (TikTok, Reels, Shorts, Douyin), `"wide"` for YouTube. One episode renders both: `--tall`, `--wide`. Steps 1–8 describe `power`. For `countdown` read *The countdown* at the end first, then use steps 0, 4, 6, 7 and 8.
 
 ## 0 · Check the machine (one minute, before spending anything)
 
@@ -91,3 +102,16 @@ node rank.mjs render my-ranking              # 1080p60 + .srt in out/
 ## Changing the look
 
 Grade names, colours and fonts are data (`theme` in FORMAT). New worlds are shaders and canvas in the episode's own `scenes.js`. Change `engine/` only for something every ranking needs.
+
+## The countdown
+
+Read the second half of [docs/METHOD.md](docs/METHOD.md) and *The countdown style* in [docs/FORMAT.md](docs/FORMAT.md). `episodes/worst-animals` is the example at the bar.
+
+1. `node rank.mjs new my-list --topic "…" --count 50 --style countdown`.
+2. **Collect** three times the count, from open collections first. For every picture write down maker, date, licence and page at the moment you save it. No page, no entry. Do not use trademark characters or other people's art for a commercial film without permission; say so if the person asks for it.
+3. **Look at every picture** at full size. Write `focus`, and `eyes` when it has some, as fractions; draw a 10 × 10 grid over the file to read them off. Cut out objects that sit on a plain background (`cut: true`, WebP or PNG with transparency).
+4. **Order** by how little excuse there is, neighbours from different families. The last ten need a true sentence and a turn.
+5. **Write** all lines in one go, then cut every one by a third. Fast part: name, full stop, up to five words. Told part: two or three short true sentences in `say`, one line in `punch`, one or two words in `stamp`. Check every fact you state against the page.
+6. **Pick one `move` per entry from the joke.** Keep `stare`, `whirl`, `melt` and `slice` for the ones that deserve it.
+7. Narration: one deadpan voice, one file per line (`c`, `p`, `open-`, `gate`, `end`). Trim silence to under 0.1 s at both ends: the cuts follow the files.
+8. `check`, `stills` (one frame per entry on one sheet: look for faces under the lettering and jokes the picture does not show), a `--draft` with sound, then the render.

@@ -1,12 +1,12 @@
 // Runs inside the browser page that rank.mjs opens. window.init, still and encode are its whole interface.
-import { W, H, RES, TEXT, Pen, applyTheme } from './util.js';
+import { W, H, RES, TEXT, Pen, applyTheme, setTall } from './util.js';
 import { GPU, hex } from './gl.js';
 
 const FONTS = {
-  latin: { Display: 'Anton.ttf', Name: 'Anton.ttf', Strong: 'BarlowCondensed-SemiBold.ttf', Label: 'BarlowCondensed-Bold.ttf', Body: 'BarlowCondensed-Medium.ttf', Quote: 'EBGaramond-Italic.ttf', Brush: 'Cinzel.ttf' },
-  cjk: { Display: 'Anton.ttf', Name: 'cjk/Serif.ttf', Strong: 'cjk/Serif.ttf', Label: 'cjk/Sans.ttf', Body: 'cjk/Sans.ttf', Quote: 'cjk/Quote.ttf', Brush: 'cjk/Brush.ttf' },
+  latin: { Display: 'Anton.ttf', Loud: 'Anton.ttf', Name: 'Anton.ttf', Strong: 'BarlowCondensed-SemiBold.ttf', Label: 'BarlowCondensed-Bold.ttf', Body: 'BarlowCondensed-Medium.ttf', Quote: 'EBGaramond-Italic.ttf', Brush: 'Cinzel.ttf' },
+  cjk: { Display: 'Anton.ttf', Loud: 'cjk/Sans.ttf', Name: 'cjk/Serif.ttf', Strong: 'cjk/Serif.ttf', Label: 'cjk/Sans.ttf', Body: 'cjk/Sans.ttf', Quote: 'cjk/Quote.ttf', Brush: 'cjk/Brush.ttf' },
 };
-const WEIGHT = { latin: { Brush: '800 ', Quote: '500 ' }, cjk: { Name: '900 ', Strong: '700 ', Label: '700 ', Body: '500 ' } };
+const WEIGHT = { latin: { Brush: '800 ', Quote: '500 ' }, cjk: { Loud: '900 ', Name: '900 ', Strong: '700 ', Label: '700 ', Body: '500 ' } };
 
 const X = (window.rank = { hex, scenes: {} }); // open in the console while you work on a scene
 let PLAN;
@@ -19,6 +19,7 @@ const bmp = async (u) => {
 window.init = async (url, scale = 1) => {
   const ep = await (await fetch(url)).json();
   RES.k = scale;
+  if (ep.size === 'tall') setTall();
   TEXT.cjk = /^(zh|ja)/.test(ep.lang || 'en');
   const set = TEXT.cjk ? 'cjk' : 'latin';
   TEXT.weight = WEIGHT[set];
@@ -36,7 +37,7 @@ window.init = async (url, scale = 1) => {
   X.bmp = bmp;
   if (ep.scenes) X.scenes = await import(ep.scenes);
   await X.scenes.setup?.(X, ep);
-  PLAN = await (await import('./show.js')).plan(X, ep);
+  PLAN = await (await import(ep.style === 'countdown' ? './countdown.js' : './show.js')).plan(X, ep);
   return { dur: PLAN.dur, cues: PLAN.cues, marks: PLAN.marks, voice: PLAN.voice };
 };
 

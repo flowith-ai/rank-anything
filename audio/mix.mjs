@@ -3,7 +3,8 @@ import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { SR, TAU, svf, db, hall } from './dsp.mjs';
 import { sound } from './sounds.mjs';
-import { compose } from './score.mjs';
+import { compose as power } from './score.mjs';
+import { compose as countdown } from './bounce.mjs';
 
 /** Any audio file as [left, right] at 48 kHz. */
 export function decode(ffmpeg, file) {
@@ -26,12 +27,12 @@ export async function mix({ plan, ep, files, ffmpeg, out, log = () => {} }) {
   if (ep.music?.length) for (const m of ep.music) {
     const [a, b] = decode(ffmpeg, files(m.file)), g = db(m.gain ?? 0), o = Math.round((m.from || 0) * SR), n = Math.min(N, Math.round((m.to ?? plan.dur) * SR)) - o, off = Math.round((m.offset || 0) * SR), fade = 0.05 * SR;
     for (let i = 0; i < n && i + off < a.length; i++) { const e = Math.min(1, i / fade, (n - i) / fade) * g; music[0][o + i] += a[off + i] * e; music[1][o + i] += b[off + i] * e; }
-  } else compose(plan, ep, placer(music, 0.55));
+  } else (ep.style === 'countdown' ? countdown : power)(plan, ep, placer(music, 0.55));
   log('score');
 
   // ---- effects: heavy hits push the music down for a moment
   const put = placer(sfx), unknown = new Set(), HEAVY = { exboom: 0.4, plusboom: 0.3, hit3: 0.6, slam0: 0.7, slam2: 0.7, suck: 0.5 };
-  const LEVEL = { tick: 0.16, type: 0.07, lock: 0.24, charge: 0.2, open: 0.25, brush: 0.2, page: 0.25, tag: 0.4, whip: 0.4, swap: 0.42, riser: 0.42, suck: 0.5, glass: 0.4, bell: 0.45, wind: 0.35, thunder: 0.7, hiss: 0.3, beep: 0.25, choirhit: 0.55, heart: 0.8, sword: 0.5 };
+  const LEVEL = { tick: 0.16, type: 0.07, lock: 0.24, charge: 0.2, open: 0.25, brush: 0.2, page: 0.25, tag: 0.4, whip: 0.4, swap: 0.42, riser: 0.42, suck: 0.5, glass: 0.4, bell: 0.45, wind: 0.35, thunder: 0.7, hiss: 0.3, beep: 0.25, choirhit: 0.55, heart: 0.8, sword: 0.5, pop: 0.5, boing: 0.6, squeak: 0.4, slide: 0.45, honk: 0.5, splat: 0.7, stamp: 0.85, drumroll: 0.35, ding: 0.45, trombone: 0.55, splash: 0.4, gulp: 0.6, knock: 0.7, wobble: 0.5 };
   const WET = { exboom: 0.35, plusboom: 0.45, bell: 0.7, choirhit: 0.7, glass: 0.4, sword: 0.45, thunder: 0.4, drumbig: 0.35, hit3: 0.35, hit2: 0.25, tick: 0.15 };
   for (const c of plan.cues) {
     const x = sound(c.name, c.k);

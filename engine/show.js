@@ -1,7 +1,7 @@
 // The running order: hook -> title and rules -> cards -> gates at 20 / 10 / 5 / 3 -> a short film for each of
 // the last three -> full list -> sources -> question. Built from the episode file; nothing is timed by hand.
 import * as card from './card.js';
-import { TEXT, W, H, BT, cl, lerp, ss, out, rnd, pulse, al, mixHex, TIER, C1, tierOf, PAPER, GOLD, RED } from './util.js';
+import { TEXT, wrapW, wrapC, W, H, V, BT, cl, lerp, ss, out, rnd, pulse, al, mixHex, TIER, C1, tierOf, PAPER, GOLD, RED } from './util.js';
 import { Film, subtitle, credit, slam, title } from './film.js';
 
 const WORDS = {
@@ -20,7 +20,8 @@ export const cardBeats = (ep, r) => {
 export async function plan(X, ep) {
   const { gpu, hex } = X, EN = !TEXT.cjk, tx = { ...WORDS[EN ? 'en' : 'cjk'], ...(ep.text || {}) }, VO = ep.voice || {};
   const people = ep.entries.map((p) => ({ alias: '', side: '', tags: [], ...p, axes: ep.axes.map((a) => a.name) })), N = people.length, by = (r) => people.find((p) => p.rank === r);
-  const scenes = [], cues = [], marks = [], voice = [];
+  const scenes = [], cues = [], marks = [], voice = [], wrap = EN ? wrapW : wrapC;
+  if (V) card.layout();
   let b = 0;
 
   // ---- pictures into the GPU
@@ -59,8 +60,11 @@ export async function plan(X, ep) {
   };
   const backdrop = (shots, t, fx, ...o) => (shots ? film.draw(shots, t, fx) : bg(t, ...o));
   const strip = (p, x, w, skew, t, o = {}) => {
-    const m = p.images[Math.min(p.cover ?? o.i ?? 1, p.images.length - 1)], s = (m.fh * m.h) / (o.fh || 300);
-    gpu.pass('strip', gpu.scene, { A: gpu.image(m.url), r: [s / m.w, s / m.h, m.fx - (x * s) / m.w, m.fy - ((o.y || 430) * s) / m.h], bx: [x, w, skew], lum: o.lum ?? 1, col: hex(o.col || '#ffc24a'), key: m.key ? 1 : 0, line: m.line ? 1 : 0, cut: 1 }, 'over');
+    const m = p.images[Math.min(p.cover ?? o.i ?? 1, p.images.length - 1)], y = o.y || 430;
+    let fh = o.fh || 300;
+    if (V) { const r0 = o.row?.[0] ?? 0, r1 = o.row?.[1] ?? H; fh = Math.max(fh, Math.min(fh * 1.55, m.fh * Math.max((y - r0) / m.fy, (r1 - y) / (1 - m.fy)))); }
+    const s = (m.fh * m.h) / fh;
+    gpu.pass('strip', gpu.scene, { A: gpu.image(m.url), r: [s / m.w, s / m.h, m.fx - (x * s) / m.w, m.fy - (y * s) / m.h], bx: [x, w, skew], row: o.row || [0, 0, 0], lum: o.lum ?? 1, col: hex(o.col || '#ffc24a'), key: m.key ? 1 : 0, line: m.line ? 1 : 0, cut: 1 }, 'over');
   };
   const big = (P, s, x, y, k, r, px, col, outline) => P.at(x, y, k, r, (c) => {
     P.font(px, 'Display');
@@ -84,7 +88,7 @@ export async function plan(X, ep) {
       const fx = FX();
       if (shots) film.draw(shots, t, fx);
       else if (t < T0 || t >= T1) bg(t, '#ff5a26', '#ffc24a', t < T0 ? 0.5 * t : 0.3, 0.7);
-      else { const i = Math.min(6, Math.floor((t - T0) / step)), p = faces[i % faces.length]; gpu.clear(gpu.scene); strip(p, W / 2, W + 200, 0, t, { i: i % p.images.length, fh: 400 + 60 * (t - cuts[i]), y: 470, lum: 0.75, col: C1[TIER[Math.min(5, i)]] }); }
+      else { const i = Math.min(6, Math.floor((t - T0) / step)), p = faces[i % faces.length]; gpu.clear(gpu.scene); strip(p, W / 2, W + 200, 0, t, { i: i % p.images.length, fh: (V ? 560 : 400) + 60 * (t - cuts[i]), y: V ? 820 : 470, lum: 0.75, col: C1[TIER[Math.min(5, i)]] }); }
       begin();
       const { T, G } = X, c = T.c;
       if (t < T1) for (const k of [0, ...cuts]) if (t >= k) { const e = Math.exp(-(t - k) * 13); fx.zb += 0.1 * e; fx.flash += 0.22 * e; fx.ca += 0.006 * e; fx.sh[0] += 0.008 * e * Math.sin(t * 90); }
@@ -101,12 +105,12 @@ export async function plan(X, ep) {
         fx.flash += 1.1 * Math.exp(-d * 11);
         fx.zb += 0.18 * Math.exp(-d * 7);
         fx.rays += 0.9 * Math.exp(-d * 1.1);
-        const row = (P, i, col, y, shadow) => P.at(W / 2, H / 2 - 60, s, 0, (k) => { if (shadow) { k.shadowColor = '#000'; k.shadowBlur = 40; } P.fit(ep.title[i] || '', px, 'Name', 1640); P.txt(ep.title[i] || '', 0, y, col, 'center'); });
+        const row = (P, i, col, y, shadow) => P.at(W / 2, H / 2 - 60, s, 0, (k) => { if (shadow) { k.shadowColor = '#000'; k.shadowBlur = 40; } P.fit(ep.title[i] || '', px, 'Name', V ? 960 : 1640); P.txt(ep.title[i] || '', 0, y, col, 'center'); });
         c.save();
         c.globalAlpha = 1 - o;
-        row(T, 0, '#fff3dc', 30, true);
-        row(T, 1, '#ff3a2a', 262, true);
-        G.c.save(); G.c.globalAlpha = (1 - o) * (0.2 + 0.8 * Math.exp(-d * 2)); row(G, 1, '#ff2a1a', 262); G.c.restore();
+        row(T, 0, '#fff3dc', V ? 60 : 30, true);
+        row(T, 1, '#ff3a2a', V ? 236 : 262, true);
+        G.c.save(); G.c.globalAlpha = (1 - o) * (0.2 + 0.8 * Math.exp(-d * 2)); row(G, 1, '#ff2a1a', V ? 236 : 262); G.c.restore();
         const e = out((d - 0.5) / 0.4);
         c.globalAlpha = e * (1 - o);
         T.font(52, 'Display');
@@ -118,22 +122,23 @@ export async function plan(X, ep) {
           const q = d - 4;
           c.save();
           c.globalAlpha = o;
-          T.fit(ep.rules?.[0] || '', 62, 'Name', 1680); T.txt(ep.rules?.[0] || '', 120, 170, '#fff3dc');
-          T.fit(ep.rules?.[1] || '', 40, 'Body', 1680); T.txt(ep.rules?.[1] || '', 122, 232, GOLD);
+          const [r0 = '', r1 = ''] = ep.rules || [];
+          if (V) { T.font(62, 'Name'); wrap(T, r0, W - 160).forEach((l, i, a) => T.txt(l, 80, 300 + (i - a.length + 1) * 70, '#fff3dc')); T.font(40, 'Body'); wrap(T, r1, W - 160).forEach((l, i) => T.txt(l, 80, 372 + i * 54, GOLD)); }
+          else { T.fit(r0, 62, 'Name', 1680); T.txt(r0, 120, 170, '#fff3dc'); T.fit(r1, 40, 'Body', 1680); T.txt(r1, 122, 232, GOLD); }
           ep.axes.forEach((m, i) => {
-            const x = 122 + (i % 2) * 860, y = 330 + Math.floor(i / 2) * 150;
+            const x = V ? 82 : 122 + (i % 2) * 860, y = V ? 520 + i * 152 : 330 + Math.floor(i / 2) * 150;
             c.globalAlpha = o * out((q - 0.25 - i * 0.12) / 0.35);
             T.rect(x, y, 5, 96, C1[TIER[Math.min(6, i + 1)]]);
-            T.font(52, 'Name').txt(m.name, x + 30, y + 46, '#fff6e6');
-            T.fit(m.rule, EN ? 39 : 33, 'Body', 790); T.txt(m.rule, x + 32, y + 94, '#c9d5dd');
+            T.font(V ? 58 : 52, 'Name').txt(m.name, x + 30, y + 46, '#fff6e6');
+            T.fit(m.rule, EN ? 39 : V ? 43 : 33, 'Body', V ? 900 : 790); T.txt(m.rule, x + 32, y + (V ? 103 : 94), '#c9d5dd');
           });
           TIER.forEach((k, i) => {
-            const e2 = out((q - 1.1 - i * 0.13) / 0.3), x = 190 + i * 256;
+            const e2 = out((q - 1.1 - i * 0.13) / 0.3), x = V ? 112 + i * 143 : 190 + i * 256, ty = V ? 1530 : 890, z = V ? 0.68 : 1;
             if (e2 <= 0) return;
             c.globalAlpha = o * e2;
-            T.at(x, 890, lerp(2, 1, e2), 0, () => { T.fit(k, 98, 'Display', 170); T.txt(k, 0, 34, C1[k], 'center'); });
-            G.at(x, 890, 1, 0, () => { G.c.globalAlpha = e2 * (0.2 + 0.8 * pulse(q - 1.1 - i * 0.13, 0.5)); G.fit(k, 98, 'Display', 170); G.txt(k, 0, 34, C1[k], 'center'); });
-            if (i < 6) { c.globalAlpha = o * e2 * 0.5; T.line([[x + 96, 890], [x + 160, 890]], '#fff', 2); }
+            T.at(x, ty, z * lerp(2, 1, e2), 0, () => { T.fit(k, 98, 'Display', 170); T.txt(k, 0, 34, C1[k], 'center'); });
+            G.at(x, ty, z, 0, () => { G.c.globalAlpha = e2 * (0.2 + 0.8 * pulse(q - 1.1 - i * 0.13, 0.5)); G.fit(k, 98, 'Display', 170); G.txt(k, 0, 34, C1[k], 'center'); });
+            if (i < 6 && !V) { c.globalAlpha = o * e2 * 0.5; T.line([[x + 96, 890], [x + 160, 890]], '#fff', 2); }
           });
           c.restore();
         }
@@ -159,7 +164,9 @@ export async function plan(X, ep) {
     bg(t, '#ff7a2e', '#ffc24a', 0.35, 0.7);
     begin();
     Object.assign(fx, { lb: 0, zb: 0.2 * Math.exp(-t * 8) + 0.25 * q, flash: 0.4 * Math.exp(-t * 12), zoom: 1 + 0.25 * q * q, fadeb: 1 - q * 0.7, vig: 0.7 });
-    people.filter((p) => p.rank <= r && p.rank > r - 10).forEach((p, i) => strip(p, 96 + i * 192, 182 * out((t - 0.08 * i) / 0.3), -0.12, t, { fh: 250, y: 540, lum: 0.62, col: c1 }));
+    people.filter((p) => p.rank <= r && p.rank > r - 10).forEach((p, i) => (V
+      ? strip(p, 108 + (i % 5) * 216, 206 * out((t - 0.08 * i) / 0.3), -0.06, t, { fh: 270, y: i < 5 ? 420 : 1420, row: i < 5 ? [0, 954, 480] : [966, H, 1440], lum: 0.62, col: c1 })
+      : strip(p, 96 + i * 192, 182 * out((t - 0.08 * i) / 0.3), -0.12, t, { fh: 250, y: 540, lum: 0.62, col: c1 })));
     big(X.T, 'TOP ' + r, W / 2, H / 2, lerp(2.6, 1, e), 0, 330, '#fff5e2', 26);
     big(X.G, 'TOP ' + r, W / 2, H / 2, lerp(2.6, 1, e), 0, 330, al(c1, 0.6));
     finish(t, fx, 400, [1, 0.7, 0.35], [{ x: W / 2, y: H / 2, t: 0, p: 1.6, c: [1, 0.5, 0.15], r: 200 }]);
@@ -178,7 +185,10 @@ export async function plan(X, ep) {
         const d = t - (1 + i * 0.8) * BT;
         if (d < 0) continue;
         const fl = pulse(d, 0.35), fly = t > B * BT - 0.55 ? ((t - (B * BT - 0.55)) / 0.55) ** 2 : 0;
-        strip(by(10 - i), w * (i + 0.5) + (i - 4.5) * fly * 260, (w - 10) * out(d / 0.12), -0.16, t, { fh: 260, y: lerp(500, 470, cl(d / 6)), lum: 0.12 + 1.1 * fl + 0.4 * cl(d * 2) + (t > drop ? 0.55 + 0.5 * Math.exp(-(t - drop) * 3) : 0), col: t > drop ? '#ffcf8a' : '#a8c8ff' });
+        const low = i >= 5, sy = (low ? 1 : -1) * fly * 900, at = V
+          ? [108 + (i % 5) * 216, 206 * out(d / 0.12), -0.06, t, { fh: 270, y: (low ? 1400 : 440) + sy, row: [(low ? 966 : 0) + sy, (low ? H : 954) + sy, (low ? 1440 : 480) + sy] }]
+          : [w * (i + 0.5) + (i - 4.5) * fly * 260, (w - 10) * out(d / 0.12), -0.16, t, { fh: 260, y: lerp(500, 470, cl(d / 6)) }];
+        strip(by(10 - i), ...at.slice(0, 4), { ...at[4], lum: 0.12 + 1.1 * fl + 0.4 * cl(d * 2) + (t > drop ? 0.55 + 0.5 * Math.exp(-(t - drop) * 3) : 0), col: t > drop ? '#ffcf8a' : '#a8c8ff' });
         fx.flash += 0.05 * fl;
         fx.sh[0] += 0.004 * fl * Math.sin(t * 80);
         if (d < 0.12) fx.zb += 0.04;
@@ -187,10 +197,16 @@ export async function plan(X, ep) {
       if (t > drop) {
         const d = t - drop, s = lerp(4, 1, out(d / 0.2)) * (1 + 0.02 * d);
         fx.flash += 1.2 * Math.exp(-d * 12); fx.zb += 0.25 * Math.exp(-d * 6); fx.rays += 1.2 * Math.exp(-d); fx.sh[0] += 0.012 * Math.exp(-d * 6) * Math.sin(d * 90); fx.glit = 0.6 * Math.exp(-d * 7);
+        if (V) {
+          c.save(); c.translate(W / 2, H / 2); c.rotate(-0.06); T.rect(-1100, -265, 2200, 530 * out(d / 0.18), '#07090ee6'); T.rect(-1100, -265, 2200, 5, '#fff3dc'); T.rect(-1100, 261, 2200, 5, '#fff3dc'); c.restore();
+          T.at(W / 2, H / 2, s, -0.06, () => { T.font(290, 'Display').txt('TOP 10', 0, 30, '#fff6e6', 'center'); T.fit(tx.ten, 170, 'Name', 920); T.txt(tx.ten, 0, 205, '#ff4a2c', 'center'); });
+          G.at(W / 2, H / 2, s, -0.06, () => G.font(290, 'Display').txt('TOP 10', 0, 30, '#ff5a26aa', 'center'));
+        } else {
         c.save(); c.translate(W / 2, H * 0.76); c.rotate(-0.06); T.rect(-1100, -150, 2200, 300 * out(d / 0.18), '#07090ee6'); T.rect(-1100, -150, 2200, 5, '#fff3dc'); T.rect(-1100, 146, 2200, 5, '#fff3dc'); c.restore();
         T.at(W / 2 - 380, H * 0.76 + 22, s, -0.06, () => { T.font(270, 'Display'); T.txt('TOP 10', 0, 100, '#fff6e6', 'center'); });
         T.at(W / 2 + 500, H * 0.76 - 36, s, -0.06, () => { T.fit(tx.ten, 140, 'Name', 700); T.txt(tx.ten, 0, 58, '#ff4a2c', 'center'); });
         G.at(W / 2 - 380, H * 0.76 + 22, s, -0.06, () => { G.font(270, 'Display'); G.txt('TOP 10', 0, 100, '#ff5a26aa', 'center'); });
+        }
       }
       leave(fx, t, B);
       fx.lb = t > drop ? 0 : 1;
@@ -210,14 +226,14 @@ export async function plan(X, ep) {
       gpu.clear(gpu.scene, [0.002, 0.003, 0.006, 1]);
       begin();
       fx.lb = 0;
-      if (d < 0) { const e = cl(t / (cut - 0.1)) ** 3; G.line([[-100, H * 0.78], [lerp(-100, W + 100, e), lerp(H * 0.78, H * 0.22, e)]], '#fff', 3); }
+      if (d < 0) { const e = cl(t / (cut - 0.1)) ** 3; G.line([[-100, H * (V ? 0.61 : 0.78)], [lerp(-100, W + 100, e), lerp(H * (V ? 0.61 : 0.78), H * (V ? 0.35 : 0.22), e)]], '#fff', 3); }
       else {
         const o = out(d / 0.25), ix = Math.min(4, Math.floor(d / st)), dd = d - ix * st, r = 5 - ix, p = by(r), hid = ix > 1;
         fx.flash += 1.1 * Math.exp(-d * 15); fx.zb += 0.12 * Math.exp(-d * 8); fx.sh[0] += 0.012 * Math.exp(-d * 7) * Math.sin(d * 85);
         gpu.pass('slash', gpu.scene, { t, open: o, col: [0.62, 0.012, 0.012] });
-        strip(p, W * 0.7 + (ix ? 900 * (1 - out(dd / 0.16)) : 0), 760 * o, -0.55, t, { fh: hid ? 430 : 470, y: 470, lum: (hid ? 0.1 + 0.55 * pulse(dd, 0.4) : 1.05) * cl(d * 4), col: hid ? '#ff2a14' : '#ff3a1e', i: p.images.length - 1 });
+        strip(p, W * (V ? 0.5 : 0.7) + (ix ? 900 * (1 - out(dd / 0.16)) : 0), (V ? 900 : 760) * o, V ? -0.2 : -0.55, t, { row: V ? [0, 1240, 620] : undefined, fh: V ? (hid ? 520 : 560) : hid ? 430 : 470, y: V ? 600 : 470, lum: (hid ? 0.1 + 0.55 * pulse(dd, 0.4) : 1.05) * cl(d * 4), col: hid ? '#ff2a14' : '#ff3a1e', i: p.images.length - 1 });
         if (ix) { fx.zb += 0.14 * Math.exp(-dd * 10); fx.flash += 0.25 * Math.exp(-dd * 16); fx.sh[0] += 0.008 * Math.exp(-dd * 9) * Math.sin(dd * 85); }
-        T.at(W * 0.7 + 40, H - 92, lerp(1.6, 1, out(dd / 0.16)), 0, () => {
+        T.at(V ? W / 2 : W * 0.7 + 40, V ? 1180 : H - 92, lerp(1.6, 1, out(dd / 0.16)), 0, () => {
           const nm = hid ? tx.hidden : EN ? p.name.toUpperCase() : p.name, rk = 'NO.' + r;
           T.font(64, 'Display'); const w1 = T.w(rk);
           T.font(60, 'Name'); const tw = w1 + T.w(nm) + 90;
@@ -227,8 +243,8 @@ export async function plan(X, ep) {
           T.font(60, 'Name').txt(nm, -tw / 2 + 56 + w1, 10, '#fff6e6');
         });
         const s = lerp(3, 1, out((d - 0.05) / 0.2));
-        big(T, 'TOP 5', 560, H / 2 - 30, s, -0.1, 300, '#fff6e6', 22);
-        T.at(600, H / 2 + 190, s, -0.1, () => { T.fit(tx.five, 66, 'Name', 500); const w = T.w(tx.five) + 70; T.rect(-w / 2, -62, w, 96, '#080a0e'); T.txt(tx.five, 0, 10, '#fff1dc', 'center'); });
+        big(T, 'TOP 5', V ? W / 2 : 560, V ? 1420 : H / 2 - 30, s * (V ? 1.15 : 1), -0.1, 300, '#fff6e6', 22);
+        T.at(V ? W / 2 + 20 : 600, V ? 1690 : H / 2 + 190, s * (V ? 1.15 : 1), -0.1, () => { T.fit(tx.five, 66, 'Name', 500); const w = T.w(tx.five) + 70; T.rect(-w / 2, -62, w, 96, '#080a0e'); T.txt(tx.five, 0, 10, '#fff1dc', 'center'); });
         for (let i = 0; i < 26; i++) { const y = rnd(i) * H, x = ((rnd(i * 3) + d * (1.5 + rnd(i * 5) * 3)) % 1.4) * W - 200, l = 160 + 300 * rnd(i); G.line([[x, y], [x + l, y - l * 0.31]], '#ffffff40', 1 + 2 * rnd(i * 7)); }
         fx.zoom = 1 + 0.03 * d;
       }
@@ -250,7 +266,7 @@ export async function plan(X, ep) {
         const d = t - [1, 5, 3][i] * BT;
         if (d < 0) return;
         const p = by(r);
-        strip(p, [W * 0.2, W * 0.5, W * 0.8][i], (i === 1 ? 620 : 520) * out(d / 0.4), i === 1 ? 0 : i ? 0.14 : -0.14, t, { fh: i === 1 ? 300 : 250, y: i === 1 ? 430 : 470, lum: 0.03 + 0.75 * pulse(d, 0.7) + (t > drop ? 0.95 * Math.exp(-(t - drop) * 0.9) + 0.18 : 0.17 * Math.min(1, d)), col: ['#7cc7ff', '#ffc24a', '#ff7a2e'][i], i: p.images.length - 1 });
+        strip(p, W * (V ? [0.17, 0.5, 0.83] : [0.2, 0.5, 0.8])[i], (V ? (i === 1 ? 400 : 330) : i === 1 ? 620 : 520) * out(d / 0.4), i === 1 ? 0 : (i ? 0.14 : -0.14) * (V ? 0.3 : 1), t, { fh: V ? (i === 1 ? 330 : 280) : i === 1 ? 300 : 250, y: V ? (i === 1 ? 760 : 820) : i === 1 ? 430 : 470, lum: 0.03 + 0.75 * pulse(d, 0.7) + (t > drop ? 0.95 * Math.exp(-(t - drop) * 0.9) + 0.18 : 0.17 * Math.min(1, d)), col: ['#7cc7ff', '#ffc24a', '#ff7a2e'][i], i: p.images.length - 1 });
         fx.sh[0] += 0.006 * pulse(d, 0.3) * Math.sin(t * 80);
         fx.flash += 0.06 * pulse(d, 0.3);
       });
@@ -286,16 +302,16 @@ export async function plan(X, ep) {
 
   // ------------------------------------------------------------------------------------- full list
   {
-    const B = 20, cols = N <= 12 ? 4 : N <= 30 ? 6 : 8, rows = Math.ceil(N / cols), cw = (W - 108) / cols, rh = Math.min(210, 880 / rows), top = 150 + (880 - rows * rh) / 2;
+    const B = 20, cols = V ? (N <= 12 ? 2 : 3) : N <= 12 ? 4 : N <= 30 ? 6 : 8, rows = Math.ceil(N / cols), LH = V ? 1530 : 880, cw = (W - (V ? 80 : 108)) / cols, rh = Math.min(210, LH / rows), top = (V ? 225 : 150) + (LH - rows * rh) / 2;
     add('list', B, (t) => {
       const fx = FX(), { T } = X, c = T.c;
       bg(t, '#ffb13a', '#4fd8ff', 0.22, 0.31);
       begin();
       Object.assign(fx, { lb: 0, vig: 0.6, grain: 0.045, flash: 0.5 * Math.exp(-t * 9), fadeb: 1 - ss((t - (B * BT - 0.4)) / 0.4) });
       c.globalAlpha = out(t / 0.4);
-      T.fit(ep.title.join(' '), 74, 'Name', 1500); T.txt(ep.title.join(' '), W / 2, 104, '#fff3dc', 'center');
+      T.fit(ep.title.join(' '), 74, 'Name', V ? 960 : 1500); T.txt(ep.title.join(' '), W / 2, V ? 165 : 104, '#fff3dc', 'center');
       people.forEach((p) => {
-        const i = p.rank - 1, x = 54 + (i % cols) * cw, y = top + Math.floor(i / cols) * rh, e = out((t - 0.35 - (N - p.rank) * 0.05) / 0.3), h = rh - 14, w = cw - 14, k = C1[tierOf(p.total)], nm = p.short || p.name;
+        const i = p.rank - 1, x = (V ? 42 : 54) + (i % cols) * cw, y = top + Math.floor(i / cols) * rh, e = out((t - 0.35 - (N - p.rank) * 0.05) / 0.3), h = rh - 14, w = cw - 14, k = C1[tierOf(p.total)], nm = p.short || p.name;
         if (e <= 0) return;
         c.globalAlpha = e;
         T.rect(x, y + (1 - e) * 30, w, h, '#080d14c8');
@@ -312,20 +328,29 @@ export async function plan(X, ep) {
 
   // ------------------------------------------------------------------------------------- sources
   if (ep.sources?.length) {
-    const src = ep.sources, B = bars(8 + src.length * 0.36, 16), D = B * BT, rh = 66, rows = Math.ceil(src.length / 2), over = Math.max(0, rows - 11.6) * rh;
+    const src = ep.sources, B = bars(8 + src.length * 0.36, 16), D = B * BT, rh = V ? 92 : 66, rows = V ? src.length : Math.ceil(src.length / 2), over = Math.max(0, rows * rh - (V ? 1360 : 766));
     add('sources', B, (t) => {
       const fx = FX(), { T } = X, c = T.c;
       bg(t, '#8a6a3a', '#33506a', 0.08, 0.83);
       begin();
       Object.assign(fx, { lb: 0, vig: 0.7, grain: 0.05, ca: 0.0006, fadeb: 1 - ss((t - (D - 0.5)) / 0.5) });
       c.globalAlpha = out(t / 0.6);
-      T.font(92, 'Name').txt(tx.sources, 96, 146, '#fff3dc');
-      T.fit(tx.sourcesNote, 35, 'Body', 1720); T.txt(tx.sourcesNote, 98, 206, '#c9b88f');
-      T.rect(96, 232, W - 192, 2, '#c9b88f80');
+      if (V) { T.font(92, 'Name').txt(tx.sources, 60, 196, '#fff3dc'); T.font(35, 'Body'); wrap(T, tx.sourcesNote, W - 120).forEach((l, i) => T.txt(l, 62, 256 + i * 44, '#c9b88f')); T.rect(60, 366, W - 120, 2, '#c9b88f80'); }
+      else { T.font(92, 'Name').txt(tx.sources, 96, 146, '#fff3dc'); T.fit(tx.sourcesNote, 35, 'Body', 1720); T.txt(tx.sourcesNote, 98, 206, '#c9b88f'); T.rect(96, 232, W - 192, 2, '#c9b88f80'); }
       const sc = over * ss((t - 3.2) / (D - 6));
       c.save();
-      c.beginPath(); c.rect(0, 240, W, H - 240); c.clip();
+      const y0 = V ? 372 : 240;
+      c.beginPath(); c.rect(0, y0, W, H - y0); c.clip();
       src.forEach((s, i) => {
+        if (V) {
+          const y = 430 + i * rh - sc;
+          if (y < 330 || y > H + 60) return;
+          c.globalAlpha = out((t - 0.4 - i * 0.06) / 0.4) * ss((y - 372) / 40) * ss((H + 10 - y) / 60);
+          T.fit(s.title, 38, 'Strong', W - 120); T.txt(s.title, 60, y, '#f6ecd8');
+          const more = [s.who, s.where].filter(Boolean).join(' / ');
+          T.fit(more, 29, 'Body', W - 120); T.txt(more, 60, y + 36, '#a9b6bf');
+          return;
+        }
         const ry = Math.floor(i / 2), x = 98 + (i % 2) * 880, y = 296 + ry * rh - sc;
         if (y < 200 || y > H + 60) return;
         c.globalAlpha = out((t - 0.4 - ry * 0.06) / 0.4) * ss((y - 240) / 40) * ss((H + 10 - y) / 50);
@@ -353,7 +378,7 @@ export async function plan(X, ep) {
       fx.zb += 0.12 * slam(X, t, { at: 0.1, for: 9, text: tx.end, size: EN ? 118 : 150, y: H / 2 - 60, from: 1.5, glow: '#ff5a26', fadeOut: 0.4 });
       c.globalAlpha = ss((t - 1.3) / 0.5);
       T.font(44, 'Strong'); T.sp(tx.next, W / 2, H / 2 + 150, GOLD, 3, 'center');
-      T.fit(tx.legal, 32, 'Body', 1700); T.txt(tx.legal, W / 2, H / 2 + 226, '#9fb0bd', 'center');
+      T.font(32, 'Body'); wrap(T, tx.legal, V ? 900 : 1700).forEach((l, i) => T.txt(l, W / 2, H / 2 + 226 + i * 44, '#9fb0bd', 'center'));
       c.globalAlpha = 1;
       finish(t, fx, 500, [1, 0.75, 0.4]);
     }, { cues: [[0.1, 'plusboom', 0.7], [0.1, 'bell', 0.8]] });

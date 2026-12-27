@@ -11,13 +11,17 @@ my-ranking/
   scenes.js        pictures drawn by code instead of loaded
 ```
 
-`node rank.mjs new my-ranking --topic "Greatest castles" --count 10` writes a filled-in starting point. `node rank.mjs check my-ranking` tells you what is missing, too long or out of order.
+There are two styles. **`power`** (the default) scores up to 50 entries on six axes; the sections below describe it. **`countdown`** runs through up to 100 pictures at about a second each and tells the last ones one by one; it has [its own section](#the-countdown-style).
+
+`node rank.mjs new my-ranking --topic "Greatest castles" --count 10` writes a filled-in starting point; add `--style countdown` for the other one. `node rank.mjs check my-ranking` tells you what is missing, too long or out of order.
 
 ## Top level
 
 | Field | What it is |
 |---|---|
 | `id` | Short name for files: lowercase letters, digits, dashes. |
+| `style` | `power` or `countdown`. |
+| `size` | `wide` (1920×1080) or `tall` (1080×1920, laid out for phones: nothing important in the bottom tenth). `--tall` and `--wide` on the command line override it, so one episode gives both. |
 | `lang` | `en`, or any language in Latin script. `zh` and `ja` switch to vertical quotes and CJK fonts (`node rank.mjs fonts zh` once). |
 | `title` | Two lines. The second is red. |
 | `badge` | Small label under the title. Default `TOP n`. |
@@ -29,8 +33,9 @@ my-ranking/
 | `shorts` | `{ "3": …, "2": …, "1": … }`, a short film before each of the last three cards. |
 | `sources` | `[{ "title", "who", "where" }]`, listed at the end. |
 | `text` | Words of the interface: `ten`, `five`, `three` (transition lines), `ring` (engraved around the dial), `end`, `next`, `legal`, `sources`, `sourcesNote`. |
-| `theme` | `tiers` (seven grade names), `colors` (seven `[main, second]` pairs), `fonts` (`{ "Display": "/episode/fonts/x.ttf" }`; roles: Display, Name, Strong, Label, Body, Quote, Brush). |
+| `theme` | `tiers` (seven grade names), `colors` (seven `[main, second]` pairs), `fonts` (`{ "Display": "/episode/fonts/x.ttf" }`; roles: Display, Loud, Name, Strong, Label, Body, Quote, Brush). |
 | `music` | Your own tracks instead of the built-in score: `[{ "file", "from", "to", "offset", "gain" }]`. The film runs at 96 BPM. |
+| `voices` | Folder of the narration files, default `voice`. A second file such as `zh.json` next to `episode.json` can use the same pictures with `"voices": "voice-zh"`: `node rank.mjs render my-ranking/zh.json`. |
 | `mix` | Levels in dB: `{ "music": -7, "effects": -3, "voice": 3 }`. |
 
 ## An entry
@@ -103,3 +108,61 @@ export function wave(X, t, shot, fx) {
 ```
 
 One rule: a frame depends only on `t`. No `Math.random()`, no `Date`, no state between frames. That is what lets the film render in parts and come out the same every time. `episodes/worlds/scenes.js` is a full example: twelve planets, twelve landscapes and three descents.
+
+## The countdown style
+
+For lists that are funnier or stranger than they are serious, and for pictures that already exist: fan art, finds, products, museum pieces. The clock runs at 150 BPM. `episodes/worst-animals` is a full example.
+
+```json
+{
+  "id": "worst-animals", "style": "countdown", "size": "tall", "lang": "en",
+  "title": ["ART HISTORY’S", "WORST ANIMALS"], "badge": "TOP 30",
+  "told": 10,
+  "gauges": [
+    { "name": "CONFIDENCE", "from": 1, "to": 9999 },
+    { "name": "RESEMBLANCE", "from": 88, "to": 0, "unit": "%" }
+  ],
+  "open": { "lines": [
+    { "text": "Thirty animals, made by people who were very, very sure of themselves." },
+    { "rank": 24, "text": "This is an ostrich.", "big": "AN OSTRICH" }
+  ] },
+  "gate": { "text": "TOP 10", "say": "From here on, nobody was supervising." },
+  "entries": [ … ],
+  "say": { "end": "…" },
+  "text": { "end": "WHICH ONE ARE YOU ON MONDAY?", "next": "Tell us in the comments." }
+}
+```
+
+| Field | What it is |
+|---|---|
+| `told` | How many of the last entries get a scene of their own. Default 10. The rest pass in the fast part. |
+| `gauges` | Exactly two readings. The first climbs, the second runs out. They move by themselves from the last rank to the first; `"values": [a, b]` on an entry sets its own (numbers or words). A range wider than 1:20 grows by multiplying; `"curve": "grow"` forces that. |
+| `open.lines` | Said over the title. A line with a `rank` shows that picture, with `big` as its lettering. `open.show` lists the ranks that flash behind the title. |
+| `gate` | The door between the fast part and the told part. |
+| `pace` | Shortest time per entry in the fast part, in seconds. Default 0.8. |
+| `theme` | `accent` (yellow), `pour` (the colour of the paint that runs over the frame between scenes), `fonts`. |
+| `credits` | `false` leaves out the picture list at the end. |
+
+### An entry
+
+```json
+{
+  "rank": 5, "name": "Owl", "tag": "England, 1230s",
+  "image": { "file": "images/05.jpg", "focus": [0.6, 0.25, 0.12], "eyes": [[0.565, 0.218, 0.026, 0.024], [0.642, 0.212, 0.026, 0.024]] },
+  "move": "look",
+  "say": "This is an owl. The other birds are bullying it.",
+  "punch": "It has a mortgage.",
+  "stamp": "Seen too much",
+  "sound": "trombone",
+  "credit": "Owl mobbed by smaller birds, Harley MS 4751, 1230s. British Library, CC0"
+}
+```
+
+- `say` works in both parts. In the fast part keep it to a name and one joke. `punch` and `stamp` only exist for told entries: the music stops, the camera goes in, the line lands, the stamp follows.
+- `image.focus` is the part that matters: centre x, centre y and radius, as fractions of the picture (the radius of its height). `image.start` is where a told picture begins, when that is somewhere else. `image.eyes` are `[x, y, half width, half height]`.
+- `image.cut: true` for a picture with a transparent background: it stands on a loud ground (`"ground"`: rays, dots, rings, stripes, floor, ink; `"color"`: blue, red, violet, green, pink, black, teal, wine). `image.depth` is an optional depth map (white = near) that gives the camera real parallax. `image.full: true` or `false` decides whether the picture fills the frame or hangs in it.
+- `move`, one or several: whole picture `breathe bounce swing shake float jelly run stretch spin loom`; the focus `nod whirl swell shrink chew`; the eyes `blink look stare dizzy`; the paint itself `melt flow cloth heat wave slice`. Each does one thing before the punch line and another on it.
+- `camera`: `out` (starts close, shows the whole), `in`, `hold`.
+- `sound` on the punch line: pop, boing, wobble, squeak, slide, honk, trombone, splat, gulp, knock, stamp, ding, or any of the sounds above.
+- Narration files: `c24.mp3` for `say`, `p5.mp3` for `punch`, `open-1.mp3`, `gate.mp3`, `end.mp3`. Without them every line gets a reading time.
+- `music` and `mix` work as above. The built-in score is Grieg's *In the Hall of the Mountain King* (1875, public domain), played by the engine: one plucked bass at the bottom of the list, everything at the top.

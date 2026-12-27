@@ -76,7 +76,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 
   <section class="hero">
     <h1 data-t="h1">Copy the post link.<br><span>Get the film kit.</span></h1>
-    <p class="sub" data-t="sub">Marvel, footballers, castles, dinosaurs: rank anything as a cinematic film. The agent skill, the method, the engine and the finished film. <b>Free.</b></p>
+    <p class="sub" data-t="sub">Marvel, footballers, castles, dinosaurs: rank anything as a cinematic film, wide or vertical. The agent skill, the method, the engine and the finished film. <b>Free.</b></p>
     <form class="gate" id="gate" novalidate>
       <div class="steps"><span data-t="step">Back in your X feed, on the post:</span><i><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/></svg><span data-t="share">Share</span></i><span>→</span><i><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg><span data-t="clink">Copy link</span></i></div>
       <div class="paste" id="box"><input id="link" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://x.com/KeWai386772/status/…" aria-label="X post link"><button class="btn pri" id="go" type="button" data-t="paste">Paste</button></div>
@@ -104,16 +104,16 @@ const CMD = 'npx skills add flowith-ai/rank-anything';
 const KIT = {
   en: { tag: 'Free drop · code video', ask: 'The first one:', q: 'Marvel Power Ranking, top 30',
     how: 'One data file holds every fact, score and quote. The engine turns it into the film: six-axis scores, grades that climb from B to EX+, portraits that change on the way, a short film for each of the last three, music that grows with the numbers and a source list. All of it is code.',
-    nums: [['30', 'cards, every quote with its issue number'], ['11 min', '1080p, 60 fps'], ['1', 'JSON file in, one film out']],
-    films: [['Watch the full film', REL + 'marvel-power-ranking-en.mp4'], ['Solar System Danger Ranking', REL + 'solar-system-danger-ranking.mp4']] },
+    nums: [['30', 'cards, every quote with its issue number'], ['370k', 'plays for the vertical cut on Douyin'], ['1', 'JSON file in, one film out']],
+    films: [['Watch the full film', REL + 'marvel-power-ranking-en.mp4'], ['The vertical Chinese cut: 370k plays', REL + 'marvel-power-ranking-zh-vertical.mp4'], ["Art history's worst animals", REL + 'worst-animals-top30.mp4'], ['Solar System Danger Ranking', REL + 'solar-system-danger-ranking.mp4']] },
   zh: { tag: '免费放送 · 代码视频', ask: '第一条：', q: '漫威战力排行 TOP 30',
     how: '事实、分数、金句全写在一个数据文件里，引擎把它变成片子：六维打分，评级从 B 涨到 EX+，头像跟着换，前三名每人一段短片，配乐随分数加层，片尾列出处。全部是代码。',
-    nums: [['30', '张卡，每句金句都标了出自哪一期'], ['11 分钟', '1080p，60 帧'], ['1', '个 JSON 进，一条片子出']],
-    films: [['看英文正片', REL + 'marvel-power-ranking-en.mp4'], ['太阳系危险排行', REL + 'solar-system-danger-ranking.mp4']] },
+    nums: [['30', '张卡，每句金句都标了出自哪一期'], ['37 万', '抖音播放，点赞 1.4 万'], ['1', '个 JSON 进，一条片子出']],
+    films: [['看中文竖版（抖音 37 万播放）', REL + 'marvel-power-ranking-zh-vertical.mp4'], ['看英文横版', REL + 'marvel-power-ranking-en.mp4'], ['最离谱的动物 TOP 30', REL + 'worst-animals-top30.mp4'], ['太阳系危险排行', REL + 'solar-system-danger-ranking.mp4']] },
 };
 const ZH = {
   h1: '复制帖子链接，<br><span>拿走整套做法。</span>',
-  sub: '漫威、球星、名关、恐龙，什么都能排成一条燃片。Agent skill、完整方法、引擎和成片，<b>全部免费</b>。',
+  sub: '漫威、球星、名关、恐龙，什么都能排成一条燃片。横版竖版、中文英文都能出。Agent skill、完整方法、引擎和成片，<b>全部免费</b>。',
   step: '回到 X 信息流，在这条帖子上点', share: '分享', clink: '复制链接', paste: '粘贴', snd: '打开声音',
   open: '只认这条帖子的链接。<a href="https://x.com/KeWai386772/status/2135324302824387039" target="_blank" rel="noopener">在 X 上打开这条帖子</a>', toast: '已复制',
   foot: '免费。代码用 MIT。漫威片是非官方评论作品，与漫威无关。不用邮箱，不用注册。<br>用 <a href="https://flowith.io/?utm_source=github&utm_medium=pages&utm_campaign=rank-anything">Flowith</a> 制作',

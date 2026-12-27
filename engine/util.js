@@ -1,6 +1,9 @@
-// Shared helpers. Every picture is laid out on a 1920 x 1080 grid; RES scales the real pixels (drafts, 4K).
-export const W = 1920;
-export const H = 1080;
+// Shared helpers. Every picture is laid out on a 1920 x 1080 grid, or 1080 x 1920 for a tall film;
+// RES scales the real pixels (drafts, 4K).
+export let W = 1920;
+export let H = 1080;
+export let V = false; // tall film
+export const setTall = () => { W = 1080; H = 1920; V = true; };
 export const BPM = 96;
 export const BT = 60 / BPM; // one beat, in seconds
 
@@ -49,6 +52,14 @@ export const mixHex = (a, b, p) => {
 };
 export const al = (h, a) => h.slice(0, 7) + Math.round(255 * cl(a)).toString(16).padStart(2, '0');
 
+/** Greedy wrap by character, for Chinese and Japanese. Closing marks never start a line. */
+export const wrapC = (T, s, mw) => {
+  const lines = [];
+  let c = '';
+  for (const k of s) { if (c && T.w(c + k) > mw && !'，。；：、！？”」』）…'.includes(k)) { lines.push(c); c = ''; } c += k; }
+  if (c) lines.push(c);
+  return lines;
+};
 /** Greedy word wrap for the current font of a pen. */
 export const wrapW = (T, s, mw) => {
   const lines = [];

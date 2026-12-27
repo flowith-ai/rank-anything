@@ -1,5 +1,5 @@
 // GPU core: HDR scene passes, bloom, film post. Everything is a pure function of time.
-import {W,H,RES} from './util.js';
+import {W,H,V,RES} from './util.js';
 const VS=`#version 300 es
 out vec2 uv;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);uv=p;gl_Position=vec4(p*2.-1.,0,1);}`;
 const NOISE=`
@@ -75,11 +75,11 @@ void main(){vec2 u=(uv-.5)*cr.xy+.5+cr.zw;if(mir>.5)u.x=1.-u.x;vec3 c=texture(A,
  vec3 sh=tint*l;c=mix(c,sh,smoothstep(.5,.0,l)*.35);
  if(fog.w>0.){vec2 p=uv*vec2(1.778,1.);float f=fbm(p*2.2+vec2(t*.09,t*.02));f=smoothstep(.3,.95,f+fbm(p*4.+f-vec2(t*.13,0.))*.35);c=mix(c,fog.rgb,f*fog.w);}
  vec2 v=(uv-.5)*vec2(1.,.8);c*=1.-vig*smoothstep(.18,.62,length(v));float a=key>.5?clamp(l*3.,0.,1.):1.;o=vec4(max(c,0.)*fade,a*fade);}`,
-strip:HEAD+`uniform sampler2D A;uniform vec4 r;uniform vec3 bx,col;uniform float lum,key,line,cut;
-void main(){vec2 p=vec2(uv.x*1920.,(1.-uv.y)*1080.);float cx=bx.x-(p.y-540.)*bx.z;float d=abs(p.x-cx)-bx.y*.5;if(d>3.){o=vec4(0);return;}vec2 u=p*r.xy+r.zw;vec2 c=clamp(u,.002,.998);float ou=smoothstep(0.,.05,max(max(-u.x,u.x-1.),max(-u.y,u.y-1.)));
+strip:HEAD+`uniform sampler2D A;uniform vec4 r;uniform vec3 bx,col,row;uniform float lum,key,line,cut;
+void main(){vec2 p=vec2(uv.x*1920.,(1.-uv.y)*1080.);float cx=bx.x-(p.y-(row.z>0.?row.z:540.))*bx.z;float d=abs(p.x-cx)-bx.y*.5;if(d>3.||(row.y>0.&&(p.y<row.x||p.y>row.y))){o=vec4(0);return;}vec2 u=p*r.xy+r.zw;vec2 c=clamp(u,.002,.998);float ou=smoothstep(0.,.05,max(max(-u.x,u.x-1.),max(-u.y,u.y-1.)));
  vec3 x=texture(A,c).rgb;float l=dot(x,vec3(.3,.59,.11));if(line>.5){float bb=dot(textureLod(A,c,6.).rgb,vec3(.3,.59,.11));float ink=clamp((bb-l)*2.3,0.,1.);x=mix(vec3(.02),vec3(1.,.86,.62),ink);}if(key>.5){float k=smoothstep(.74,.95,min(x.r,min(x.g,x.b)));x=mix(x,vec3(.05,.06,.08),k);}
- x=mix(vec3(l),x,.55);x=mix(x,x*col*1.5,.35);x=mix(x,textureLod(A,clamp(u,.12,.88),7.).rgb*.18,ou);x*=lum;float ed=smoothstep(4.,0.,abs(d+2.));x+=col*ed*(.35+lum*.8);x*=mix(1.,.35,smoothstep(700.,1080.,p.y));o=vec4(x,1.)*smoothstep(2.,-1.,d);}`,
-slash:HEAD+`uniform float t,open;uniform vec3 col;void main(){vec2 p=vec2(uv.x*1920.,(1.-uv.y)*1080.);float s=(p.y-(842.-p.x*.315))/1.05;float g=open*560.;vec3 c=abs(s)<g?col*(.75+.5*fbm3(p/300.+t*.2)):vec3(.004,.005,.008);float ht=step(.62,fract((p.x+p.y)*.03)*fract((p.x-p.y)*.03)*3.);c*=mix(1.,.72,ht*step(abs(s),g));c+=vec3(1.,.9,.8)*smoothstep(7.,0.,abs(abs(s)-g));o=vec4(c,1);}`,
+ x=mix(vec3(l),x,.55);x=mix(x,x*col*1.5,.35);x=mix(x,textureLod(A,clamp(u,.12,.88),7.).rgb*.18,ou);x*=lum;float ed=smoothstep(4.,0.,abs(d+2.));x+=col*ed*(.35+lum*.8);x*=mix(1.,.35,smoothstep(row.y>0.?mix(row.x,row.y,.65):700.,row.y>0.?row.y:1080.,p.y));o=vec4(x,1.)*smoothstep(2.,-1.,d);}`,
+slash:HEAD+`uniform float t,open;uniform vec3 col;void main(){vec2 p=vec2(uv.x*1920.,(1.-uv.y)*1080.);float s=(p.y-(540.+(960.-p.x)*.315))/1.05;float g=open*560.;vec3 c=abs(s)<g?col*(.75+.5*fbm3(p/300.+t*.2)):vec3(.004,.005,.008);float ht=step(.62,fract((p.x+p.y)*.03)*fract((p.x-p.y)*.03)*3.);c*=mix(1.,.72,ht*step(abs(s),g));c+=vec3(1.,.9,.8)*smoothstep(7.,0.,abs(abs(s)-g));o=vec4(c,1);}`,
 mist:HEAD+`uniform float t,a;uniform vec3 col;void main(){vec2 p=uv*vec2(1.778,1.);float f=fbm(p*1.7+vec2(t*.10,t*.015));f=smoothstep(.34,.95,f+fbm(p*3.3+f-vec2(t*.15,0.))*.35);float g=f*a*mix(1.,.45,smoothstep(.2,.8,uv.y));o=vec4(col*g,g);}`,
 tex:HEAD+`uniform sampler2D A;uniform float k,a;void main(){vec4 c=texture(A,vec2(uv.x,1.-uv.y));o=vec4(c.rgb*k,c.a)*a;}`,
 quad:`#version 300 es
@@ -87,15 +87,16 @@ precision highp float;in vec2 uv;out vec4 o;uniform sampler2D A;uniform float k,
 down:HEAD+`uniform sampler2D A;uniform vec2 px;uniform float th;void main(){vec3 s=vec3(0);s+=texture(A,uv).rgb*.25;for(int i=0;i<4;i++){vec2 d=vec2(i<2?-1.:1.,(i&1)==0?-1.:1.);s+=texture(A,uv+d*px).rgb*.125;s+=texture(A,uv+d*px*2.*vec2(float(i&1),1.-float(i&1))).rgb*.0625;}
  if(th>0.){float l=max(s.r,max(s.g,s.b));s*=smoothstep(th,th+.9,l);}o=vec4(s,1);}`,
 up:HEAD+`uniform sampler2D A;uniform vec2 px;uniform float k;void main(){vec3 s=texture(A,uv).rgb*.2;for(int i=0;i<8;i++){float a=float(i)*.7854;s+=texture(A,uv+vec2(cos(a),sin(a))*px*1.6).rgb*.1;}o=vec4(s*k,1);}`,
-post:HEAD+`uniform sampler2D A,B0,T;uniform float t,ca,zb,flash,grain,vig,bloom,lb,fadeb,rot,zoom,inv,rays,glit;uniform vec2 sh,zc;uniform vec3 fcol;
+post:HEAD+`uniform sampler2D A,B0,T;uniform float t,ca,zb,flash,grain,vig,bloom,lb,fadeb,rot,zoom,inv,rays,glit;uniform vec2 sh,zc;uniform vec3 fcol;uniform vec4 rip,rip2;
 float gn(vec2 q,float s){uvec3 v=uvec3(uvec2(q),uint(s));v=v*1664525u+1013904223u;v.x+=v.y*v.z;v.y+=v.z*v.x;v.z+=v.x*v.y;v^=v>>16u;v.x+=v.y*v.z;v.y+=v.z*v.x;return float(v.x>>8u)/16777216.-float(v.y>>8u)/16777216.;}
 vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
-vec2 warp(vec2 u){vec2 q=u-.5;q.x*=1.778;float c=cos(rot),s=sin(rot);q=mat2(c,s,-s,c)*q/zoom;q.x/=1.778;q+=.5+sh;if(glit>0.){float r=floor(u.y*46.);float k=h1(r+floor(t*30.)*13.);q.x+=step(1.-glit*.55,k)*(h1(k*91.)-.5)*.16*glit;}return q;}
+vec2 rpl(vec2 q,vec4 r){if(r.w<=0.)return q;vec2 v=(q-r.xy)*vec2(1.778,1.);float L=length(v),w=L-r.z;return q-v/max(L,1e-4)/vec2(1.778,1.)*r.w*exp(-w*w*70.)*(1.+w*6.);}
+vec2 warp(vec2 u){vec2 q=u-.5;q.x*=1.778;float c=cos(rot),s=sin(rot);q=mat2(c,s,-s,c)*q/zoom;q.x/=1.778;q+=.5+sh;q=rpl(rpl(q,rip),rip2);if(glit>0.){float r=floor(u.y*46.);float k=h1(r+floor(t*30.)*13.);q.x+=step(1.-glit*.55,k)*(h1(k*91.)-.5)*.16*glit;}return q;}
 vec3 S(vec2 u){vec2 d=(u-.5);vec3 c;c.r=texture(A,u+d*ca).r;c.g=texture(A,u).g;c.b=texture(A,u-d*ca).b;return c;}
 void main(){vec2 u=warp(uv);vec3 c=vec3(0);if(zb>.001){float w=0.;float j=h2(uv*vec2(1920.,1080.)+t);for(int i=0;i<14;i++){float k=(float(i)+j)/14.;vec2 v=mix(u,zc,k*zb);float g=1.-k*.6;c+=S(v)*g;w+=g;}c/=w;}else c=S(u);
  vec3 b=texture(B0,u).rgb;c+=b*bloom;
  if(rays>0.){vec3 r=vec3(0);for(int i=0;i<24;i++){vec2 v=mix(u,zc,float(i)/24.*.55);r+=texture(B0,v).rgb*(1.-float(i)/24.);}c+=r/24.*rays;}
- c=aces(c*1.02);float bar=lb*.5*(1.-1.7778/2.39);if(uv.y<bar||uv.y>1.-bar)c=vec3(0);{vec2 v=uv-.5;c*=1.-vig*smoothstep(.25,.85,length(v*vec2(1.05,.95)));}vec4 x=texture(T,vec2(u.x,1.-u.y));c=c*(1.-x.a)+x.rgb;
+ c=aces(c*1.02);float bar=lb*.5*BARK;if(uv.y<bar||uv.y>1.-bar)c=vec3(0);{vec2 v=uv-.5;c*=1.-vig*smoothstep(.25,.85,length(v*vec2(1.05,.95)));}vec4 x=texture(T,vec2(u.x,1.-u.y));c=c*(1.-x.a)+x.rgb;
  if(inv>0.){float l=dot(c,vec3(.3,.59,.11));vec3 iv=vec3(smoothstep(.62,.18,l));iv=mix(vec3(.75,.02,.03),vec3(1.,.97,.92),iv);c=mix(c,iv,inv);}
  {float ib=(uv.y<bar||uv.y>1.-bar)?0.:1.;float ff=clamp(flash,0.,1.)*ib;c=min(c*(1.+2.4*ff),1.);c=mix(c,fcol,pow(ff,3.));}
  vec2 gp=uv*vec2(1920.,1080.);float gs=floor(t*24.)+7.;float g=(gn(gp,gs)*.55+gn(floor(gp*.5),gs+99.)*.6)*.62;c+=g*grain*(1.-.5*dot(c,vec3(.33)));
@@ -110,12 +111,29 @@ void main(){int id=gl_VertexID;float f=float(id);vec2 p=vec2(-9);float sz=0.;c=v
    p=o0+d*v*dr*.42+vec2(sin(i+a*4.)*10.,60.*a*a*(h(i*5.)-.25));float k=1.-a/life;sz=(1.6+5.5*pow(h(i*9.1),5.))*(.4+k)*(.7+.5*pw);c=vec4(mix(Bc[b].rgb,vec3(1.,.95,.85),pow(k,5.)),k*k*1.9);}
  }else{float i=f-float(NB*per);if(i<amb.x){float sp=.35+h(i*3.7);float y=fract(h(i*1.3)-t*.045*sp*amb.y);float x=h(i*2.9)+.03*sin(t*.7*sp+i);p=vec2(x*1920.,(y*1.2-.1)*1080.);float dp=pow(h(i*6.1),4.);sz=1.3+7.*dp;float tw=.55+.45*sin(t*3.*sp+i*4.);c=vec4(acol,tw*amb.z*(1.-.75*dp)*smoothstep(0.,.15,y)*smoothstep(1.,.7,y));kind=dp;}}
  gl_Position=vec4(p.x/960.-1.,1.-p.y/540.,0,1);gl_PointSize=max(sz*ps,0.);if(c.a<=0.)gl_Position=vec4(9);}`;
+// The shaders are written for 1920 x 1080. A tall film swaps the sizes and moves what has a fixed place.
+const TALL = {
+  bg: [['vec2(.96,.56)', 'vec2(.281,.385)'], ['vec2(1.55,1.25)', 'vec2(.56,1.12)']],
+  port: [['vec2(370.,400.))/vec2(330.,420.)', 'vec2(450.,340.))/vec2(420.,420.)'], ['vec2(370.,420.)', 'vec2(450.,340.)'], ['vec2(380.,330.)', 'vec2(450.,330.)'],
+    ['float w=742.+90.*(n-.5)+26.*(n2-.5)-px.y*.05;float m=smoothstep(w,w-120.*(.4+n),px.x);', 'float w=800.+110.*(n-.5)+26.*(n2-.5);float m=smoothstep(w,w-190.*(.4+n),px.y);'],
+    ['uv.x*2.1*.6+n*.55', 'px.y/900.*.6+n*.55'], ['smoothstep(690.,1060.,px.y)', 'smoothstep(400.,760.,px.y)'], ['abs(px.x-w+60.)', 'abs(px.y-w+70.)'],
+    ['c+=flash*mix', 'c*=mix(1.,.30,smoothstep(620.,930.,px.x)*smoothstep(900.,700.,px.y));c+=flash*mix']],
+  strip: [['*.18,ou)', '*.5,ou)']],
+  slash: [['*.315', '*.40'], ['open*560.', 'open*760.']],
+};
+const SWAP = { '1920.': '1080.', '1080.': '1920.', '960.': '540.', '540.': '960.', '1.778': '.5625' };
+export const size = (s, k) => {
+  s = s.replaceAll('BARK', V ? '0.' : '(1.-1.7778/2.39)');
+  if (!V) return s;
+  for (const [a, b] of TALL[k] || []) { if (!s.includes(a)) throw Error(`tall ${k}: ${a}`); s = s.replaceAll(a, b); }
+  return s.replace(/(?<![\d.])(1920\.|1080\.|960\.|540\.|1\.778)(?!\d)/g, (m) => SWAP[m]);
+};
 const PF=`#version 300 es
 precision highp float;in vec4 c;in float rr;flat in float kind;out vec4 o;void main(){vec2 q=gl_PointCoord-.5;float d=length(q);float a=smoothstep(.5,.05,d);o=vec4(c.rgb*c.a*a*2.,1);}`;
 
 export class GPU{
  constructor(cv){this.cv=cv;const g=this.g=cv.getContext('webgl2',{antialias:false,alpha:false,preserveDrawingBuffer:true,powerPreference:'high-performance'});if(!g.getExtension('EXT_color_buffer_float'))throw Error('float');g.getExtension('OES_texture_float_linear');
-  this.vao=g.createVertexArray();g.bindVertexArray(this.vao);this.P={};for(const k in FS)this.P[k]=this.prog(VS,FS[k],k);this.P.pt=this.prog(PV,PF,'pt');
+  this.vao=g.createVertexArray();g.bindVertexArray(this.vao);this.P={};for(const k in FS)this.P[k]=this.prog(VS,size(FS[k],k),k);this.P.pt=this.prog(size(PV,'pt'),PF,'pt');
   const FW=cv.width,FH=cv.height;this.scene=this.fbo(FW,FH);this.half=this.fbo(FW>>1,FH>>1);this.bl=[];let w=FW>>1,h=FH>>1;for(let i=0;i<7;i++){this.bl.push(this.fbo(w,h));w=Math.max(4,w>>1);h=Math.max(4,h>>1);}
   this.txG=this.tex2();this.txT=this.tex2();this.img=new Map();g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);}
  prog(v,f,n){const g=this.g,mk=(t,s)=>{const x=g.createShader(t);g.shaderSource(x,s);g.compileShader(x);if(!g.getShaderParameter(x,g.COMPILE_STATUS))throw Error(n+': '+g.getShaderInfoLog(x));return x};const p=g.createProgram();g.attachShader(p,mk(g.VERTEX_SHADER,v));g.attachShader(p,mk(g.FRAGMENT_SHADER,f));g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))throw Error(n+g.getProgramInfoLog(p));const u={},c=g.getProgramParameter(p,g.ACTIVE_UNIFORMS);for(let i=0;i<c;i++){const a=g.getActiveUniform(p,i);u[a.name.replace('[0]','')]={l:g.getUniformLocation(p,a.name),t:a.type,s:a.size};}return{p,u};}
@@ -129,7 +147,7 @@ export class GPU{
   let unit=0;for(const k in P.u){const v=u[k],d=P.u[k];if(v===undefined){if(d.t!==g.SAMPLER_2D)this.set(d,0);continue;}if(d.t===g.SAMPLER_2D){g.activeTexture(g.TEXTURE0+unit);g.bindTexture(g.TEXTURE_2D,v);g.uniform1i(d.l,unit++);}else this.set(d,v);}g.activeTexture(g.TEXTURE0);}
  set(d,v){const g=this.g;switch(d.t){case g.FLOAT:d.s>1?g.uniform1fv(d.l,v||new Float32Array(d.s)):g.uniform1f(d.l,+v);break;case g.INT:g.uniform1i(d.l,v|0);break;case g.FLOAT_VEC2:g.uniform2fv(d.l,v||new Float32Array(2*d.s));break;case g.FLOAT_VEC3:g.uniform3fv(d.l,v||[0,0,0]);break;case g.FLOAT_VEC4:g.uniform4fv(d.l,v||new Float32Array(4*d.s));break;}}
  /** Add a fragment pass of your own. `body` gets uv, o, fbm(), vn(), h1(), h2() for free. */
- define(name,body){if(this.P[name])throw Error(`pass "${name}" already exists`);this.P[name]=this.prog(VS,HEAD+body,name);}
+ define(name,body){if(this.P[name])throw Error(`pass "${name}" already exists`);this.P[name]=this.prog(VS,size(HEAD+body,name),name);}
  /** Run a pass once into a texture that can be used like a loaded picture. */
  paint(key,name,u,w,h){const g=this.g;let x=this.img.get(key);if(x)return x;x=this.tex2();g.texStorage2D(g.TEXTURE_2D,Math.floor(Math.log2(Math.max(w,h)))+1,g.RGBA8,w,h);const f=g.createFramebuffer();g.bindFramebuffer(g.FRAMEBUFFER,f);g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,g.TEXTURE_2D,x,0);this.pass(name,{f,t:x,w,h},u);g.bindTexture(g.TEXTURE_2D,x);g.generateMipmap(g.TEXTURE_2D);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR);g.deleteFramebuffer(f);x.w=w;x.h=h;this.img.set(key,x);return x;}
  pass(name,target,u,blend){this.run(name,target,u,blend);this.g.drawArrays(this.g.TRIANGLES,0,3);}

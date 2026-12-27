@@ -1,0 +1,517 @@
+{
+  "id": "worst-animals",
+  "style": "countdown",
+  "size": "tall",
+  "lang": "en",
+  "title": [
+    "ART HISTORY’S",
+    "WORST ANIMALS"
+  ],
+  "badge": "TOP 30",
+  "told": 10,
+  "gauges": [
+    {
+      "name": "CONFIDENCE",
+      "from": 1,
+      "to": 9999
+    },
+    {
+      "name": "RESEMBLANCE",
+      "from": 88,
+      "to": 0,
+      "unit": "%"
+    }
+  ],
+  "open": {
+    "show": [14, 20, 18, 16, 11, 30, 26, 13, 25, 28],
+    "lines": [
+      {
+        "text": "Thirty animals, made by people who were very, very sure of themselves."
+      },
+      {
+        "rank": 24,
+        "text": "This is an ostrich.",
+        "big": "AN OSTRICH"
+      },
+      {
+        "rank": 9,
+        "text": "This is a cat.",
+        "big": "A CAT"
+      },
+      {
+        "rank": 25,
+        "text": "And this is a camel.",
+        "big": "A CAMEL"
+      }
+    ]
+  },
+  "gate": {
+    "text": "TOP 10",
+    "say": "From here on, nobody was supervising."
+  },
+  "entries": [
+    {
+      "rank": 30,
+      "name": "Toad",
+      "tag": "Japan, 1500s",
+      "image": {
+        "file": "images/30.webp",
+        "cut": true,
+        "focus": [0.695, 0.189, 0.275]
+      },
+      "move": "chew",
+      "say": "Toad. Mid-complaint.",
+      "credit": "Toad, Japan, c. 1500–1550. Cleveland Museum of Art, CC0"
+    },
+    {
+      "rank": 29,
+      "name": "Leopard",
+      "tag": "Germany, c. 1745",
+      "image": {
+        "file": "images/29.webp",
+        "cut": true,
+        "focus": [0.711, 0.166, 0.225]
+      },
+      "move": "shake",
+      "say": "Leopard. Stubbed its toe.",
+      "credit": "Wounded Leopard, Meissen, c. 1745. Art Institute of Chicago, CC0"
+    },
+    {
+      "rank": 28,
+      "name": "Owl",
+      "tag": "China, Han dynasty",
+      "image": {
+        "file": "images/28.webp",
+        "cut": true,
+        "focus": [0.542, 0.128, 0.182]
+      },
+      "move": "bounce",
+      "say": "Owl. No comment.",
+      "credit": "Owl-shaped Jar, China, 206 BCE–9 CE. Cleveland Museum of Art, CC0"
+    },
+    {
+      "rank": 27,
+      "name": "Elephant",
+      "tag": "Germany, c. 1485",
+      "image": {
+        "file": "images/27.jpg",
+        "focus": [0.38, 0.36, 0.2]
+      },
+      "move": "wave",
+      "say": "Elephant. Wearing a chess piece.",
+      "credit": "Martin Schongauer, An Elephant with Howdah, c. 1485. Cleveland Museum of Art, CC0"
+    },
+    {
+      "rank": 26,
+      "name": "Crocodile",
+      "tag": "Ghana",
+      "image": {
+        "file": "images/26.webp",
+        "cut": true,
+        "focus": [0.156, 0.513, 0.206]
+      },
+      "move": "swing",
+      "say": "Crocodile. Gift-wrapped.",
+      "credit": "Pendant: Crocodile, 1930 or earlier. Cleveland Museum of Art, CC0"
+    },
+    {
+      "rank": 25,
+      "name": "Camel",
+      "tag": "Syria, 400s",
+      "image": {
+        "file": "images/25.jpg",
+        "focus": [0.42, 0.25, 0.25]
+      },
+      "move": "melt",
+      "say": "Camel. Left out in the sun.",
+      "credit": "Mosaic Fragment with Grazing Camel, 5th century. Art Institute of Chicago, CC0"
+    },
+    {
+      "rank": 24,
+      "name": "Ostrich",
+      "tag": "England, 1200s",
+      "image": {
+        "file": "images/24.jpg",
+        "focus": [0.72, 0.27, 0.14],
+        "camera": "out"
+      },
+      "move": "shake",
+      "say": "Ostrich. On roller skates.",
+      "sound": "squeak",
+      "credit": "Bestiary, 13th century. British Library, Sloane MS 278, public domain"
+    },
+    {
+      "rank": 23,
+      "name": "Monkey",
+      "tag": "Greece, c. 580 BCE",
+      "image": {
+        "file": "images/23.webp",
+        "cut": true,
+        "focus": [0.421, 0.212, 0.233]
+      },
+      "move": "nod",
+      "say": "Monkey. Also a bottle.",
+      "credit": "Monkey-Shaped Oil Vessel, c. 580 BCE. Cleveland Museum of Art, CC0"
+    },
+    {
+      "rank": 22,
+      "name": "Elephant",
+      "tag": "China, 1788",
+      "image": {
+        "file": "images/22.jpg",
+        "focus": [0.3, 0.36, 0.16]
+      },
+      "move": "breathe",
+      "say": "Elephant. The ink ran out.",
+      "credit": "Min Zhen, Elephant, Horse, and Hare, 1788. Cleveland Museum of Art, CC0"
+    },
+    {
+      "rank": 21,
+      "name": "Two herons",
+      "tag": "England, 1230s",
+      "image": {
+        "file": "images/21.jpg",
+        "focus": [0.77, 0.13, 0.13]
+      },
+      "move": "nod",
+      "say": "Two herons. One knot.",
+      "credit": "Herons eating eels, Harley MS 4751, 1230s. British Library, CC0"
+    },
+    {
+      "rank": 20,
+      "name": "Bat",
+      "tag": "Peru, 200–850",
+      "image": {
+        "file": "images/20.webp",
+        "cut": true,
+        "focus": [0.495, 0.488, 0.211]
+      },
+      "move": "loom",
+      "say": "Bat. Excellent hearing. Terrible news.",
+      "credit": "Big-Eared Brown Bat Vessel, 200–850 CE. Cleveland Museum of Art, CC0"
+    },
+    {
+      "rank": 19,
+      "name": "Panther",
+      "tag": "England, c. 1185",
+      "image": {
+        "file": "images/19.jpg",
+        "focus": [0.68, 0.24, 0.16]
+      },
+      "move": "nod",
+      "say": "Panther. Famous for its lovely breath.",
+      "credit": "Workshop Bestiary, c. 1185. Morgan Library, MS M.81, public domain"
+    },
+    {
+      "rank": 18,
+      "name": "Monkey",
+      "tag": "India, c. 1705",
+      "image": {
+        "file": "images/18.jpg",
+        "focus": [0.73, 0.58, 0.14]
+      },
+      "move": "nod",
+      "say": "Monkey. Borrowed someone’s face.",
+      "credit": "A Monumental Portrait of a Monkey, c. 1705–1710. Art Institute of Chicago, CC0"
+    },
+    {
+      "rank": 17,
+      "name": "Cat",
+      "tag": "Japan, 1800s",
+      "image": {
+        "file": "images/17.webp",
+        "cut": true,
+        "focus": [0.838, 0.559, 0.343]
+      },
+      "move": "jelly",
+      "say": "Cat. Do not disturb.",
+      "credit": "Sleeping Cat, early to mid-1800s. Cleveland Museum of Art, CC0"
+    },
+    {
+      "rank": 16,
+      "name": "Bear",
+      "tag": "England, 1230s",
+      "image": {
+        "file": "images/16.jpg",
+        "focus": [0.15, 0.8, 0.16]
+      },
+      "move": "chew",
+      "say": "Bear. Licking its child into shape.",
+      "credit": "Bear licking a cub into shape, Harley MS 4751, 1230s. British Library, CC0"
+    },
+    {
+      "rank": 15,
+      "name": "Cat",
+      "tag": "Spain or Germany, 1600s",
+      "image": {
+        "file": "images/15.webp",
+        "cut": true,
+        "focus": [0.728, 0.31, 0.235]
+      },
+      "move": "bounce",
+      "say": "Cat. Swallowed a pearl.",
+      "credit": "Baroque Pearl Mounted as a Cat, 17th century. Art Institute of Chicago, CC0"
+    },
+    {
+      "rank": 14,
+      "name": "Lion",
+      "tag": "Egypt, 664–332 BCE",
+      "image": {
+        "file": "images/14.webp",
+        "cut": true,
+        "focus": [0.682, 0.394, 0.382]
+      },
+      "move": "swell",
+      "say": "Lion. Just heard the price.",
+      "credit": "Lion Head, 664–332 BCE. Cleveland Museum of Art, CC0"
+    },
+    {
+      "rank": 13,
+      "name": "Owl",
+      "tag": "London, c. 1760",
+      "image": {
+        "file": "images/13.webp",
+        "cut": true,
+        "focus": [0.578, 0.151, 0.167]
+      },
+      "move": "swing",
+      "say": "Owl. In grandma’s sweater.",
+      "credit": "Owl, Bow Porcelain Factory, c. 1760. Art Institute of Chicago, CC0"
+    },
+    {
+      "rank": 12,
+      "name": "Tiger",
+      "tag": "Paris, 1908",
+      "image": {
+        "file": "images/12.jpg",
+        "focus": [0.42, 0.77, 0.16]
+      },
+      "move": "heat",
+      "say": "Tiger. The painter never left France.",
+      "credit": "Henri Rousseau, Fight Between a Tiger and a Buffalo, 1908. Cleveland Museum of Art, CC0"
+    },
+    {
+      "rank": 11,
+      "name": "Lion",
+      "tag": "India, 100s",
+      "image": {
+        "file": "images/11.webp",
+        "cut": true,
+        "focus": [0.7, 0.206, 0.219]
+      },
+      "move": "jelly",
+      "say": "Lion. Got the joke a day late.",
+      "credit": "Lion, 100s–200s CE. Cleveland Museum of Art, CC0"
+    },
+    {
+      "rank": 10,
+      "name": "Rabbit",
+      "tag": "Japan, 1867",
+      "image": {
+        "file": "images/10.jpg",
+        "focus": [0.49, 0.24, 0.17],
+        "eyes": [
+          [0.403, 0.218, 0.03, 0.045],
+          [0.565, 0.222, 0.03, 0.045]
+        ]
+      },
+      "move": [
+        "look",
+        "breathe"
+      ],
+      "say": "Japan, eighteen sixty-seven. The official portrait of a rabbit.",
+      "punch": "The rabbit is the sofa.",
+      "stamp": "Furniture",
+      "sound": "honk",
+      "credit": "Yabu Chosui, Portrait of a Rabbit, 1867. Art Institute of Chicago, CC0"
+    },
+    {
+      "rank": 9,
+      "name": "Cat",
+      "tag": "China, 1788",
+      "image": {
+        "file": "images/09.jpg",
+        "focus": [0.43, 0.555, 0.075],
+        "start": [0.81, 0.17, 0.09]
+      },
+      "move": [
+        "swell"
+      ],
+      "say": "This is a cat, watching a butterfly. Look for the face. Keep looking.",
+      "punch": "Found it. It’s not happy.",
+      "stamp": "Dumpling",
+      "sound": "slide",
+      "credit": "Min Zhen, Cat and Butterfly, 1788. Cleveland Museum of Art, CC0"
+    },
+    {
+      "rank": 8,
+      "name": "Elephant",
+      "tag": "England, 1200s",
+      "image": {
+        "file": "images/08.jpg",
+        "focus": [0.76, 0.56, 0.11],
+        "start": [0.4, 0.2, 0.22]
+      },
+      "move": [
+        "wave"
+      ],
+      "say": "England, the twelve hundreds. An elephant carries an entire castle into battle.",
+      "punch": "Nobody asked the elephant.",
+      "stamp": "Overbooked",
+      "sound": "trombone",
+      "credit": "Elephant with a castle, Harley MS 3244, 13th century. British Library, public domain"
+    },
+    {
+      "rank": 7,
+      "name": "An island",
+      "tag": "France, late 1200s",
+      "image": {
+        "file": "images/07.jpg",
+        "focus": [0.86, 0.765, 0.085],
+        "start": [0.55, 0.45, 0.2],
+        "eyes": [
+          [0.852, 0.762, 0.032, 0.036]
+        ]
+      },
+      "move": [
+        "breathe"
+      ],
+      "say": "Sailors find an island. They park. They light a fire. They cook lunch.",
+      "punch": "The island has an eye.",
+      "stamp": "Not an island",
+      "sound": "gulp",
+      "credit": "A Fisherman on the Back of a Whale, late 13th century. J. Paul Getty Museum, public domain"
+    },
+    {
+      "rank": 6,
+      "name": "Bonnacon",
+      "tag": "England, c. 1230",
+      "image": {
+        "file": "images/06.jpg",
+        "focus": [0.47, 0.44, 0.13],
+        "start": [0.75, 0.33, 0.12]
+      },
+      "move": [
+        "shake"
+      ],
+      "say": "The bonnacon. Its horns curl inwards, so they are useless. It fights from the other end.",
+      "punch": "Range: three acres.",
+      "stamp": "Do not chase",
+      "sound": "splat",
+      "credit": "Bonnacon, medieval bestiary, c. 1230. Public domain"
+    },
+    {
+      "rank": 5,
+      "name": "Owl",
+      "tag": "England, 1230s",
+      "image": {
+        "file": "images/05.jpg",
+        "focus": [0.6, 0.25, 0.12],
+        "eyes": [
+          [0.565, 0.218, 0.026, 0.024],
+          [0.642, 0.212, 0.026, 0.024]
+        ]
+      },
+      "move": [
+        "look"
+      ],
+      "say": "England, the twelve thirties. This is an owl. The other birds are bullying it.",
+      "punch": "It has a mortgage.",
+      "stamp": "Seen too much",
+      "sound": "trombone",
+      "credit": "Owl mobbed by smaller birds, Harley MS 4751, 1230s. British Library, CC0"
+    },
+    {
+      "rank": 4,
+      "name": "Rhinoceros",
+      "tag": "Nuremberg, 1515",
+      "image": {
+        "file": "images/04.jpg",
+        "focus": [0.86, 0.56, 0.15],
+        "start": [0.4, 0.45, 0.2],
+        "eyes": [
+          [0.842, 0.535, 0.022, 0.022]
+        ]
+      },
+      "move": [
+        "stare"
+      ],
+      "say": "Albrecht Dürer never saw a rhinoceros. He worked from a letter, and a sketch.",
+      "punch": "So he gave it armour.",
+      "stamp": "Homemade tank",
+      "sound": "stamp",
+      "credit": "Albrecht Dürer, The Rhinoceros, 1515. National Gallery of Art, CC0"
+    },
+    {
+      "rank": 3,
+      "name": "Tiger",
+      "tag": "Korea, late 1800s",
+      "image": {
+        "file": "images/03.jpg",
+        "focus": [0.36, 0.475, 0.085],
+        "eyes": [
+          [0.312, 0.468, 0.024, 0.016],
+          [0.405, 0.455, 0.026, 0.017]
+        ]
+      },
+      "move": [
+        "dizzy"
+      ],
+      "say": "Korea, the eighteen hundreds. The most feared animal in the country.",
+      "punch": "It forgot why it came in here.",
+      "stamp": "404",
+      "sound": "boing",
+      "credit": "Tiger Family, Korea, late 1800s. Cleveland Museum of Art, CC0"
+    },
+    {
+      "rank": 2,
+      "name": "Elephant",
+      "tag": "Kyoto, 1790",
+      "image": {
+        "file": "images/02.jpg",
+        "focus": [0.5, 0.42, 0.33],
+        "start": [0.52, 0.72, 0.14],
+        "camera": "out"
+      },
+      "move": [
+        "breathe"
+      ],
+      "say": "Kyoto, seventeen ninety. This is an elephant. From the front.",
+      "punch": "Give it a minute.",
+      "stamp": "Loading",
+      "sound": "knock",
+      "credit": "Ito Jakuchu, Elephant, 1790. Tokyo Fuji Art Museum, public domain"
+    },
+    {
+      "rank": 1,
+      "name": "Lion",
+      "tag": "France, c. 1230",
+      "image": {
+        "file": "images/01.jpg",
+        "focus": [0.485, 0.205, 0.13],
+        "start": [0.82, 0.2, 0.1],
+        "eyes": [
+          [0.437, 0.183, 0.03, 0.02],
+          [0.545, 0.185, 0.03, 0.02]
+        ]
+      },
+      "move": [
+        "stare",
+        "nod"
+      ],
+      "say": "And number one. A lion, from around twelve thirty. Next to it, the artist left us a note.",
+      "punch": "“Drawn from life.”",
+      "stamp": "Sure it was",
+      "sound": "ding",
+      "credit": "Villard de Honnecourt, Sketchbook, c. 1230. Bibliothèque nationale de France, public domain"
+    }
+  ],
+  "say": {
+    "end": "So the next time somebody says you can’t draw, show them the lion."
+  },
+  "text": {
+    "end": "WHICH ONE ARE YOU ON MONDAY?",
+    "next": "Tell us in the comments.",
+    "credits": "PICTURES"
+  }
+}

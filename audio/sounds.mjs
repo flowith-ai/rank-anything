@@ -59,6 +59,21 @@ const S = {
   wind: () => { const r = noise(6, 99); return gain(svf(r, (t) => 420 + 260 * Math.sin(t * 1.3) + 120 * Math.sin(t * 3.1), 2.2, 'bp'), (t) => Math.sin((Math.PI * clamp(t / 6)) ) ** 0.7); },
   hiss: () => gain(svf(noise(3, 101), 5200, 0.8, 'hp'), (t) => Math.sin(Math.PI * clamp(t / 3)) ** 1.5),
   crush: () => { const y = gain(svf(noise(1.6, 103), (t) => 1500 * Math.exp(-t), 1.8, 'bp'), (t) => Math.exp(-2.4 * t) * (0.5 + 0.5 * Math.sign(Math.sin(t * 70 + 9 * Math.sin(t * 13))))); return mixIn(y, sub(1.5, 90, 30, 2), 0, 0.9); },
+  // ---- small, silly ones, for punch lines
+  pop: (k) => sum(0.25, [glide(0.12, 300 + 40 * (k % 5), 900 + 90 * (k % 7), 30), 0, 0.7], [burst(0.03, 3800, 140, 110 + (k % 4), 'bp', 2), 0, 0.5], [drum(120, 0.2, 18, 111), 0, 0.5]),
+  boing: (k) => { let p = 0; const f0 = 150 + 18 * (k % 5); return edge(make(0.9, (t) => { p += (TAU * f0 * (1 + 0.9 * Math.exp(-3 * t) * Math.abs(Math.sin(TAU * 9.5 * t)))) / SR; return (Math.sin(p) + 0.4 * Math.sin(2 * p) + 0.2 * Math.sin(3 * p)) * Math.exp(-3.6 * t); }), 0.003, 0.1); },
+  wobble: () => { let p = 0; return edge(make(1.1, (t) => { p += (TAU * (190 - 60 * t) * (1 + 0.35 * Math.sin(TAU * (6 + 5 * t) * t))) / SR; return (Math.sin(p) + 0.5 * Math.sin(2 * p)) * Math.exp(-2.2 * t); }), 0.01, 0.2); },
+  squeak: (k) => { let p = 0; return edge(make(0.32, (t) => { p += (TAU * (1150 + 60 * (k % 6) + 900 * Math.sin(Math.PI * clamp(t / 0.3)) + 40 * Math.sin(TAU * 34 * t))) / SR; return (Math.sin(p) + 0.35 * Math.sin(2 * p)) * Math.sin(Math.PI * clamp(t / 0.32)); }), 0.005, 0.03); },
+  slide: (k) => { let p = 0; const up = k % 2; return edge(make(0.95, (t) => { const u = t / 0.95, f = up ? 420 * 3.2 ** u : 1350 * 0.28 ** u; p += (TAU * f * (1 + 0.012 * Math.sin(TAU * 7 * t))) / SR; return (Math.sin(p) + 0.12 * Math.sin(2 * p)) * Math.min(1, t * 30) * (1 - 0.5 * u); }), 0.01, 0.08); },
+  honk: () => { const one = (sec) => { let p = 0; return edge(svf(make(sec, (t) => { p += (233 * (1 + 0.05 * Math.exp(-30 * t))) / SR; const q = p - Math.floor(p); return (q < 0.32 ? 1 : -0.5) * Math.min(1, t * 90); }), 1300, 2.2, 'bp'), 0.004, 0.04); }; return sum(0.62, [one(0.14), 0, 0.9], [one(0.3), 0.2, 1]); },
+  trombone: () => { const y = make(1.75, () => 0); [[0, 0.3, 233], [0.32, 0.3, 220], [0.64, 0.3, 207.7], [0.96, 0.78, 196]].forEach(([at, sec, f], i) => { let p = 0; const n = svf(make(sec, (t) => { p += (f * (1 + (i === 3 ? 0.02 * Math.sin(TAU * 6.5 * t) - 0.05 * t : 0))) / SR; return (p - Math.floor(p)) * 2 - 1; }), (t) => 420 + 1100 * Math.sin(Math.PI * clamp(t / sec)) ** 1.5, 2.4); mixIn(y, edge(gain(n, (t) => Math.min(1, t * 26)), 0.01, 0.06), at, 0.9); }); return y; },
+  splat: () => sum(0.7, [gain(svf(noise(0.5, 121), (t) => 2600 * Math.exp(-7 * t) + 240, 1.6), (t) => Math.exp(-9 * t)), 0, 1], [drum(82, 0.4, 11, 122), 0, 0.9], [glide(0.18, 420, 140, 14), 0.05, 0.35]),
+  gulp: () => sum(0.5, [glide(0.14, 520, 170, 12), 0, 0.8], [glide(0.16, 190, 430, 12), 0.15, 0.7]),
+  knock: () => sum(0.5, ...[0, 0.13].map((t) => [partials(0.16, [[420, 1, 34], [1130, 0.5, 50], [1870, 0.25, 70]]), t, 0.9])),
+  stamp: () => sum(0.7, [drum(74, 0.5, 9, 131, 0.7), 0, 1], [burst(0.07, 1700, 46, 132, 'bp', 1.2), 0, 0.9], [burst(0.18, 480, 22, 133), 0.01, 0.7]),
+  drumroll: () => { const y = make(0.55, () => 0); for (let i = 0; i < 17; i++) mixIn(y, burst(0.05, 2400, 60, 141 + (i % 3), 'bp', 0.9), 0.03 * i, 0.25 + 0.045 * i); return y; },
+  ding: () => bell(1318.5, 1.4, 3.2),
+  splash: () => { const y = gain(svf(noise(0.62, 151), (t) => 500 + 2600 * Math.sin(Math.PI * clamp(t / 0.6)), 1.1, 'bp'), (t) => Math.sin(Math.PI * clamp(t / 0.62)) ** 1.6), r = rng(152); for (let i = 0; i < 9; i++) { const f = 300 + 700 * r(); mixIn(y, glide(0.07, f, f * 1.9, 20), 0.1 + 0.4 * r(), 0.16); } return y; },
   beep: (k) => edge(make(0.12, (t) => Math.sin(TAU * (1046 + 131 * k) * t)), 0.004, 0.03),
 };
 

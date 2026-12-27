@@ -1,14 +1,15 @@
 #!/usr/bin/env node
 // rank.mjs: one episode file in, one finished film out.
 //
-//   node rank.mjs new <folder> --topic "Greatest castles" --count 10   start an episode
+//   node rank.mjs new <folder> --topic "Greatest castles" --count 10   start an episode (--style countdown for the fast one)
 //   node rank.mjs check  <episode>                                     data, lengths, order, sources, files
 //   node rank.mjs stills <episode> [--at 3,10.5] [--card 1]            look at frames; without options, one per scene
 //   node rank.mjs render <episode> [--draft] [--from s --to s]         picture + sound -> out/<id>.mp4 and .srt
 //   node rank.mjs audio  <episode>                                     sound only -> out/<id>.wav
 //   node rank.mjs fonts  zh                                            fetch the Chinese fonts (open licences)
 //
-// Options: --fps 60  --scale 1  --jobs 2  --bitrate 14  --gpu auto|software  --out folder
+// Options: --tall | --wide (1080x1920 or 1920x1080, over the episode's own size)
+//          --fps 60  --scale 1  --jobs 2  --bitrate 14  --gpu auto|software  --out folder
 import fs from 'node:fs';
 import http from 'node:http';
 import os from 'node:os';
@@ -33,9 +34,14 @@ function read(file) {
   const at = path.resolve(fs.existsSync(file) && fs.statSync(file).isDirectory() ? path.join(file, 'episode.json') : file);
   if (!fs.existsSync(at)) die(`No episode at ${at}`);
   const ep = JSON.parse(fs.readFileSync(at, 'utf8')), dir = path.dirname(at), errors = [], warnings = [], cjk = /^(zh|ja)/.test(ep.lang || 'en');
+  if (opt.tall) ep.size = 'tall';
+  if (opt.wide) ep.size = 'wide';
   const need = (c, m) => c || errors.push(m), hint = (c, m) => c || warnings.push(m), len = (s) => [...(s || '')].length, max = (k) => (cjk ? LIMIT[k] * 0.55 : LIMIT[k]);
+  need(!ep.size || ['wide', 'tall'].includes(ep.size), 'size: "wide" or "tall"');
   need(/^[a-z0-9-]+$/.test(ep.id || ''), 'id: lowercase letters, digits and dashes');
   need(ep.title?.length === 2, 'title: two lines, for example ["SOLAR SYSTEM", "DANGER RANKING"]');
+  need([undefined, 'power', 'countdown'].includes(ep.style), 'style: "power" (scores, a dial, grades) or "countdown" (up to 100 pictures, fast)');
+  if (ep.style === 'countdown') return countdown(ep, dir, errors, warnings, { need, hint, len, cjk });
   need(ep.axes?.length === 6, 'axes: exactly six, each { name, rule }');
   need(ep.entries?.length >= 5 && ep.entries.length <= 50, 'entries: 5 to 50');
   if (errors.length) return { ep, dir, errors, warnings };
@@ -69,36 +75,71 @@ function read(file) {
   return { ep, dir, errors, warnings, shots };
 }
 
+const MOVES = ['breathe', 'bounce', 'swing', 'shake', 'float', 'jelly', 'run', 'stretch', 'spin', 'loom', 'nod', 'whirl', 'swell', 'shrink', 'chew', 'blink', 'look', 'stare', 'dizzy', 'melt', 'flow', 'cloth', 'heat', 'wave', 'slice'], ON_EYES = ['blink', 'look', 'stare', 'dizzy'];
+/** The same for the fast style: one picture, one name and one move per entry; the last ones get lines. */
+function countdown(ep, dir, errors, warnings, { need, hint, len, cjk }) {
+  const n = ep.entries?.length || 0, told = Math.min(n, ep.told ?? 10), max = (k) => (cjk ? k * 0.45 : k);
+  need(n >= 5 && n <= 100, 'entries: 5 to 100');
+  need(ep.gauges?.length === 2 && ep.gauges.every((q) => q.name), 'gauges: exactly two, each { name, from, to, unit }');
+  need(told >= 1, 'told: at least one entry is told');
+  if (errors.length) return { ep, dir, errors, warnings };
+  ep.badge ||= `TOP ${n}`;
+  ep.entries.sort((a, b) => b.rank - a.rank);
+  ep.entries.forEach((p, i) => {
+    const w = `#${p.rank} ${p.name}`, im = p.image;
+    need(p.rank === n - i, `${w}: ranks must run 1 to ${n} without gaps`);
+    need(im?.file, `${w}: needs "image": { "file" }`);
+    if (im?.file) need(fs.existsSync(path.join(dir, im.file)), `${w}: missing ${im.file}`);
+    if (im?.depth) need(fs.existsSync(path.join(dir, im.depth)), `${w}: missing ${im.depth}`);
+    for (const k of ['focus', 'start']) if (im?.[k]) need(im[k].length === 3, `${w}: ${k} is [x, y, radius], each 0 to 1 of the picture`);
+    for (const m of [].concat(p.move || [])) { need(MOVES.includes(m), `${w}: no move "${m}". There are: ${MOVES.join(', ')}`); if (ON_EYES.includes(m)) hint(im?.eyes?.length, `${w}: "${m}" needs "eyes": [[x, y, width, height], ...]; without them it nods`); }
+    hint(len(p.name) <= max(20), `${w}: the name is ${len(p.name)} characters, best under ${Math.floor(max(20))}`);
+    hint(p.credit, `${w}: no "credit": who made the picture, and the licence`);
+    if (p.rank <= told) {
+      hint(im?.focus || im?.cut, `${w}: no "focus", so the camera does not know where to look`);
+      hint(p.say, `${w}: a told entry wants "say"`);
+      hint(p.punch, `${w}: a told entry wants "punch", the line everything goes quiet for`);
+      hint(!p.punch || len(p.punch) <= max(34), `${w}: punch is ${len(p.punch)} characters, best under ${Math.floor(max(34))}`);
+      hint(!p.stamp || len(p.stamp) <= max(18), `${w}: stamp is ${len(p.stamp)} characters, best under ${Math.floor(max(18))}`);
+    } else hint(!p.say || len(p.say) <= max(60), `${w}: ${len(p.say)} characters is long for the fast part, best under ${Math.floor(max(60))}`);
+  });
+  for (const l of ep.open?.lines || []) if (l.rank) need(l.rank <= n && l.rank >= 1, `open: no entry #${l.rank}`);
+  for (const m of ep.music || []) need(fs.existsSync(path.join(dir, m.file)), `missing ${m.file}`);
+  return { ep, dir, errors, warnings, shots: [] };
+}
+
 const report = ({ ep, errors, warnings }) => {
   warnings.forEach((m) => say('  note  ' + m));
   errors.forEach((m) => say('  ERROR ' + m));
-  if (!errors.length) for (const p of ep.entries) say(`  ${String(p.rank).padStart(2)}  ${p.total.toFixed(1).padStart(5)}  ${p.name}`);
+  if (!errors.length) for (const p of ep.entries) say(`  ${String(p.rank).padStart(3)}  ${p.total ? p.total.toFixed(1).padStart(5) + '  ' : ''}${p.name}`);
   say(`${ep.entries?.length || 0} entries, ${errors.length} errors, ${warnings.length} notes`);
 };
+
+const frame = (ep, k = 1) => (ep.size === 'tall' ? [1080, 1920] : [1920, 1080]).map((v) => Math.round(v * k));
 
 /** Turn the episode into what the page needs: urls, voice lengths, clips cut to frames. */
 function prepare(e, work) {
   const { ep, dir, shots } = e, url = (f) => '/episode/' + f.split(path.sep).map(encodeURIComponent).join('/');
   if (/^(zh|ja)/.test(ep.lang || 'en') && !fs.existsSync(path.join(ROOT, 'fonts/cjk/Serif.ttf'))) die('Chinese fonts are missing. Run: node rank.mjs fonts zh');
   if (fs.existsSync(path.join(dir, 'scenes.js'))) ep.scenes = url('scenes.js');
-  for (const p of ep.entries) for (const m of p.images) if (m.file) m.url = url(m.file);
+  for (const p of ep.entries) for (const m of p.images || [p.image]) { if (m.file) m.url = url(m.file); if (m.depth) m.depthUrl = url(m.depth); }
   ep.voice = {};
   ep.voiceFiles = {};
-  const vd = path.join(dir, 'voice');
+  const vf = ep.voices || 'voice', vd = path.join(dir, vf); // one episode folder can hold several languages
   if (fs.existsSync(vd)) for (const f of fs.readdirSync(vd)) if (/\.(mp3|wav|m4a|flac|ogg)$/i.test(f)) {
     const k = f.replace(/\.\w+$/, ''), r = spawnSync(FFMPEG, ['-nostdin', '-i', path.join(vd, f), '-f', 'null', '-'], { encoding: 'utf8' }), m = [...r.stderr.matchAll(/time=(\d+):(\d+):([\d.]+)/g)].pop();
-    if (m) { ep.voice[k] = +m[1] * 3600 + +m[2] * 60 + +m[3]; ep.voiceFiles[k] = 'voice/' + f; }
+    if (m) { ep.voice[k] = +m[1] * 3600 + +m[2] * 60 + +m[3]; ep.voiceFiles[k] = vf + '/' + f; }
   }
   ep.frames = '/work/clips';
   shots.forEach((s, i) => {
     if (s.image) s.image = url(s.image);
     if (!s.clip) return;
-    s.key = `${path.basename(s.clip).replace(/\W+/g, '_')}-${s.in || 0}-${s.for}-${s.speed || 1}`;
+    s.key = `${ep.size === 'tall' ? 'tall-' : ''}${path.basename(s.clip).replace(/\W+/g, '_')}-${s.in || 0}-${s.for}-${s.speed || 1}`;
     s.frames = Math.round(s.for * 30 * (s.speed || 1)) + 2;
     const o = path.join(work, 'clips', s.key);
     if (!fs.existsSync(path.join(o, 'done'))) {
       fs.mkdirSync(o, { recursive: true });
-      ff(['-ss', String(s.in || 0), '-i', path.join(dir, s.clip), '-an', '-vf', 'fps=30,scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080', '-frames:v', String(s.frames), '-q:v', '3', path.join(o, '%04d.jpg')]);
+      ff(['-ss', String(s.in || 0), '-i', path.join(dir, s.clip), '-an', '-vf', `fps=30,scale=${frame(ep).join(':')}:force_original_aspect_ratio=increase:flags=lanczos,crop=${frame(ep).join(':')}`, '-frames:v', String(s.frames), '-q:v', '3', path.join(o, '%04d.jpg')]);
       s.frames = Math.min(s.frames, fs.readdirSync(o).length);
       fs.writeFileSync(path.join(o, 'done'), String(s.frames));
     } else s.frames = +fs.readFileSync(path.join(o, 'done'), 'utf8');
@@ -155,8 +196,8 @@ async function open(srv, scale) {
 // ---------------------------------------------------------------------------------------------- output
 /** Subtitles for every spoken or shown line. */
 function subtitles(ep, info, file) {
-  const text = { end: ep.say?.end }, L = [], at = (t) => new Date(Math.round(t * 1000)).toISOString().slice(11, 23).replace('.', ',');
-  for (const p of ep.entries) text['c' + p.rank] = p.say;
+  const text = { end: ep.say?.end, gate: ep.gate?.say }, L = [], at = (t) => new Date(Math.round(t * 1000)).toISOString().slice(11, 23).replace('.', ',');
+  for (const p of ep.entries) { text['c' + p.rank] = p.say; text['p' + p.rank] = p.punch; }
   (ep.open?.lines || []).forEach((v, i) => (text[`open-${i + 1}`] = v.say || v.text));
   for (const [r, s] of Object.entries(ep.shorts || {})) (s.lines || []).forEach((v, i) => (text[`s${r}-${i + 1}`] = v.say || v.text));
   for (const v of info.voice) {
@@ -184,15 +225,15 @@ async function stills(e, dir, work) {
   const srv = await serve(e.dir, work), { b, p, info } = await open(srv, +(opt.scale || 1)), to = path.join(dir, `${e.ep.id}-stills`);
   let at = opt.at ? String(opt.at).split(',').map(Number) : [];
   if (opt.card) { const m = info.marks.find((x) => x.type === 'card' && x.rank === +opt.card); if (!m) die('no such card'); at = [0.2, 1.6, ...m.hits.map((h) => h + 0.15), m.beats * 0.625 - 1].map((t) => m.t + t); }
-  if (!at.length) at = info.marks.map((m) => m.t + m.beats * 0.625 * (m.type === 'card' ? 0.86 : 0.6));
+  if (!at.length) at = info.marks.filter((m) => !['quiet', 'fast'].includes(m.type)).map((m) => m.t + m.beats * 0.625 * (m.type === 'card' ? (m.beats > 3 ? 0.86 : 0.55) : 0.6));
   fs.rmSync(to, { recursive: true, force: true });
   fs.mkdirSync(to, { recursive: true });
   for (const [i, t] of at.entries()) fs.writeFileSync(path.join(to, `${String(i + 1).padStart(3, '0')}-${t.toFixed(2)}s.jpg`), Buffer.from(await p.evaluate((x) => window.still(x), t), 'base64'));
   await b.close();
   srv.close();
-  const cols = Math.min(4, at.length), list = path.join(work, 'sheet.txt');
+  const cols = Math.min((e.ep.size === 'tall' ? 6 : 4) + (at.length > 30 ? 3 : 0), at.length), list = path.join(work, 'sheet.txt');
   fs.writeFileSync(list, fs.readdirSync(to).map((f) => `file '${path.join(to, f)}'`).join('\n'));
-  ff(['-f', 'concat', '-safe', '0', '-i', list, '-vf', `scale=640:-2,tile=${cols}x${Math.ceil(at.length / cols)}`, '-frames:v', '1', '-q:v', '3', path.join(dir, `${e.ep.id}-sheet.jpg`)]);
+  ff(['-f', 'concat', '-safe', '0', '-i', list, '-vf', `scale=${(e.ep.size === 'tall' ? 360 : 640) >> (at.length > 60 ? 1 : 0)}:-2,tile=${cols}x${Math.ceil(at.length / cols)}`, '-frames:v', '1', '-q:v', '3', path.join(dir, `${e.ep.id}-sheet.jpg`)]);
   say(`${at.length} frames in ${to}, contact sheet ${path.join(dir, `${e.ep.id}-sheet.jpg`)}, film length ${info.dur.toFixed(1)}s`);
 }
 
@@ -201,7 +242,7 @@ async function render(e, dir, work) {
   const first = await open(srv, scale), info = first.info, raw = !(await first.p.evaluate(() => window.canEncode()));
   await first.b.close();
   const a = +(opt.from || 0), z = Math.min(+(opt.to || info.dur), info.dur), size = Math.max(20, Math.min(120, (z - a) / jobs)), n = Math.ceil((z - a) / size - 1e-6), segs = Array.from({ length: n }, (_, i) => [a + i * size, Math.min(z, a + (i + 1) * size)].map((t) => Math.round(t * fps) / fps));
-  say(`${info.dur.toFixed(1)}s film, ${Math.round((z - a) * fps)} frames at ${fps} fps, ${1920 * scale}x${1080 * scale}${raw ? ', encoding with FFmpeg' : ''}`);
+  say(`${info.dur.toFixed(1)}s film, ${Math.round((z - a) * fps)} frames at ${fps} fps, ${frame(e.ep, scale).join('x')}${raw ? ', encoding with FFmpeg' : ''}`);
   const wav = path.join(work, 'sound.wav');
   await audio(e, info, wav, work); // before the picture, so the two never compete for memory
   const file = (i) => path.join(work, `part-${i}.h264`), done = new Array(n).fill(0), total = Math.round((z - a) * fps), t0 = Date.now();
@@ -213,7 +254,7 @@ async function render(e, dir, work) {
       p.on('console', (m) => { const t = m.text(); if (t.startsWith('P ')) { done[i] = +t.split(' ')[1]; const d = done.reduce((x, y) => x + y, 0); process.stdout.write(`\r  picture: ${((100 * d) / total).toFixed(0)}%  ${(d / ((Date.now() - t0) / 1000)).toFixed(0)} fps   `); } });
       let sink, end;
       if (raw) {
-        const c = spawn(FFMPEG, ['-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', `${Math.round(1920 * scale)}x${Math.round(1080 * scale)}`, '-r', String(fps), '-i', '-', '-vf', 'vflip', '-c:v', 'libx264', '-preset', 'fast', '-crf', '17', '-maxrate', '24M', '-bufsize', '48M', '-bf', '0', '-g', String(fps * 2), '-pix_fmt', 'yuv420p', '-f', 'h264', file(i)], { stdio: ['pipe', 'inherit', 'inherit'] });
+        const c = spawn(FFMPEG, ['-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', frame(e.ep, scale).join('x'), '-r', String(fps), '-i', '-', '-vf', 'vflip', '-c:v', 'libx264', '-preset', 'fast', '-crf', '17', '-maxrate', '24M', '-bufsize', '48M', '-bf', '0', '-g', String(fps * 2), '-pix_fmt', 'yuv420p', '-f', 'h264', file(i)], { stdio: ['pipe', 'inherit', 'inherit'] });
         sink = c.stdin;
         end = new Promise((ok, no) => c.on('close', (q) => (q ? no(Error('FFmpeg stopped')) : ok())));
       } else { sink = fs.createWriteStream(file(i)); end = new Promise((ok, no) => sink.on('close', ok).on('error', no)); }
@@ -254,12 +295,25 @@ async function fonts() {
 }
 
 function create() {
-  const n = Math.min(50, Math.max(5, +(opt.count || 10))), topic = typeof opt.topic === 'string' ? opt.topic : 'My ranking', id = path.basename(path.resolve(target || die('Which folder?'))).toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  const m = Math.min(100, Math.max(5, +(opt.count || 30))), n = Math.min(50, Math.max(5, +(opt.count || 10))), topic = typeof opt.topic === 'string' ? opt.topic : 'My ranking', id = path.basename(path.resolve(target || die('Which folder?'))).toLowerCase().replace(/[^a-z0-9]+/g, '-');
   const f = path.join(target, 'episode.json');
   if (fs.existsSync(f)) die(`${f} already exists`);
   for (const d of ['images', 'voice', 'clips']) fs.mkdirSync(path.join(target, d), { recursive: true });
   // totals that climb the way a good list does: slowly at first, then into the top grades
   const totals = Array.from({ length: n }, (_, i) => { const q = i / (n - 1); return i === n - 1 ? 104 : Math.round((68 + 31 * q ** 0.85) * 10) / 10; });
+  if (opt.style === 'countdown') {
+    const told = Math.min(10, Math.ceil(m / 3)), q = {
+      id, style: 'countdown', size: 'tall', lang: 'en', title: [topic.toUpperCase(), 'RANKED'], badge: `TOP ${m}`, told,
+      gauges: [{ name: 'ABSURDITY', from: 1, to: 9999 }, { name: 'EXCUSE LEFT', from: 100, to: 0, unit: '%' }],
+      open: { lines: [{ text: 'One sentence that makes people stay.' }, { rank: 2, text: 'This one.' }, { rank: 1, text: 'And this one.' }] },
+      gate: { text: `TOP ${told}`, say: 'Now it gets serious.' },
+      entries: Array.from({ length: m }, (_, i) => { const r = m - i; return { rank: r, name: `Name ${r}`, tag: 'What it is', image: { file: `images/${String(r).padStart(3, '0')}.jpg`, focus: [0.5, 0.4, 0.2] }, move: 'nod', say: r > told ? 'Five words, one joke.' : 'What it is. What it pretends to be.', ...(r > told ? {} : { punch: 'The line that lands in silence.', stamp: 'VERDICT' }), credit: 'Who made it, year, licence' }; }),
+      say: { end: '' }, text: { end: 'WHO SHOULD BE NUMBER ONE?', next: 'Tell us in the comments.' },
+    };
+    fs.writeFileSync(f, JSON.stringify(q, null, 2) + '\n');
+    say(`${f}\nFill it in (docs/FORMAT.md, "The countdown style"), then: node rank.mjs check ${target}`);
+    return;
+  }
   const ep = {
     id, lang: 'en', title: [topic.toUpperCase(), 'RANKING'], badge: `TOP ${n}`, rules: ['WHAT COUNTS, IN ONE LINE.', 'What does not count, and why.'],
     axes: ['AXIS 1', 'AXIS 2', 'AXIS 3', 'AXIS 4', 'AXIS 5', 'AXIS 6'].map((name) => ({ name, rule: 'What earns a high score here' })),
@@ -286,4 +340,4 @@ else if (['check', 'stills', 'render', 'audio'].includes(cmd)) {
     if (cmd === 'audio') { const srv = await serve(e.dir, work), { b, info } = await open(srv, 0.25); await b.close(); srv.close(); await audio(e, info, path.join(dir, `${e.ep.id}.wav`), work); say(path.join(dir, `${e.ep.id}.wav`)); }
   }
   process.exit();
-} else say(fs.readFileSync(import.meta.filename, 'utf8').split('\n').slice(1, 13).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
+} else say(fs.readFileSync(import.meta.filename, 'utf8').split('\n').slice(1, 14).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));

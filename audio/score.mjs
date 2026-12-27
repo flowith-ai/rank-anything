@@ -12,7 +12,7 @@ const cache = new Map();
 const once = (id, fn) => { if (!cache.has(id)) cache.set(id, fn()); return cache.get(id); };
 
 /** A section of slightly detuned saws. */
-function section(f, sec, { voices = 5, spread = 0.006, cut = 2200, attack = 0.02, release = 0.2, open = 0, seed = 1 }) {
+export function section(f, sec, { voices = 5, spread = 0.006, cut = 2200, attack = 0.02, release = 0.2, open = 0, seed = 1 }) {
   const r = rng(seed + Math.round(f)), y = make(sec, () => 0);
   for (let v = 0; v < voices; v++) {
     const ff = f * (1 + (v / Math.max(1, voices - 1) - 0.5) * 2 * spread), ph = r(), vr = 4.8 + r();

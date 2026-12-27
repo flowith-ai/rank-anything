@@ -1,7 +1,7 @@
 {
   "name": "rank-anything",
-  "version": "1.0.0",
-  "description": "Turn any topic into a power-ranking film. One data file in, a 1080p60 film out. Every frame and every sound is drawn by code.",
+  "version": "1.1.0",
+  "description": "Turn any topic into a ranking film, wide or vertical, serious or absurd. One data file in, a 1080p60 film out. Every frame and every sound is drawn by code.",
   "type": "module",
   "license": "MIT",
   "repository": "github:flowith-ai/rank-anything",
@@ -9,8 +9,8 @@
     "rank": "./rank.mjs"
   },
   "scripts": {
-    "demo": "node rank.mjs render episodes/worlds",
-    "check": "node rank.mjs check episodes/worlds"
+    "demo": "node rank.mjs render episodes/worst-animals",
+    "check": "node rank.mjs check episodes/worlds && node rank.mjs check episodes/worst-animals"
   },
   "engines": {
     "node": ">=20.11"
